@@ -8,14 +8,27 @@ section {
   display: none;
 }
 
+/* Show whichever tab is active */
+section.active {
+  display: block;
+}
+
 /* Here we add section-specific css for when they are viewable */
 
-/* Text section styling */
+/* Extra Styling Specifically for text */
 section.text.active {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 5rem;
+}
+
+/* Moving Text to lower right part of the page */
+.low-right {
+  position: absolute;
+  bottom: 60px;
+  right: 20px;
+  font-size: 1.5rem;
 }
 
 /* Container for the entire app, including both the main area and navbar */
@@ -32,9 +45,10 @@ section.text.active {
 
 /* For the main area of items above the navbar */
 /* Add a scrollable overflow here so if things don't bleed over the nav bar */
+/* Scroll only shows if overflow happens not always */
 .main-container {
   height: 100%;
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 
 /* Navbar container CSS classes */
