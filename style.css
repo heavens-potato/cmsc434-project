@@ -3,31 +3,49 @@ body {
   background-color: lightgray;
 }
 
-#app {
+/* Hides all sections by default */
+section {
+  display: none;
+}
+
+/* Here we add section-specific css for when they are viewable */
+
+/* Text section styling */
+section.text.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5rem;
+}
+
+/* Container for the entire app, including both the main area and navbar */
+.app-container {
   width: 640px;
   height: 960px;
   background-color: white;
   position: relative;
   margin: 20px auto;
+  /* Make main content and navbar stack on each other with flex-col */
+  display: flex;
+  flex-direction: column;
 }
 
-section {
-  display: none;
+/* For the main area of items above the navbar */
+/* Add a scrollable overflow here so if things don't bleed over the nav bar */
+.main-container {
+  height: 100%;
+  overflow-y: scroll;
 }
 
-section.active {
-  display: block;
-}
-
-nav {
-  position: absolute;
-  bottom: 0;
+/* Navbar container CSS classes */
+.nav-container {
+  /* Make nav bar take up full width and space buttons evenly */
   width: 100%;
   display: flex;
-  justify-content: space-around;
+  justify-content: space-evenly;
 }
 
-nav button {
+.nav-container button {
   font-size: 20px;
   padding: 12px 18px;
 }

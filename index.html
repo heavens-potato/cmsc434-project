@@ -1,13 +1,33 @@
 <!doctype html>
 <html>
-  <head>
-    <title>Phase 1.2</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div id="app">
-      <section id="text">
+
+<head>
+  <title>Phase 1.2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Added a div here to contain the entire app, including the main area where things are displayed and the nav bar -->
+  <!-- Done primarily so that we can use flex layouts to make the navbar and main app area stack on top of each other and prevent bleeding -->
+  <div class="app-container">
+
+    <!-- This is the div for the main app area -->
+    <div class="main-container">
+
+      <!-- All sections added here -->
+      <section id="text" class="text">
         <h1>Text</h1>
+        <h2>Scroll down!!!</h2>
+        <h2>Scroll down!!!</h2>
+        <h2>Scroll down!!!</h2>
+        <h2>Scroll down!!!</h2>
+        <h2>Scroll down!!!</h2>
+        <h2>Scroll down!!!</h2>
+        <h2>Scroll down!!!</h2>
+        <h2>Scroll down!!!</h2>
+        <h2>Scroll down!!!</h2>
+        <h2>Scroll down!!!</h2>
+        <h2>Scroll down!!!</h2>
       </section>
 
       <section id="lr">
@@ -29,17 +49,21 @@
       <section id="todo">
         <h1>ToDo</h1>
       </section>
-
-      <nav>
-        <button onclick="showTab('text')">Text</button>
-        <button onclick="showTab('lr')">LR</button>
-        <button onclick="showTab('colors')">Colors</button>
-        <button onclick="showTab('profile')">Profile</button>
-        <button onclick="showTab('choices')">Choices</button>
-        <button onclick="showTab('todo')">ToDo</button>
-      </nav>
     </div>
+  
+    <!-- Nav bar container -->
+    <div class="nav-container">
+      <button onclick="showTab('text')">Text</button>
+      <button onclick="showTab('lr')">LR</button>
+      <button onclick="showTab('colors')">Colors</button>
+      <button onclick="showTab('profile')">Profile</button>
+      <button onclick="showTab('choices')">Choices</button>
+      <button onclick="showTab('todo')">ToDo</button>
+    </div>
+  </div>
 
-    <script src="script.js"></script>
-  </body>
+  <!-- Link to script outside all divs -->
+  <script src="script.js"></script>
+</body>
+
 </html>
