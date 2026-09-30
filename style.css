@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  background-color: lightgray;
+}
+
+#app {
+  width: 640px;
+  height: 960px;
+  background-color: white;
+  position: relative;
+  margin: 20px auto;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+nav {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+}
+
+nav button {
+  font-size: 20px;
+  padding: 12px 18px;
+}
