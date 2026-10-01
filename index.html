@@ -51,7 +51,30 @@
       </section>
 
       <section id="choices">
-        <h1>Choices</h1>
+        <div id="choices-page">
+          <h1>Choices Screen</h1>
+
+          <fieldset>
+            <legend>Grocery Shopping Preference:</legend>
+            <label><input type="radio" name="shopping_style" value="In Person">In Person</label>
+            <label><input type="radio" name="shopping_style" value="Online">Online</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Dietary Restrictions:</legend>
+            <select id="dietary_restictions">
+              <option>None</option>
+              <option>Gluten Free</option>
+              <option>Dairy Free</option>
+              <option>Vegetarian</option>
+              <option>Vegan</option>
+              <option>Other</option>
+            </select>
+          </fieldset>
+
+          <button onclick="showPreferences()">Show My Preferences</button>
+          <div id="showing_preference_result"></div>
+        </div>
       </section>
 
       <section id="todo">
@@ -68,7 +91,8 @@
          <img src="happiness.png" alt="Smiley face">
          Profile
       </button>
-      <button onclick="showTab('choices')">Choices</button>
+      <button onclick="showTab('choices')">
+        <img src="choose.png" alt="check boxes">Choices</button>
       <button onclick="showTab('todo')">ToDo</button>
     </div>
   </div>

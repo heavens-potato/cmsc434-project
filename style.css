@@ -91,3 +91,23 @@ section.text.active {
   top: 5px;
   right: 5px;
 }
+
+#choices-page {
+  padding: 20px;
+  margin-right: 8rem;
+}
+
+#choices-page fieldset {
+  margin-bottom: 20px;
+  padding: 15px;
+}
+
+#choices-page button {
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 2rem;
+}
+
+#showing_preference_result {
+  text-align: center;
+}
