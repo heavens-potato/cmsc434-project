@@ -7,3 +7,12 @@ function showTab(id) {
 }
 
 showTab("text");
+
+function profileNotification() {
+  document.getElementById("profile_pop_up").showModal()
+}
+
+function closePopUp() {
+  document.getElementById("profile_pop_up").close()
+
+}

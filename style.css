@@ -63,3 +63,31 @@ section.text.active {
   font-size: 20px;
   padding: 12px 18px;
 }
+
+.nav-container button img {
+  width: 30px;
+  height: 30px;
+}
+
+#profile_pic {
+  width: 200px;
+  display: block;
+  margin: auto;
+  padding-top: 5rem;
+}
+
+#profile_name {
+  font-weight: bold;
+  text-align: center;
+  font-size: larger;
+}
+
+#profile_pop_up {
+  position: relative;
+}
+
+#profile_pop_up button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}

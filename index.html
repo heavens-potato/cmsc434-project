@@ -40,7 +40,14 @@
       </section>
 
       <section id="profile">
-        <h1>Profile</h1>
+        <h1>User Profile</h1>
+        <img id="profile_pic" src="https://www.cs.umd.edu/class/fall2026/cmsc434/P1_2/SmileyFace.png" alt="yellow smiley" onclick="profileNotification()">
+        <p id="profile_name">Mr. Smiles</p>
+        <dialog id="profile_pop_up">
+          <p>You clicked on Mr. Smiles!</p>
+          <button onclick="closePopUp()">X</button>
+        </dialog>
+      
       </section>
 
       <section id="choices">
@@ -57,7 +64,10 @@
       <button onclick="showTab('text')">Text</button>
       <button onclick="showTab('lr')">LR</button>
       <button onclick="showTab('colors')">Colors</button>
-      <button onclick="showTab('profile')">Profile</button>
+      <button onclick="showTab('profile')">
+         <img src="happiness.png" alt="Smiley face">
+         Profile
+      </button>
       <button onclick="showTab('choices')">Choices</button>
       <button onclick="showTab('todo')">ToDo</button>
     </div>
