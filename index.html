@@ -37,6 +37,28 @@
 
       <section id="colors">
         <h1>Colors</h1>
+        <div class="color-line line1">Hello There</div>
+        <div class="color-line line2">Hi Again</div>
+
+        <div class="pie"></div>
+
+        <!-- svg/d source: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/d -->
+        <svg class="pie" viewBox="0 0 300 300">
+          <path d="M150 150 L150 40 A110 110 0 0 1 245.26 205 Z" fill="#FF1744" stroke="white" stroke-width="2"/>
+          <path d="M150 150 L245.26 205 A110 110 0 1 1 79.29 65.74 Z" fill="#D500F9" stroke="white" stroke-width="2"/>
+          <path d="M150 150 L79.29 65.74 A110 110 0 0 1 150 40 Z" fill="#FFD600" stroke="white" stroke-width="2"/>
+          <g font-size="12" font-weight="bold" text-anchor="middle" font-family="Arial, sans-serif">
+            <text x="258" y="88">300</text>
+            <text x="70" y="246">500</text>
+            <text x="107" y="33">100</text>
+          </g>
+        </svg>
+
+        <ul class="pie-legend">
+          <li><span class="swatch roses"></span>Roses</li>
+          <li><span class="swatch violets"></span>Violets</li>
+          <li><span class="swatch tulips"></span>Tulips</li>
+        </ul>
       </section>
 
       <section id="profile">
@@ -85,10 +107,13 @@
         </div>
 
         <ul id="todo-list">
+          <li class="checked">Register for classes</li>
+          <li class="checked">Start Phase 1.1.1</li>
+          <li class="checked">Start Phase 1.1.2</li>
+          <li class="checked">Start Phase 1.2</li>
           <li class="checked">Complete Phase 1.1.1</li>
           <li>Complete Phase 1.1.2</li>
           <li>Complete Phase 1.2</li>
-          <li>Study for exam 1</li>
         </ul>
       </section>
       
