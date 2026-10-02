@@ -78,8 +78,23 @@
       </section>
 
       <section id="todo">
-        <h1>ToDo</h1>
+        <div class="header">
+          <h1>--- To-Do List ---</h1>
+          <input type="text" id="todo-entry" placeholder="New Entry...">
+          <span onclick="newElement()" class="addBtn">Add</span>
+        </div>
+
+        <ul id="todo-list">
+          <li class="checked">Register for classes</li>
+          <li class="checked">Start Phase 1.1.1</li>
+          <li class="checked">Start Phase 1.1.2</li>
+          <li class="checked">Start Phase 1.2</li>
+          <li class="checked">Complete Phase 1.1.1</li>
+          <li>Complete Phase 1.1.2</li>
+          <li>Complete Phase 1.2</li>
+        </ul>
       </section>
+      
     </div>
   
     <!-- Nav bar container -->
