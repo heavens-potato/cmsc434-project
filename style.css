@@ -111,3 +111,115 @@ section.text.active {
 #showing_preference_result {
   text-align: center;
 }
+
+/* TODO TAB STUFF */
+#todo {
+  background: pink;
+  flex: 1;
+}
+
+.header {
+  background: transparent;
+  color: black;
+  text-align: left;
+  padding: 0 0 15px 0;
+}
+
+/* add space after header */
+.header:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* entry */
+#todo-entry {
+  margin: 0;
+  width: auto;
+  float: none;
+  padding: 2px;
+  font-size: 24px;
+  border: 1px solid #767676;
+  border-radius: 0;
+}
+
+/* "add" button */
+.addBtn {
+  display: inline-block;
+  width: auto;
+  float: none;
+  padding: 2px 6px;
+  background: #d9d9d9;
+  color: black;
+  border: 2px solid black;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.addBtn:hover {
+  background-color: #bbb;
+}
+
+/* list */
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul li {
+  position: relative;
+  padding: 12px 8px 12px 40px;
+  background: #eee;
+  font-size: 18px;
+  transition: 0.2s;
+
+  /* make the list items unselectable */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* alternate list entry colors */
+ul li:nth-child(odd) {
+  background: #f9f9f9;
+}
+
+ul li:hover {
+  background: #ddd;
+}
+
+/* strikes out clicked entry */
+ul li.checked {
+  background: #888;
+  color: #fff;
+  text-decoration: line-through;
+}
+
+/* "checked" mark when clicked on */
+ul li.checked::before {
+  content: '';
+  position: absolute;
+  border-color: #fff;
+  border-style: solid;
+  border-width: 0 2px 2px 0;
+  top: 10px;
+  left: 16px;
+  transform: rotate(45deg);
+  height: 15px;
+  width: 7px;
+}
+
+/* close (x) button on each entry */
+.close {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 12px 16px 12px 16px;
+}
+
+.close:hover {
+  background-color: #f44336;
+  color: white;
+}
