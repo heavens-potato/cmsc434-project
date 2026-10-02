@@ -39,3 +39,64 @@ function showPreferences() {
   "Your Preferences: " + shoppingStyle + " shopping and " + diet;
 
 }
+
+// ----- TODO TAB STUFF ----- //
+
+// make x button - https://www.w3schools.com/howto/howto_js_todolist.asp
+var todoList = document.getElementsByTagName("LI");
+var i;
+for (i = 0; i < todoList.length; i++) {
+  var span = document.createElement("SPAN");
+  var txt = document.createTextNode("\u00D7");
+  span.className = "close";
+  span.appendChild(txt);
+  todoList[i].appendChild(span);
+}
+
+var x = document.getElementsByClassName("close");
+var i;
+for (i = 0; i < x.length; i++) {
+  x[i].onclick = function() {
+    var div = this.parentElement;
+    div.style.display = "none";
+  }
+}
+
+// show check mark when list item clicked
+var list = document.querySelector('ul');
+list.addEventListener('click', function(ev) {
+  if (ev.target.tagName === 'LI') {
+    ev.target.classList.toggle('checked');
+  }
+}, false);
+
+// add new entry button
+function newElement() {
+  var inputValue = document.getElementById("todo-entry").value;
+
+  if (inputValue === '') {
+    alert("Entries cannot be blank.");
+    return;
+  }
+
+  var li = document.createElement("li");
+  li.appendChild(document.createTextNode(inputValue));
+
+  var span = document.createElement("SPAN");
+  span.className = "close";
+  span.appendChild(document.createTextNode("\u00D7"));
+  span.onclick = function () {
+    this.parentElement.style.display = "none";
+  };
+  li.appendChild(span);
+
+  document.getElementById("todo-list").appendChild(li);
+  document.getElementById("todo-entry").value = "";
+}
+
+document.getElementById("todo-add").addEventListener("click", newElement);
+
+// press "ENTER" to add
+document.getElementById("todo-entry").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") newElement();
+});
