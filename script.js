@@ -43,7 +43,7 @@ function showPreferences() {
 // ----- TODO TAB STUFF ----- //
 
 // make x button - https://www.w3schools.com/howto/howto_js_todolist.asp
-var todoList = document.getElementsByTagName("LI");
+var todoList = document.querySelectorAll("#todo-list li");
 var i;
 for (i = 0; i < todoList.length; i++) {
   var span = document.createElement("SPAN");
@@ -63,7 +63,7 @@ for (i = 0; i < x.length; i++) {
 }
 
 // show check mark when list item clicked
-var list = document.querySelector('ul');
+var list = document.getElementById("todo-list");
 list.addEventListener('click', function(ev) {
   if (ev.target.tagName === 'LI') {
     ev.target.classList.toggle('checked');
