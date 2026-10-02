@@ -35,7 +35,7 @@ section.text.active {
 .app-container {
   width: 640px;
   height: 960px;
-  background-color: white;
+  background-color: #DCEEFF;
   position: relative;
   margin: 20px auto;
   /* Make main content and navbar stack on each other with flex-col */
@@ -60,8 +60,20 @@ section.text.active {
 }
 
 .nav-container button {
-  font-size: 20px;
-  padding: 12px 18px;
+  flex: 1;
+  font-size: 16px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background-color: #A8D1F0;
+  border: none;
+}
+
+/* Change background color of buttons on hover */
+.tablink:hover {
+  background-color: #72B5E8;
 }
 
 .nav-container button img {

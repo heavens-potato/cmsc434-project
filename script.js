@@ -1,12 +1,27 @@
-function showTab(id) {
-  document.querySelectorAll("section").forEach((tab) => {
-    tab.classList.remove("active");
-  });
+function showTab(id, element) {
+  // Hide all sections
+  var sections = document.querySelectorAll("section");
 
+  for (var i = 0; i < sections.length; i++) {
+    sections[i].classList.remove("active");
+  }
+
+  // Remove background color from all tab buttons
+  var tablinks = document.getElementsByClassName("tablink");
+
+  for (var i = 0; i < tablinks.length; i++) {
+    tablinks[i].style.backgroundColor = "";
+  }
+
+  // Show selected section
   document.getElementById(id).classList.add("active");
+
+  // Change selected tab color
+  element.style.backgroundColor = "#72B5E8";
 }
 
-showTab("text");
+// Open Text tab by default
+document.getElementById("defaultOpen").click();
 
 function profileNotification() {
   document.getElementById("profile_pop_up").showModal()

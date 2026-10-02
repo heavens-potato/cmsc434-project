@@ -121,16 +121,29 @@
   
     <!-- Nav bar container -->
     <div class="nav-container">
-      <button onclick="showTab('text')">Text</button>
-      <button onclick="showTab('lr')">LR</button>
-      <button onclick="showTab('colors')">Colors</button>
-      <button onclick="showTab('profile')">
+      <button class="tablink" id="defaultOpen" onclick="showTab('text', this)">
+        <img src="text.png" alt="Text">
+        Text
+      </button>
+      <button class="tablink" onclick="showTab('lr', this)">
+        <img src="arrow.png" alt="Arrow">
+        LR
+      </button>
+      <button class="tablink" onclick="showTab('colors', this)">
+        <img src="colors.png" alt="Color Palate">
+        Colors
+      </button>
+      <button class="tablink" onclick="showTab('profile', this)">
          <img src="happiness.png" alt="Smiley face">
          Profile
       </button>
-      <button onclick="showTab('choices')">
-        <img src="choose.png" alt="check boxes">Choices</button>
-      <button onclick="showTab('todo')">ToDo</button>
+      <button class="tablink" onclick="showTab('choices', this)">
+        <img src="choose.png" alt="check boxes">Choices
+      </button>  
+      <button class="tablink" onclick="showTab('todo', this)">
+        <img src="todo.png" alt="To-do list">ToDo
+      </button>
+
     </div>
   </div>
 
