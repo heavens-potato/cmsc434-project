@@ -112,6 +112,76 @@ section.text.active {
   text-align: center;
 }
 
+/* COLORS TAB STUFF */
+#colors {
+  background: pink;
+  flex: 1;
+  padding-bottom: 24px;
+}
+
+/* black and yellow lines requirement */
+#colors .color-line {
+  text-align: center;
+  font-weight: bold;
+  font-size: 24px;
+}
+#colors .line1 { background: black; color: yellow; }
+#colors .line2 { background: yellow; color: purple; }
+
+#colors .pie {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+#colors .pie-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 24px;
+  justify-content: flex-start;
+  font-family: monospace;
+  font-size: 18px;
+  color: #555;
+}
+#colors .pie-legend li {
+  background: none;
+  padding: 0;
+}
+#colors .swatch {
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border: 2px solid white;
+  box-sizing: border-box;
+}
+#colors .roses   { background: #FF1744; }
+#colors .violets { background: #D500F9; }
+#colors .tulips  { background: #FFD600; }
+
+/* TODO TAB STUFF */
+#todo-list {
+  margin: 0;
+  padding: 0;
+}
+
+#todo-list li {
+  position: relative;
+  padding: 12px 8px 12px 40px;
+  background: #eee;
+  font-size: 18px;
+  transition: 0.2s;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+
 /* TODO TAB STUFF */
 #todo {
   background: pink;
@@ -182,23 +252,18 @@ ul li {
 }
 
 /* alternate list entry colors */
-ul li:nth-child(odd) {
-  background: #f9f9f9;
-}
-
-ul li:hover {
-  background: #ddd;
-}
+#todo-list li:nth-child(odd) { background: #f9f9f9; }
+#todo-list li:hover { background: #ddd; }
 
 /* strikes out clicked entry */
-ul li.checked {
+#todo-list li.checked {
   background: #888;
   color: #fff;
   text-decoration: line-through;
 }
 
 /* "checked" mark when clicked on */
-ul li.checked::before {
+#todo-list li.checked::before {
   content: '';
   position: absolute;
   border-color: #fff;
