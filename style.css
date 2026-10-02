@@ -128,6 +128,7 @@ section.text.active {
 #colors .line1 { background: black; color: yellow; }
 #colors .line2 { background: yellow; color: purple; }
 
+/* pie chart stuff */
 #colors .pie {
   display: block;
   width: 100%;
