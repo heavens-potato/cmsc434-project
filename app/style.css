@@ -157,6 +157,10 @@ h3 {
   cursor: pointer;
 }
 
+a {
+  text-decoration: none;
+}
+
 /* A lil inheritance/subclass action here so that we can have identically styled buttons with different colors */
 .home-button-green {
   background-color: var(--color-green);
