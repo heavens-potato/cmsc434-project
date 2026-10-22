@@ -1,0 +1,175 @@
+/* Root styling to add color/font/weight */
+:root {
+  /* Color variables */
+  --color-bg: #F2E6D0;
+  --color-text: #000B47;
+  --color-turquoise: #14BDC8;
+  --color-yellow: #FFD60A;
+  --color-green: #00BF63;
+  --color-orange: #FF914D;
+  --color-purple: #CB6CE6;
+
+  /* Setting font */
+  --font-main: 'Inter';
+
+  /* Setting font sizes */
+  --text-title: 50px;
+  --text-subtitle: 40px;
+  --text-body: 36px;
+
+  /* weights */
+  --weight-title: bold;
+  --weight-subtitle: semi-bold;
+  --weight-body: regular;
+}
+
+/* Setting text styles for different texts */
+h1 {
+  color: var(--color-text);
+  font-size: var(--text-title);
+  font-weight: var(--weight-title);
+  margin: 0;
+}
+
+h2 {
+  color: var(--color-text);
+  font-size: var(--text-subtitle);
+  font-weight: var(--weight-subtitle);
+  margin: 0;
+}
+
+h3 {
+  color: var(--color-text);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  margin: 0;
+}
+
+/* Tabler icon styling (ti is for tabler icon) */
+.ti {
+  font-size: 40px;
+  color: var(--color-text);
+}
+
+/* Container for the entire app, including both the main area and navbar */
+.app-container {
+  width: 640px;
+  height: 960px;
+  position: relative;
+  margin: 20px auto;
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Container for the main home page */
+.home-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* style the Got It? title to add a bit of padding */
+.home-title {
+  margin-top: 10px;
+}
+
+/* Container for the navbar with HOME and three icons */
+.nav-bar {
+  width: 100%;
+  /* border-box so that element width calc includes padding and padding won't go beyond nav-bar div */
+  box-sizing: border-box;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: #000B47 3px solid;
+}
+
+/* Make the clickable icons cursor pointer */
+.ti-home {
+  cursor: pointer;
+}
+.ti-user-circle {
+  cursor: pointer;
+}
+.ti-x {
+  cursor: pointer;
+}
+
+.home-body {
+  width: 100%;
+  /* Same use of border-box so that padding stays inside the div! */
+  box-sizing: border-box;
+  padding: 5px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Styling for alerts box */
+.alerts {
+  width: 100%;
+}
+
+/* Styling for each individual alert */
+.home-alert {
+  width: 100%;
+  /* Same use of border-box so that padding stays inside the div! */
+  box-sizing: border-box;
+  padding: 10px;
+  background-color: var(--color-orange);
+  border: #000B47 3px solid;
+  border-radius: 12px;
+  box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.home-buttons-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Styling for how each button on home looks */
+.home-button {
+  width: 100%;
+  /* Same use of border-box so that padding stays inside the div! */
+  box-sizing: border-box;
+  padding: 10px;
+  border: #000B47 3px solid;
+  border-radius: 12px;
+  box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
+  display: flex;
+
+  /* Set the layout of items within the button to be horizontal and spaced out  */
+  flex-direction: row;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+/* A lil inheritance/subclass action here so that we can have identically styled buttons with different colors */
+.home-button-green {
+  background-color: var(--color-green);
+}
+
+.home-button-yellow {
+  background-color: var(--color-yellow);
+}
+
+.home-button-purple {
+  background-color: var(--color-purple);
+}
+
+.home-button-turquoise {
+  background-color: var(--color-turquoise);
+}

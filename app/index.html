@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+
+<head>
+  <title>Got It?</title>
+  <!-- Font imports here since Inter is a web font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <!-- Tabler icon import -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
+</head>
+
+<body>
+  <!-- Main app container -->
+  <div class="app-container">
+
+    <!-- App title -->
+    <h2 class="home-title">Got It?</h2>
+
+    <!-- Home page -->
+    <div class="home-page">
+
+      <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
+      <div class="nav-bar">
+        <i class="ti ti-home"></i>
+        <h1>HOME</h1>
+        <i class="ti ti-user-circle"></i>
+      </div>
+
+      <!-- body of the home page, containing alerts and all the features of the app -->
+      <div class="home-body">
+
+        <!-- Date header -->
+        <h2>Today: October 22</h2>
+
+        <!-- Alerts container -->
+        <div class="alerts">
+
+          <!-- One individual alert -->
+          <div class="home-alert">
+            <!-- One alert contains the laert icon, the alert message, and an x icon to dismiss the alert -->
+            <i class="ti ti-alert-triangle"></i>
+            <h3>Next grocery run in 12 days</h3>
+            <i class="ti ti-x"></i>
+          </div>
+
+          <div class="home-alert">
+            <i class="ti ti-alert-triangle"></i>
+            <h3>5 items expiring soon</h3>
+            <i class="ti ti-x"></i>
+          </div>
+        </div>
+
+        <!-- Feature buttons container -->
+        <div class="home-buttons-container">
+
+          <!-- One individual button -->
+          <div class="home-button home-button-green">
+            <!-- One button contains the icon, the title, and a right arrow to indicate it is clickable -->
+            <i class="ti ti-fridge"></i>
+            <h3>What's in Stock?</h3>
+            <i class="ti ti-chevron-right"></i>
+          </div>
+
+           <div class="home-button home-button-yellow">
+            <i class="ti ti-shopping-cart"></i>
+            <h3>Grocery Lists</h3>
+            <i class="ti ti-chevron-right"></i>
+          </div>
+
+           <div class="home-button home-button-turquoise">
+            <i class="ti ti-notebook"></i>
+            <h3>Recipes</h3>
+            <i class="ti ti-chevron-right"></i>
+          </div>
+
+           <div class="home-button home-button-purple">
+            <i class="ti ti-users"></i>
+            <h3>Household Members</h3>
+            <i class="ti ti-chevron-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Link to script outside all divs -->
+  <script src="script.js"></script>
+</body>
+
+</html>
