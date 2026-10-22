@@ -88,7 +88,7 @@ h3 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: #000B47 3px solid;
+  border-bottom: var(--color-text) 3px solid;
 }
 
 /* Make the clickable icons cursor pointer */
@@ -111,6 +111,7 @@ h3 {
   flex-direction: column;
   align-items: center;
   gap: 40px;
+  margin-top: 40px;
 }
 
 /* Styling for alerts box */
@@ -125,7 +126,7 @@ h3 {
   box-sizing: border-box;
   padding: 10px;
   background-color: var(--color-orange);
-  border: #000B47 3px solid;
+  border: var(--color-text) 3px solid;
   border-radius: 12px;
   box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
   display: flex;
@@ -146,7 +147,7 @@ h3 {
   /* Same use of border-box so that padding stays inside the div! */
   box-sizing: border-box;
   padding: 10px;
-  border: #000B47 3px solid;
+  border: var(--color-text) 3px solid;
   border-radius: 12px;
   box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
   display: flex;
@@ -161,7 +162,7 @@ a {
   text-decoration: none;
 }
 
-/* A lil inheritance/subclass action here so that we can have identically styled buttons with different colors */
+/* A lil subclass action here so that we can have identically styled buttons with different colors */
 .home-button-green {
   background-color: var(--color-green);
 }
@@ -176,4 +177,19 @@ a {
 
 .home-button-turquoise {
   background-color: var(--color-turquoise);
+}
+
+/* Additional styles here so buttons look consistent across pages and only changes are made where needed */
+.new-grocery-list-button {
+  border: var(--color-text) 3px dashed;
+  box-shadow: None;
+}
+
+.back-button {
+  border: None;
+  box-shadow: None;
+  background-color: None;
+  justify-content: flex-start;
+  gap: 20px;
+  align-items: center;
 }
