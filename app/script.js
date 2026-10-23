@@ -35,6 +35,27 @@ const groceryLists = {
   },
 };
 
+// dummy inventory data
+const inventoryLists = {
+  fridge: {
+    name: "Fridge",
+    items: [
+      { id: 1, name: "Ground Beef", quantity: 2, unit: "lbs", expirationDate: "2026-10-28"},
+      { id: 2, name: "Eggs", quantity: 16, unit: "count", expirationDate: "2026-11-12"},
+      { id: 3, name: "Milk", quantity: 1, unit: "gallon", expirationDate: "2026-10-29"},
+    ],
+  },
+
+  pantry: {
+    name: "Pantry",
+    items: [
+      { id: 1, name: "Spaghetti", quantity: 5, unit: "lbs", expirationDate: "2027-04-21"},
+      { id: 2, name: "Fruit loops", quantity: 1, unit: "box", expirationDate: "2027-09-30"},
+      { id: 3, name: "Water", quantity: 1, unit: "case", expirationDate: "2028-10-31"},
+    ],
+  },
+};
+
 // Load saved grocery lists from localStorage
 const savedGroceryLists = localStorage.getItem("groceryLists");
 
