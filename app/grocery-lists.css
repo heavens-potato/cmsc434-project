@@ -46,6 +46,10 @@
   display: none;
 }
 
+.grocery-sort-green select {
+  background-color: var(--color-green);
+}
+
 /* Column headings */
 .grocery-list-header {
   display: grid;
@@ -131,6 +135,10 @@
 /* Keep hidden add button hidden */
 .add-item-button[hidden] {
   display: none;
+}
+
+.add-item-button-green {
+  background-color: var(--color-green);
 }
 
 /* Add item form */

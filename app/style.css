@@ -212,3 +212,10 @@ a {
   border-radius: 12px;
   box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
 }
+
+.green-box {
+  background-color: var(--color-green);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
+}
