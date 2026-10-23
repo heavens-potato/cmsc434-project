@@ -193,3 +193,18 @@ a {
   gap: 20px;
   align-items: center;
 }
+
+/* Shared yellow box styling */
+.yellow-box {
+  background-color: var(--color-yellow);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.turquoise-box {
+  background-color: var(--color-turquoise);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
+}

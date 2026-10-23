@@ -1,0 +1,209 @@
+/* Grocery list container */
+.grocery-list {
+  width: 100%;
+}
+
+/* Back button and sorting on same row */
+.grocery-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.grocery-toolbar .home-buttons-container {
+  margin: 0;
+  width: auto;
+  height: auto;
+}
+
+/* Sorting dropdown */
+.grocery-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grocery-sort label {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.grocery-sort select {
+  font-family: var(--font-main);
+  font-size: 20px;
+  color: var(--color-text);
+  background-color: var(--color-yellow);
+  border: 2px solid var(--color-text);
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.grocery-sort[hidden] {
+  display: none;
+}
+
+/* Column headings */
+.grocery-list-header {
+  display: grid;
+  grid-template-columns: 35% 25% 15% 25%;
+  padding: 12px 10px;
+  border-bottom: 3px solid var(--color-text);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Grocery item layout */
+.grocery-item {
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 35% 25% 15% 25%;
+  align-items: center;
+  padding: 15px 10px;
+  margin-top: 12px;
+  font-size: 24px;
+}
+
+/* Center checkbox column */
+.grocery-list-header span:last-child {
+  text-align: center;
+}
+
+.grocery-item input[type="checkbox"] {
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  justify-self: center;
+  accent-color: var(--color-green);
+  cursor: pointer;
+}
+
+/* Edit and delete buttons */
+.grocery-item-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.grocery-item-actions button {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-size: 26px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* Cross out purchased items */
+.grocery-item:has(input:checked) span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+/* Add item button */
+.add-item-button {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--color-yellow);
+  border: 3px dashed var(--color-text);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-family: var(--font-main);
+  font-size: 24px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* Add item form */
+.add-item-form {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--color-bg);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 15px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Keep hidden form hidden */
+.add-item-form[hidden] {
+  display: none;
+}
+
+.add-item-form h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.add-item-form label {
+  font-size: 22px;
+}
+
+.add-item-form input,
+.add-item-form select {
+  padding: 12px;
+  font-size: 22px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  font-family: var(--font-main);
+}
+
+/* Save and cancel buttons */
+.add-item-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.add-item-actions button {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  font-size: 22px;
+  font-weight: bold;
+  font-family: var(--font-main);
+  color: var(--color-text);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.add-item-actions button[type="submit"] {
+  background-color: var(--color-green);
+}
+
+.add-item-actions button[type="button"] {
+  background-color: var(--color-orange);
+}
+
+.home-body {
+  justify-content: flex-start;
+  gap: 0px;
+}
+
+/* Reset button outside phone prototype */
+#reset-demo-button {
+  display: block;
+  margin: 15px auto;
+  padding: 10px 20px;
+  background-color: #eeeeee;
+  color: #333;
+  border: 2px solid #333;
+  border-radius: 8px;
+  font-family: var(--font-main);
+  font-size: 16px;
+  cursor: pointer;
+}
