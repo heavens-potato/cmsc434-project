@@ -1,78 +1,88 @@
 <!doctype html>
 <html>
-
-<head>
+  <head>
     <title>Grocery Lists</title>
     <!-- Font imports here since Inter is a web font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="grocery-lists.css">
     <!-- Tabler icon import -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
-</head>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css"
+    />
+  </head>
 
-<body>
+  <body>
     <!-- Main app container -->
     <div class="app-container">
+      <!-- App title -->
+      <h2 class="home-title">Got It?</h2>
 
-        <!-- App title -->
-        <h2 class="home-title">Got It?</h2>
-
-        <!-- Home page -->
-        <div class="home-page">
-
-            <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
-            <div class="nav-bar">
-                <a href="index.html">
-                    <i class="ti ti-home"></i>
-                </a>
-                <h1>GROCERY LISTS</h1>
-                <a href="account.html">
-                    <i class="ti ti-user-circle"></i>
-                </a>
-            </div>
-
-            <!-- body of the home page, containing alerts and all the features of the app -->
-            <div class="home-body">
-
-                <!-- Feature buttons container -->
-                <div class="home-buttons-container">
-                    <!-- Reused grocery list button from home page -->
-                    <a href="trader-joes-list.html">
-                        <div class="home-button home-button-yellow">
-                            <h3>Trader Joe's Run</h3>
-                            <i class="ti ti-chevron-right"></i>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Feature buttons container -->
-                <div class="home-buttons-container">
-                    <!-- Reused grocery list button from home page -->
-                    <a href="costco-list.html">
-                        <div class="home-button home-button-yellow">
-                            <h3>Costco</h3>
-                            <i class="ti ti-chevron-right"></i>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Feature buttons container -->
-                <div class="home-buttons-container">
-                    <!-- Reused grocery list button from home page -->
-                    <a href="grocery-lists.html">
-                        <div class="home-button home-button-yellow new-grocery-list-button">
-                            <h3>New list</h3>
-                            <i class="ti ti-plus"></i>
-                        </div>
-                    </a>
-                </div>
-            </div>
+      <!-- Home page -->
+      <div class="home-page">
+        <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
+        <div class="nav-bar">
+          <a href="index.html">
+            <i class="ti ti-home"></i>
+          </a>
+          <h1>GROCERY LISTS</h1>
+          <a href="account.html">
+            <i class="ti ti-user-circle"></i>
+          </a>
         </div>
 
-        <!-- Link to script outside all divs -->
-        <script src="script.js"></script>
-</body>
+        <!-- body of the home page, containing alerts and all the features of the app -->
+        <div class="home-body">
+          <!-- Grocery lists appear here -->
+          <div id="grocery-lists-container"></div>
 
+          <!-- Feature buttons container -->
+          <div class="home-buttons-container">
+            <button
+              id="new-list-button"
+              class="home-button home-button-yellow new-grocery-list-button"
+            >
+              <h3>New List</h3>
+              <i class="ti ti-plus"></i>
+            </button>
+          </div>
+
+          <form id="new-list-form" hidden>
+<h3 id="list-form-title">Create Grocery List</h3>
+
+    <label for="new-list-name">List Name</label>
+    <input
+        type="text"
+        id="new-list-name"
+        placeholder="Enter list name"
+        required
+    >
+
+    <div class="form-buttons">
+        <button type="submit" id="save-list-button">
+            Create List
+        </button>
+
+        <button type="button" id="cancel-new-list">
+            Cancel
+        </button>
+    </div>
+          </form>
+        </div>
+      </div>
+      
+    </div>
+<!-- Reset demo data -->
+    <button id="reset-demo-button" type="button">Reset Demo Data</button>
+    
+
+    <!-- Link to script outside all divs -->
+    <script src="script.js"></script>
+  </body>
 </html>

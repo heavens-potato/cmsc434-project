@@ -1,24 +1,206 @@
-/* Grocery list container */
+/* Shared grocery list layout */
+.home-body {
+  justify-content: flex-start;
+  gap: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Grocery list overview */
+#grocery-lists-container {
+  width: 100%;
+}
+
+#grocery-lists-container .grocery-list-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.grocery-list-row > a {
+  flex: 1;
+  min-width: 0;
+}
+
+.grocery-list-row .home-button {
+  height: 100%;
+  margin: 0;
+  align-items: center;
+}
+
+.grocery-list-row .home-button h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.grocery-menu-container {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.grocery-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--color-yellow);
+  color: var(--color-text);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.grocery-menu-button .ti {
+  font-size: 30px;
+}
+
+.grocery-options-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 190px;
+  background: white;
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.grocery-menu-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background: white;
+  color: var(--color-text);
+  font: 16px var(--font-main);
+  text-align: left;
+  cursor: pointer;
+}
+
+.grocery-menu-option:hover {
+  background: var(--color-yellow);
+}
+
+.grocery-menu-option .ti {
+  font-size: 22px;
+}
+
+.grocery-menu-option.delete-option {
+  color: var(--color-red);
+}
+
+.grocery-menu-option.delete-option .ti {
+  color: var(--color-red);
+}
+
+/* New list button */
+.new-grocery-list-button {
+  width: 100%;
+  align-items: center;
+  border-style: dashed;
+  font-family: var(--font-main);
+  color: var(--color-text);
+}
+
+/* Create/Edit list form */
+#new-list-form,
+.add-item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  margin-top: 15px;
+  background: var(--color-bg);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+}
+
+#new-list-form h3,
+.add-item-form h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#new-list-form label,
+.add-item-form label {
+  font-size: 22px;
+}
+
+#new-list-form input,
+.add-item-form input,
+.add-item-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  font: 22px var(--font-main);
+}
+
+#new-list-form .form-buttons,
+.add-item-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+#new-list-form .form-buttons button,
+.add-item-actions button {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 8px;
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  color: var(--color-text);
+  font: bold 22px var(--font-main);
+  cursor: pointer;
+}
+
+#save-list-button,
+.add-item-actions button[type="submit"] {
+  background: var(--color-green);
+}
+
+#cancel-new-list,
+.add-item-actions button[type="button"] {
+  background: var(--color-orange);
+}
+
+/* Individual grocery list page */
 .grocery-list {
   width: 100%;
 }
 
-/* Back button and sorting on same row */
 .grocery-toolbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   width: 100%;
   margin-bottom: 10px;
 }
 
 .grocery-toolbar .home-buttons-container {
-  margin: 0;
   width: auto;
   height: auto;
+  margin: 0;
 }
 
-/* Sorting dropdown */
 .grocery-sort {
   display: flex;
   align-items: center;
@@ -31,50 +213,40 @@
 }
 
 .grocery-sort select {
-  font-family: var(--font-main);
-  font-size: 20px;
+  padding: 10px;
+  background: var(--color-yellow);
   color: var(--color-text);
-  background-color: var(--color-yellow);
   border: 2px solid var(--color-text);
   border-radius: 10px;
-  padding: 10px;
-  cursor: pointer;
   box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
+  font: 20px var(--font-main);
+  cursor: pointer;
 }
 
-.grocery-sort[hidden] {
-  display: none;
-}
-
-/* Column headings */
-.grocery-list-header {
+.grocery-list-header,
+.grocery-item {
   display: grid;
   grid-template-columns: 35% 25% 15% 25%;
+  box-sizing: border-box;
+  width: 100%;
   padding: 12px 10px;
+}
+
+.grocery-list-header {
   border-bottom: 3px solid var(--color-text);
   font-size: 22px;
   font-weight: bold;
 }
 
-.grocery-list-header[hidden] {
-  display: none;
+.grocery-list-header span:last-child {
+  text-align: center;
 }
 
-/* Grocery item layout */
 .grocery-item {
-  width: 100%;
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: 35% 25% 15% 25%;
   align-items: center;
   padding: 15px 10px;
   margin-top: 10px;
   font-size: 24px;
-}
-
-/* Center checkbox column */
-.grocery-list-header span:last-child {
-  text-align: center;
 }
 
 .grocery-item input[type="checkbox"] {
@@ -86,7 +258,6 @@
   cursor: pointer;
 }
 
-/* Edit and delete buttons */
 .grocery-item-actions {
   display: flex;
   justify-content: center;
@@ -94,126 +265,44 @@
 }
 
 .grocery-item-actions button {
+  padding: 5px;
   background: none;
-  border: none;
+  border: 0;
   color: var(--color-text);
   font-size: 26px;
   cursor: pointer;
-  padding: 5px;
 }
 
-/* Cross out purchased items */
 .grocery-item:has(input:checked) span {
   text-decoration: line-through;
   opacity: 0.55;
 }
 
-/* Add item button */
 .add-item-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
   box-sizing: border-box;
-  background-color: var(--color-yellow);
+  padding: 20px;
+  margin-top: 15px;
+  background: var(--color-yellow);
+  color: var(--color-text);
   border: 3px dashed var(--color-text);
   border-radius: 12px;
-  padding: 20px;
-  margin-top: 15px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  font-family: var(--font-main);
-  font-size: 24px;
-  color: var(--color-text);
+  font: 24px var(--font-main);
   cursor: pointer;
 }
 
-/* Keep hidden add button hidden */
-.add-item-button[hidden] {
-  display: none;
-}
-
-/* Add item form */
-.add-item-form {
-  width: 100%;
-  box-sizing: border-box;
-  background-color: var(--color-bg);
-  border: 3px solid var(--color-text);
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 15px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Keep hidden form hidden */
-.add-item-form[hidden] {
-  display: none;
-}
-
-.add-item-form h3 {
-  font-size: 28px;
-  margin-bottom: 10px;
-}
-
-.add-item-form label {
-  font-size: 22px;
-}
-
-.add-item-form input,
-.add-item-form select {
-  padding: 12px;
-  font-size: 22px;
-  border: 2px solid var(--color-text);
-  border-radius: 8px;
-  font-family: var(--font-main);
-}
-
-/* Save and cancel buttons */
-.add-item-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.add-item-actions button {
-  flex: 1;
-  min-width: 0;
-  padding: 14px;
-  font-size: 22px;
-  font-weight: bold;
-  font-family: var(--font-main);
-  color: var(--color-text);
-  border: 3px solid var(--color-text);
-  border-radius: 12px;
-  cursor: pointer;
-}
-
-.add-item-actions button[type="submit"] {
-  background-color: var(--color-green);
-}
-
-.add-item-actions button[type="button"] {
-  background-color: var(--color-orange);
-}
-
-.home-body {
-  justify-content: flex-start;
-  gap: 0px;
-}
-
-/* Reset button outside phone prototype */
+/* Reset button stays outside the phone */
 #reset-demo-button {
   display: block;
   margin: 15px auto;
   padding: 10px 20px;
-  background-color: #eeeeee;
+  background: #eee;
   color: #333;
   border: 2px solid #333;
   border-radius: 8px;
-  font-family: var(--font-main);
-  font-size: 16px;
+  font: 16px var(--font-main);
   cursor: pointer;
 }

@@ -39,7 +39,13 @@ const groceryLists = {
 const savedGroceryLists = localStorage.getItem("groceryLists");
 
 if (savedGroceryLists) {
-  Object.assign(groceryLists, JSON.parse(savedGroceryLists));
+  const savedLists = JSON.parse(savedGroceryLists);
+
+  Object.keys(groceryLists).forEach((listId) => {
+    delete groceryLists[listId];
+  });
+
+  Object.assign(groceryLists, savedLists);
 }
 
 // Save grocery lists to localStorage
@@ -47,16 +53,258 @@ function saveGroceryLists() {
   localStorage.setItem("groceryLists", JSON.stringify(groceryLists));
 }
 
+// Display all grocery lists on the grocery lists page
+
+
+function renderGroceryLists() {
+  const container = document.getElementById("grocery-lists-container");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  Object.entries(groceryLists).forEach(([listId, list]) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "home-buttons-container grocery-list-row";
+
+    // Main button to open grocery list
+    const link = document.createElement("a");
+    link.href = `grocery-list.html?id=${encodeURIComponent(listId)}`;
+
+    const button = document.createElement("div");
+    button.className = "home-button home-button-yellow";
+
+    const title = document.createElement("h3");
+    title.textContent = list.name;
+
+    const icon = document.createElement("i");
+    icon.className = "ti ti-chevron-right";
+
+    button.appendChild(title);
+    button.appendChild(icon);
+    link.appendChild(button);
+
+    // Three-dot menu button
+    const menuButton = document.createElement("button");
+    menuButton.type = "button";
+    menuButton.className = "grocery-menu-button";
+    menuButton.innerHTML = '<i class="ti ti-dots-vertical"></i>';
+    menuButton.setAttribute("aria-label", `Options for ${list.name}`);
+    menuButton.setAttribute("aria-expanded", "false");
+
+    // Dropdown menu
+    const menu = document.createElement("div");
+    menu.className = "grocery-options-menu";
+    menu.hidden = true;
+
+    // Helper to create menu options
+    function createMenuOption(text, iconClass, onClick) {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "grocery-menu-option";
+      option.innerHTML = `<i class="ti ${iconClass}"></i>`;
+
+      const label = document.createElement("span");
+      label.textContent = text;
+      option.appendChild(label);
+
+      option.addEventListener("click", () => {
+        menu.hidden = true;
+        menuButton.setAttribute("aria-expanded", "false");
+        onClick();
+      });
+
+      return option;
+    }
+
+    // Rename option
+    menu.appendChild(
+      createMenuOption("Rename List", "ti-pencil", () => {
+        openListForm(listId);
+      })
+    );
+
+    // Duplicate option
+    menu.appendChild(
+      createMenuOption("Duplicate List", "ti-copy", () => {
+        duplicateGroceryList(listId);
+      })
+    );
+
+    // Delete option
+    const deleteOption = createMenuOption(
+      "Delete List",
+      "ti-trash",
+      () => {
+        deleteGroceryList(listId);
+      }
+    );
+    deleteOption.classList.add("delete-option");
+    menu.appendChild(deleteOption);
+
+    // Open/close the menu
+    menuButton.addEventListener("click", () => {
+      const shouldOpen = menu.hidden;
+
+      // Close any other open menus
+      document.querySelectorAll(".grocery-options-menu").forEach((otherMenu) => {
+        otherMenu.hidden = true;
+      });
+
+      document.querySelectorAll(".grocery-menu-button").forEach((otherButton) => {
+        otherButton.setAttribute("aria-expanded", "false");
+      });
+
+      menu.hidden = !shouldOpen;
+      menuButton.setAttribute("aria-expanded", String(shouldOpen));
+    });
+
+    const menuContainer = document.createElement("div");
+    menuContainer.className = "grocery-menu-container";
+    menuContainer.appendChild(menuButton);
+    menuContainer.appendChild(menu);
+
+    wrapper.appendChild(link);
+    wrapper.appendChild(menuContainer);
+
+    container.appendChild(wrapper);
+  });
+}
+
+
+// Duplicate an existing grocery list
+function duplicateGroceryList(listId) {
+  const originalList = groceryLists[listId];
+
+  if (!originalList) return;
+
+  // Generate a unique ID for the copied list
+  const newListId = `list-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+  // Copy the list and all its items
+  groceryLists[newListId] = {
+    name: `${originalList.name} (Copy)`,
+    items: originalList.items.map((item) => ({ ...item })),
+  };
+
+  // Save the new list
+  saveGroceryLists();
+
+  // Refresh the displayed grocery lists
+  renderGroceryLists();
+}
+
+function deleteGroceryList(listId) {
+  if (!groceryLists[listId]) return;
+
+  delete groceryLists[listId];
+
+  saveGroceryLists();
+  renderGroceryLists();
+}
+
+
+// Display lists when page loads
+renderGroceryLists();
+
+const newListButton = document.getElementById("new-list-button");
+const newListForm = document.getElementById("new-list-form");
+
+let editingListId = null;
+
+if (newListButton && newListForm) {
+  const cancelButton = document.getElementById("cancel-new-list");
+  const listNameInput = document.getElementById("new-list-name");
+  const formTitle = document.getElementById("list-form-title");
+  const saveButton = document.getElementById("save-list-button");
+  const listsContainer = document.getElementById("grocery-lists-container");
+
+  // Open form for creating or renaming a list
+  function openListForm(listId = null) {
+    editingListId = listId;
+    newListForm.reset();
+
+    if (listId && groceryLists[listId]) {
+      formTitle.textContent = "Edit Grocery List";
+      saveButton.textContent = "Save Changes";
+      listNameInput.value = groceryLists[listId].name;
+    } else {
+      formTitle.textContent = "Create Grocery List";
+      saveButton.textContent = "Create List";
+    }
+
+    listsContainer.hidden = true;
+    newListButton.parentElement.hidden = true;
+    newListForm.hidden = false;
+  }
+
+  // Close form and return to lists
+  function closeListForm() {
+    newListForm.reset();
+    newListForm.hidden = true;
+    editingListId = null;
+
+    listsContainer.hidden = false;
+    newListButton.parentElement.hidden = false;
+  }
+
+  // Create new list button
+  newListButton.addEventListener("click", () => {
+    openListForm();
+  });
+
+  // Cancel button
+  cancelButton.addEventListener("click", closeListForm);
+
+  // Save new or edited list
+  newListForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = listNameInput.value.trim();
+
+    if (!name) return;
+
+    if (editingListId) {
+      // Rename existing list
+      groceryLists[editingListId].name = name;
+    } else {
+      // Create new list
+      const listId = `list-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+      groceryLists[listId] = {
+        name: name,
+        items: []
+      };
+    }
+
+    saveGroceryLists();
+    renderGroceryLists();
+    closeListForm();
+  });
+
+  // Make the form accessible to the edit buttons
+  window.openListForm = openListForm;
+}
+
 // Find grocery list on current page
 const groceryContainer = document.querySelector(".grocery-list");
 
 if (groceryContainer) {
-  const listId = groceryContainer.dataset.list;
+  // Get the list ID from the URL or existing HTML
+  const params = new URLSearchParams(window.location.search);
+  const listId = params.get("id") || groceryContainer.dataset.list;
   const groceryList = groceryLists[listId];
+
   const sortSelect = document.getElementById("grocery-sort-select");
   let currentSort = "default";
 
   if (groceryList) {
+    // Set the title for whichever grocery list is opened
+    const title = document.getElementById("grocery-list-title");
+    if (title) {
+      title.textContent = groceryList.name;
+    }
+
     const addButton = document.getElementById("add-item-button");
     const backButton = document.getElementById("back-button");
     const form = document.getElementById("add-item-form");
@@ -64,12 +312,14 @@ if (groceryContainer) {
     const saveButton = document.getElementById("save-item-button");
     const listHeader = groceryContainer.querySelector(".grocery-list-header");
     const listItems = groceryContainer.querySelector(".grocery-list-items");
+
     sortSelect.addEventListener("change", () => {
       currentSort = sortSelect.value;
       renderGroceryList();
     });
 
-    // Track which item is being edited (null means adding a new item)
+    // Track which item is being edited
+    // null means adding a new item
     let editingItem = null;
 
     // Show the form for adding or editing
@@ -93,7 +343,6 @@ if (groceryContainer) {
       listItems.hidden = true;
       addButton.hidden = true;
       backButton.hidden = true;
-      listHeader.hidden = true;
       sortSelect.parentElement.hidden = true;
       form.hidden = false;
     }
@@ -107,7 +356,6 @@ if (groceryContainer) {
       listHeader.hidden = false;
       sortSelect.parentElement.hidden = false;
       listItems.hidden = false;
-      listHeader.hidden = false;
       backButton.hidden = false;
       addButton.hidden = false;
     }
@@ -141,7 +389,8 @@ if (groceryContainer) {
           checked: false,
         });
       }
-      saveGroceryLists()
+
+      saveGroceryLists();
       renderGroceryList();
       closeItemForm();
     };
@@ -149,7 +398,8 @@ if (groceryContainer) {
     // Display grocery items
     function renderGroceryList() {
       listItems.innerHTML = "";
-      // Make a copy so sorting doesn't change the original list order
+
+      // Copy items so sorting doesn't change original order
       const sortedItems = [...groceryList.items];
 
       if (currentSort === "az") {
@@ -176,7 +426,7 @@ if (groceryContainer) {
 
         checkbox.addEventListener("change", () => {
           item.checked = checkbox.checked;
-          saveGroceryLists()
+          saveGroceryLists();
 
           if (currentSort === "unchecked") {
             renderGroceryList();
@@ -201,7 +451,8 @@ if (groceryContainer) {
           groceryList.items = groceryList.items.filter(
             (groceryItem) => groceryItem.id !== item.id,
           );
-          saveGroceryLists()
+
+          saveGroceryLists();
           renderGroceryList();
         };
 
