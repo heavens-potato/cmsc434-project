@@ -123,6 +123,11 @@
   cursor: pointer;
 }
 
+/* Keep hidden add button hidden */
+.add-item-button[hidden] {
+  display: none;
+}
+
 /* Add item form */
 .add-item-form {
   width: 100%;
