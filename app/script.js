@@ -39,6 +39,7 @@ const groceryLists = {
 const inventoryLists = {
   fridge: {
     name: "Fridge",
+    // For the expirationDate part the data type will be type="date" but it can be stored as a string since date.value is "YYYY-MM-DD"
     items: [
       { id: 1, name: "Ground Beef", quantity: 2, unit: "lbs", expirationDate: "2026-10-28"},
       { id: 2, name: "Eggs", quantity: 16, unit: "count", expirationDate: "2026-11-12"},
@@ -71,6 +72,10 @@ function saveGroceryLists() {
 // Find grocery list on current page
 const groceryContainer = document.querySelector(".grocery-list");
 
+// TODO: 
+// Add conditional here that renders, updates and stores items in inventoryList as well
+// The best way seems to be adding if statements that can determine when we're using groceryList vs inventoryList
+// this also future proofs for other features that also use lists (possibly profiles and recipes)
 if (groceryContainer) {
   const listId = groceryContainer.dataset.list;
   const groceryList = groceryLists[listId];

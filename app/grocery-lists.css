@@ -137,6 +137,7 @@
   display: none;
 }
 
+/* We will need to keep adding subclasses for different colors if we want to reuse styling */
 .add-item-button-green {
   background-color: var(--color-green);
 }
