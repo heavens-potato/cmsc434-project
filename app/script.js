@@ -58,6 +58,7 @@ if (groceryContainer) {
 
   if (groceryList) {
     const addButton = document.getElementById("add-item-button");
+    const backButton = document.getElementById("back-button");
     const form = document.getElementById("add-item-form");
     const formTitle = document.getElementById("item-form-title");
     const saveButton = document.getElementById("save-item-button");
@@ -91,6 +92,8 @@ if (groceryContainer) {
       listHeader.hidden = true;
       listItems.hidden = true;
       addButton.hidden = true;
+      backButton.hidden = true;
+      listHeader.hidden = true;
       sortSelect.parentElement.hidden = true;
       form.hidden = false;
     }
@@ -104,6 +107,8 @@ if (groceryContainer) {
       listHeader.hidden = false;
       sortSelect.parentElement.hidden = false;
       listItems.hidden = false;
+      listHeader.hidden = false;
+      backButton.hidden = false;
       addButton.hidden = false;
     }
 
@@ -224,10 +229,10 @@ if (groceryContainer) {
 const resetButton = document.getElementById("reset-demo-button");
 
 if (resetButton) {
-    resetButton.addEventListener("click", () => {
-        if (confirm("Reset all demo data to its original state?")) {
-            localStorage.removeItem("groceryLists");
-            location.reload();
-        }
-    });
+  resetButton.addEventListener("click", () => {
+    if (confirm("Reset all demo data to its original state?")) {
+      localStorage.removeItem("groceryLists");
+      location.reload();
+    }
+  });
 }

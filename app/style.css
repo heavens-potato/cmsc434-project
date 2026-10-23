@@ -194,6 +194,10 @@ a {
   align-items: center;
 }
 
+.back-button[hidden] {
+  display: none;
+}
+
 /* Shared yellow box styling */
 .yellow-box {
   background-color: var(--color-yellow);

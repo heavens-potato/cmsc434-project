@@ -9,7 +9,7 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .grocery-toolbar .home-buttons-container {
@@ -39,6 +39,7 @@
   border-radius: 10px;
   padding: 10px;
   cursor: pointer;
+  box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
 }
 
 .grocery-sort[hidden] {
@@ -55,6 +56,10 @@
   font-weight: bold;
 }
 
+.grocery-list-header[hidden] {
+  display: none;
+}
+
 /* Grocery item layout */
 .grocery-item {
   width: 100%;
@@ -63,7 +68,7 @@
   grid-template-columns: 35% 25% 15% 25%;
   align-items: center;
   padding: 15px 10px;
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: 24px;
 }
 
@@ -110,7 +115,7 @@
   background-color: var(--color-yellow);
   border: 3px dashed var(--color-text);
   border-radius: 12px;
-  padding: 15px;
+  padding: 20px;
   margin-top: 15px;
 
   display: flex;
