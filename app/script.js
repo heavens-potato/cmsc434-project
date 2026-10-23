@@ -35,6 +35,28 @@ const groceryLists = {
   },
 };
 
+// dummy inventory data
+const inventoryLists = {
+  fridge: {
+    name: "Fridge",
+    // For the expirationDate part the data type will be type="date" but it can be stored as a string since date.value is "YYYY-MM-DD"
+    items: [
+      { id: 1, name: "Ground Beef", quantity: 2, unit: "lbs", expirationDate: "2026-10-28"},
+      { id: 2, name: "Eggs", quantity: 16, unit: "count", expirationDate: "2026-11-12"},
+      { id: 3, name: "Milk", quantity: 1, unit: "gallon", expirationDate: "2026-10-29"},
+    ],
+  },
+
+  pantry: {
+    name: "Pantry",
+    items: [
+      { id: 1, name: "Spaghetti", quantity: 5, unit: "lbs", expirationDate: "2027-04-21"},
+      { id: 2, name: "Fruit loops", quantity: 1, unit: "box", expirationDate: "2027-09-30"},
+      { id: 3, name: "Water", quantity: 1, unit: "case", expirationDate: "2028-10-31"},
+    ],
+  },
+};
+
 // Load saved grocery lists from localStorage
 const savedGroceryLists = localStorage.getItem("groceryLists");
 
@@ -289,6 +311,10 @@ if (newListButton && newListForm) {
 // Find grocery list on current page
 const groceryContainer = document.querySelector(".grocery-list");
 
+// TODO: 
+// Add conditional here that renders, updates and stores items in inventoryList as well
+// The best way seems to be adding if statements that can determine when we're using groceryList vs inventoryList
+// this also future proofs for other features that also use lists (possibly profiles and recipes)
 if (groceryContainer) {
   // Get the list ID from the URL or existing HTML
   const params = new URLSearchParams(window.location.search);

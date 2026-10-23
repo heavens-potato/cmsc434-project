@@ -223,6 +223,12 @@
   cursor: pointer;
 }
 
+/* Green sorting variant */
+.grocery-sort-green select {
+  background-color: var(--color-green);
+}
+
+/* Shared grid layout */
 .grocery-list-header,
 .grocery-item {
   display: grid;
@@ -292,6 +298,11 @@
   border-radius: 12px;
   font: 24px var(--font-main);
   cursor: pointer;
+}
+
+/* Green add item button */
+.add-item-button-green {
+  background-color: var(--color-green);
 }
 
 /* Reset button stays outside the phone */
