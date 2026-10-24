@@ -741,7 +741,8 @@ if (inventoryContainer) {
       if (id.startsWith("storage-")) {
         const button = document.createElement("a");
         button.href = `custom-storage-area.html?id=${id}`;
-        button.textContent = area.name;
+        button.className = "home-button home-button-green";
+        button.innerHTML = `<h3>${area.name}</h3><i class="ti ti-chevron-right"></i>`;
         storageAreaContainer.appendChild(button);
       }
     });
