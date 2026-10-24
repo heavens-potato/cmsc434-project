@@ -220,3 +220,58 @@ a {
   border-radius: 12px;
   box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.35);
 }
+/* keep kidden elements hidden: */
+[hidden] {
+  display: none !important;
+}
+
+/* create new storage area form: */
+#new-storage-area-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  margin-top: 15px;
+  background: var(--color-bg);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+}
+
+#new-storage-area-form h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#new-storage-area-form label {
+  font-size: 22px;
+}
+
+#new-storage-area-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  font: 22px var(--font-main);
+}
+
+/* create new storage area form buttons: */
+#new-storage-area-form button {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 8px;
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  color: var(--color-text);
+  font: bold 22px var(--font-main);
+  cursor: pointer;
+}
+
+#new-storage-area-form button[type="submit"] {
+  background: var(--color-green); 
+}
+#new-storage-area-form button[type="button"] {
+  background: var(--color-orange); 
+}

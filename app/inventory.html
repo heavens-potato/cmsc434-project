@@ -59,13 +59,22 @@
 
                 <!-- Feature buttons container -->
                 <div class="home-buttons-container">
-                    <!-- Reused grocery list button from home page -->
-                    <a href="">
-                        <div class="home-button home-button-green new-grocery-list-button">
+                    <button type="button" id="new-storage-area-button"
+                        class="home-button home-button-green new-grocery-list-button">
                             <h3>New Storage Area</h3>
                             <i class="ti ti-plus"></i>
-                        </div>
-                    </a>
+                    </button>
+                </div>
+        
+
+                <form id="new-storage-area-form" hidden>
+                    <h3>Create a Storage Area</h3>
+                    <label for="storage-area-name">Storage Area Name</label>
+                    <input id="storage-area-name" type="text" placeholder="e.g. Freezer or Snack Cabinet" required>
+                    <button type="submit">Create</button>
+                    <button type="button" id="cancel-storage-area">Cancel</button>
+                </form>
+
                 </div>
             </div>
         </div>

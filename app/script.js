@@ -728,3 +728,23 @@ if (inventoryContainer) {
   }
 
   }
+
+  // adding a new storage area
+  const newStorageAreaButton = document.getElementById("new-storage-area-button");
+  const newStorageAreaForm = document.getElementById("new-storage-area-form");
+  const cancelStorageAreaButton = document.getElementById("cancel-storage-area");
+  
+  if (newStorageAreaButton && newStorageAreaForm) {
+    newStorageAreaButton.addEventListener("click", () => {
+      newStorageAreaForm.hidden = false;
+      newStorageAreaButton.hidden = true;
+    });
+  }
+
+  if (cancelStorageAreaButton && newStorageAreaForm && newStorageAreaButton) {
+    cancelStorageAreaButton.addEventListener("click", () => {
+      newStorageAreaForm.reset();
+      newStorageAreaForm.hidden = true;
+      newStorageAreaButton.hidden = false;
+    });
+  }
