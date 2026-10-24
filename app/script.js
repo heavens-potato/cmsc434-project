@@ -533,17 +533,17 @@ const inventoryContainer = document.querySelector(".grocery-list");
 
 if (inventoryContainer) {
 
-    const listId = inventoryContainer.dataset.list;
-    let inventoryList;
-
-    if (listId === "pantry") {
-        inventoryList = inventoryLists.pantry;
-
-    } else if (listId === "fridge") {
-        inventoryList = inventoryLists.fridge;
-    } 
+    const storageParams = new URLSearchParams(window.location.search);
+    const listId = storageParams.get("id") || inventoryContainer.dataset.list;
+    const inventoryList = inventoryLists[listId]
 
     if (inventoryList) {
+      const storageAreaTitle = document.getElementById("storage-area-title");
+
+      if (storageAreaTitle) {
+        storageAreaTitle.textContent = inventoryList.name.toUpperCase();
+      }
+
       const addButton = document.getElementById("add-item-button");
       const backButton = document.getElementById("back-button");
       const form = document.getElementById("add-item-form");
@@ -733,6 +733,19 @@ if (inventoryContainer) {
   const newStorageAreaButton = document.getElementById("new-storage-area-button");
   const newStorageAreaForm = document.getElementById("new-storage-area-form");
   const cancelStorageAreaButton = document.getElementById("cancel-storage-area");
+  const storageAreaNameInput = document.getElementById("storage-area-name");
+  const storageAreaContainer = document.getElementById("storage-areas-container");
+
+  if (storageAreaContainer) {
+    Object.entries(inventoryLists).forEach(([id, area]) => {
+      if (id.startsWith("storage-")) {
+        const button = document.createElement("a");
+        button.href = `custom-storage-area.html?id=${id}`;
+        button.textContent = area.name;
+        storageAreaContainer.appendChild(button);
+      }
+    });
+  }
   
   if (newStorageAreaButton && newStorageAreaForm) {
     newStorageAreaButton.addEventListener("click", () => {
@@ -748,3 +761,35 @@ if (inventoryContainer) {
       newStorageAreaButton.hidden = false;
     });
   }
+
+  if (newStorageAreaForm && storageAreaNameInput) {
+    newStorageAreaForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = storageAreaNameInput.value.trim();
+      
+      if (!name) {
+        return;
+      }
+
+      const storageAreaId = `storage-${Date.now()}`;
+
+      inventoryLists[storageAreaId] = {
+        name: name,
+        items: []
+      };
+
+      localStorage.setItem("inventoryLists", JSON.stringify(inventoryLists));
+
+      const storageAreaButton = document.createElement("a");
+      storageAreaButton.href = `custom-storage-area.html?id=${storageAreaId}`;
+      storageAreaButton.textContent = name;
+      storageAreaContainer.appendChild(storageAreaButton);
+
+      newStorageAreaForm.reset();
+      newStorageAreaForm.hidden = true;
+      newStorageAreaButton.hidden = false;
+    });
+  }
+
+  
