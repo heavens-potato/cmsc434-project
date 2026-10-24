@@ -552,13 +552,29 @@ if (inventoryContainer) {
       let editingInventoryItem = null;
       const listHeader = inventoryContainer.querySelector(".grocery-list-header");
       const listItems = inventoryContainer.querySelector(".grocery-list-items");
+
+      let currentSort = "default";
+      const sortSelect = document.getElementById("grocery-sort-select");
+
+      sortSelect.addEventListener("change", () => {
+        currentSort = sortSelect.value;
+        renderInventoryItems();
+      });
     
 
-      // display inventory:
+      // sort and display inventory:
       function renderInventoryItems() {
         listItems.innerHTML = "";
 
-        inventoryList.items.forEach((item) => {
+        const sortedItems = [...inventoryList.items];
+
+        if (currentSort === "az") {
+          sortedItems.sort((a, b) => a.name.localeCompare(b.name));
+        } else if (currentSort === "za") {
+          sortedItems.sort((a, b) => b.name.localeCompare(a.name));
+        } 
+
+        sortedItems.forEach((item) => {
           const row = document.createElement("div");
           row.className = "grocery-item green-box";
 
