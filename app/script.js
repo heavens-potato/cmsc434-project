@@ -57,6 +57,20 @@ const inventoryLists = {
   },
 };
 
+// load saved inventory form local storage:
+const savedInventoryLists = localStorage.getItem("inventoryLists");
+
+if (savedInventoryLists) {
+  const savedLists = JSON.parse(savedInventoryLists);
+
+  Object.keys(inventoryLists).forEach((listId) => {
+    delete inventoryLists[listId];
+  });
+
+  Object.assign(inventoryLists, savedLists);
+}
+
+
 // Load saved grocery lists from localStorage
 const savedGroceryLists = localStorage.getItem("groceryLists");
 
@@ -513,3 +527,183 @@ if (resetButton) {
     }
   });
 }
+
+// add items to inventory:
+const inventoryContainer = document.querySelector(".grocery-list");
+
+if (inventoryContainer) {
+
+    const listId = inventoryContainer.dataset.list;
+    let inventoryList;
+
+    if (listId === "pantry") {
+        inventoryList = inventoryLists.pantry;
+
+    } else if (listId === "fridge") {
+        inventoryList = inventoryLists.fridge;
+    } 
+
+    if (inventoryList) {
+      const addButton = document.getElementById("add-item-button");
+      const backButton = document.getElementById("back-button");
+      const form = document.getElementById("add-item-form");
+      const formTitle = document.getElementById("item-form-title");
+      const saveButton = document.getElementById("save-item-button");
+      let editingInventoryItem = null;
+      const listHeader = inventoryContainer.querySelector(".grocery-list-header");
+      const listItems = inventoryContainer.querySelector(".grocery-list-items");
+    
+
+      // display inventory:
+      function renderInventoryItems() {
+        listItems.innerHTML = "";
+
+        inventoryList.items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "grocery-item green-box";
+
+          const name = document.createElement("span");
+          name.textContent = item.name;
+
+          const quantity = document.createElement("span");
+          quantity.textContent = item.quantity + " " + item.unit;
+
+          const expiration = document.createElement("span");
+          expiration.textContent = item.expirationDate || "";
+
+          // edit button:
+          const editButton = document.createElement("button");
+          editButton.className = "grocery-edit-button";
+          editButton.innerHTML = '<i class="ti ti-pencil"></i>';
+          editButton.setAttribute("aria-label", `Edit ${item.name}`);
+          editButton.onclick = () => openInventoryForm(item);
+
+          // Delete button
+          const deleteButton = document.createElement("button");
+          deleteButton.className = "grocery-delete-button";
+          deleteButton.innerHTML = '<i class="ti ti-trash"></i>';
+          deleteButton.setAttribute("aria-label", `Delete ${item.name}`);
+
+          deleteButton.onclick = () => {
+            inventoryList.items = inventoryList.items.filter(
+              (inventoryItem) => inventoryItem.id !== item.id,
+            );
+
+          localStorage.setItem("inventoryLists", JSON.stringify(inventoryLists));
+          renderInventoryItems();
+          };
+
+          // Container for edit/delete buttons
+          const actions = document.createElement("div");
+          actions.className = "grocery-item-actions";
+          actions.appendChild(editButton);
+          actions.appendChild(deleteButton);
+
+          row.appendChild(name);
+          row.appendChild(quantity);
+          row.appendChild(expiration);
+          row.appendChild(actions);
+
+          listItems.appendChild(row)
+
+        })
+      } renderInventoryItems();
+
+      // func to edit inventory items:
+      function openInventoryForm(item) {
+        editingInventoryItem = item;
+
+        document.getElementById("item-name").value = item.name;
+        document.getElementById("item-quantity").value = item.quantity;
+        document.getElementById("item-unit").value = item.unit;
+        document.getElementById("item-expiration").value = item.expirationDate || "";
+
+        formTitle.textContent = "Edit Inventory Item";
+        saveButton.textContent = "Save Changes"
+
+        listHeader.hidden = true;
+        listItems.hidden = true;
+        addButton.hidden = true;
+        backButton.hidden = true;
+        form.hidden = false;
+      }
+
+      // open the add item form:
+      addButton.addEventListener("click", () => {
+        editingInventoryItem = null;
+        form.reset();
+        formTitle.textContent = "Add Inventory Item";
+        saveButton.textContent = "Save Item";
+
+        listHeader.hidden = true;
+        listItems.hidden = true;
+        addButton.hidden = true;
+        backButton.hidden = true;
+        form.hidden = false;
+      })
+
+      // save the item to the list:
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = document.getElementById("item-name").value.trim();
+        const quantity = Number(document.getElementById("item-quantity").value);
+        const unit = document.getElementById("item-unit").value.trim();
+        const expirationDate = document.getElementById("item-expiration").value;
+
+        // make sure nothings blank:
+        if (name === "" || quantity === 0 || unit === "") {
+          alert("Please fill in all item fields.");
+          return;
+        }
+      
+
+      // create the new item: (or edit current one)
+      if (editingInventoryItem) {
+        editingInventoryItem.name = name;
+        editingInventoryItem.quantity = quantity;
+        editingInventoryItem.unit = unit;
+        editingInventoryItem.expirationDate = expirationDate;
+
+      } else {
+        const newItem = { 
+          id: Date.now(),
+          name : name,
+          quantity: quantity,
+          unit: unit,
+          expirationDate: expirationDate
+
+        };
+
+        // add new items to inventory
+        inventoryList.items.push(newItem)
+
+      }
+      localStorage.setItem("inventoryLists", JSON.stringify(inventoryLists));
+      renderInventoryItems();
+
+      form.reset();
+      form.hidden = true;
+
+      listHeader.hidden = false;
+      listItems.hidden = false;
+      addButton.hidden = false;
+      backButton.hidden = false;
+   
+      });
+
+      // make cancel button when adding an item:
+      const cancelButton = document.getElementById("cancel-add-item");
+
+      cancelButton.addEventListener("click", () => {
+        editingInventoryItem = null;
+        form.reset();
+        form.hidden = true;
+
+        listHeader.hidden = false;
+        listItems.hidden = false;
+        addButton.hidden = false;
+        backButton.hidden = false;
+      })
+  }
+
+  }
