@@ -792,4 +792,24 @@ if (inventoryContainer) {
     });
   }
 
-  
+  //delete a new storage area:
+  const deleteStorageAreaButton = document.getElementById("delete-storage-area-button");
+
+  if (deleteStorageAreaButton) {
+      deleteStorageAreaButton.addEventListener("click", () => {
+        const storageParams = new URLSearchParams(window.location.search);
+        const storageAreaId = storageParams.get("id");
+        const storageArea = inventoryLists[storageAreaId];
+
+        if (!storageAreaId || !storageAreaId.startsWith("storage-") || !storageArea) {
+          return;
+        }
+
+        const confirmed = confirm(`Delete "${storageArea.name}" and all its items?`);
+        if (confirmed) {
+          delete inventoryLists[storageAreaId];
+          localStorage.setItem("inventoryLists", JSON.stringify(inventoryLists));
+          window.location.href = "inventory.html";
+        }
+      });
+    }
