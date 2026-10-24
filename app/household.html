@@ -15,28 +15,118 @@
 <body>
     <!-- Main app container -->
     <div class="app-container">
+      <!-- App title -->
+      <h2 class="home-title">Got It?</h2>
 
-        <!-- App title -->
-        <h2 class="home-title">Got It?</h2>
-
-        <!-- Home page -->
-        <div class="home-page">
-
-            <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
-            <div class="nav-bar">
-                <a href="index.html">
-                    <i class="ti ti-home"></i>
-                </a>
-                <h1>MY HOUSEHOLD</h1>
-                <a href="account.html">
-                    <i class="ti ti-user-circle"></i>
-                </a>
-            </div>
+      <!-- Home page -->
+      <div class="home-page">
+        <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
+        <div class="nav-bar">
+          <a href="index.html">
+            <i class="ti ti-home"></i>
+          </a>
+          <h1 id="household-title">MY HOUSEHOLD</h1>
+          <a href="account.html">
+            <i class="ti ti-user-circle"></i>
+          </a>
         </div>
+
+        <!-- body of the household page, containing everyone in the household -->
+        <div class="home-body">
+          <h3 id="household-hint" class="household-hint">Tap a person to see their diet, storage spot, and sharing rules.</h3>
+
+          <!-- Household members appear here (added by script.js) -->
+          <div id="household-container"></div>
+
+          <!-- Add member button -->
+          <div class="home-buttons-container">
+            <button
+              id="new-member-button"
+              class="home-button home-button-orange new-grocery-list-button"
+            >
+              <h3>Add Member</h3>
+              <i class="ti ti-plus"></i>
+            </button>
+          </div>
+
+          <!-- Add member form, 4 steps. Only one step shows at a time -->
+          <form id="new-member-form" hidden>
+            <div id="member-step-label" class="member-step-label"></div>
+
+            <!-- Step 1: name and color -->
+            <div class="member-step" data-step="1">
+              <label for="member-name">Name</label>
+              <input
+                type="text"
+                id="member-name"
+                class="household-text-input"
+                maxlength="12"
+                autocomplete="off"
+                placeholder="e.g. Jordan"
+              />
+              <h3 id="member-name-error" class="member-error" hidden></h3>
+
+              <label>Profile color</label>
+              <div id="member-colors" class="member-colors"></div>
+            </div>
+
+            <!-- Step 2: diet and allergies -->
+            <div class="member-step" data-step="2" hidden>
+              <label>Diet &amp; allergies</label>
+              <div class="household-legend">
+                <span><i class="ti ti-alert-triangle"></i> Allergy</span>
+                <span><i class="ti ti-leaf"></i> Diet</span>
+                <span class="household-none">None? Tap Next</span>
+              </div>
+              <div id="member-diet-chips" class="household-chip-row"></div>
+            </div>
+
+            <!-- Step 3: where food is kept and sharing -->
+            <div class="member-step" data-step="3" hidden>
+              <label>Where is their food kept?</label>
+              <div id="member-storage" class="household-chip-row"></div>
+              <label>Can others use it?</label>
+              <div id="member-sharing" class="household-chip-row"></div>
+            </div>
+
+            <!-- Step 4: note and review -->
+            <div class="member-step" data-step="4" hidden>
+              <label for="member-note">Note for the house <span class="household-optional">(optional)</span></label>
+              <textarea
+                id="member-note"
+                class="household-text-input"
+                maxlength="60"
+                rows="2"
+                placeholder="e.g. Ask before using my eggs"
+              ></textarea>
+              <label>Review</label>
+              <div id="member-review" class="member-review"></div>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" id="member-back-button">Cancel</button>
+              <button type="submit" id="member-next-button">Next</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Short message after saving -->
+        <div id="household-message" class="household-message" role="status" hidden></div>
+      </div>
+
+      <!-- Picture of the on-screen keyboard (not a working keyboard), shows the space it would cover -->
+      <div id="keyboard-image" class="keyboard-image" hidden aria-hidden="true">
+        <div class="keyboard-row"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div>
+        <div class="keyboard-row"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div>
+        <div class="keyboard-row"><span class="wide">⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span class="wide">⌫</span></div>
+        <div class="keyboard-row"><span class="wide">123</span><span class="space">space</span><span class="wide">return</span></div>
+      </div>
     </div>
+
+    <!-- Reset demo data -->
+    <button id="reset-demo-button" type="button">Reset Demo Data</button>
 
     <!-- Link to script outside all divs -->
     <script src="script.js"></script>
-</body>
-
+  </body>
 </html>
