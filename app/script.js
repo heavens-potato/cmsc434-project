@@ -641,6 +641,8 @@ if (inventoryContainer) {
         listItems.hidden = true;
         addButton.hidden = true;
         backButton.hidden = true;
+        // we use parentElement here so the "Sort:" words are hidden too!
+        sortSelect.parentElement.hidden = true;
         form.hidden = false;
       }
 
@@ -654,6 +656,7 @@ if (inventoryContainer) {
         listHeader.hidden = true;
         listItems.hidden = true;
         addButton.hidden = true;
+        sortSelect.parentElement.hidden = true;
         backButton.hidden = true;
         form.hidden = false;
       })
@@ -703,6 +706,7 @@ if (inventoryContainer) {
       listHeader.hidden = false;
       listItems.hidden = false;
       addButton.hidden = false;
+      sortSelect.parentElement.hidden = false;
       backButton.hidden = false;
    
       });
@@ -718,6 +722,7 @@ if (inventoryContainer) {
         listHeader.hidden = false;
         listItems.hidden = false;
         addButton.hidden = false;
+        sortSelect.parentElement.hidden = false;
         backButton.hidden = false;
       })
   }
