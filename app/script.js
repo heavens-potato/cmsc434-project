@@ -783,8 +783,9 @@ if (inventoryContainer) {
 
       const storageAreaButton = document.createElement("a");
       storageAreaButton.href = `custom-storage-area.html?id=${storageAreaId}`;
-      storageAreaButton.textContent = name;
-      storageAreaContainer.appendChild(storageAreaButton);
+      storageAreaButton.className = "home-button home-button-green";
+      storageAreaButton.innerHTML = `<h3>${name}</h3><i class="ti ti-chevron-right"></i>`;
+      storageAreaContainer.appendChild(storageAreaButton)
 
       newStorageAreaForm.reset();
       newStorageAreaForm.hidden = true;
