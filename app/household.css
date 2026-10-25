@@ -528,3 +528,19 @@
   font: 16px var(--font-main);
   cursor: pointer;
 }
+
+/* Household rows are buttons */
+.household-view {
+  width: 100%;
+}
+
+.home-button-orange {
+  background-color: var(--color-orange);
+}
+
+.household-row .home-button {
+  font-family: var(--font-main);
+  color: var(--color-text);
+  text-align: left;
+}
+
