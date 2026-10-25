@@ -35,29 +35,10 @@
 
             <!-- body of the home page, containing alerts and all the features of the app -->
             <div class="home-body">
-                <!-- Feature buttons container -->
-                <div class="home-buttons-container">
-                    <!-- Reused grocery list button from home page -->
-                    <a href="pantry-inventory.html">
-                        <div class="home-button home-button-green">
-                            <h3>Pantry</h3>
-                            <i class="ti ti-chevron-right"></i>
-                        </div>
-                    </a>
-                </div>
 
-                <!-- Feature buttons container -->
-                <div class="home-buttons-container">
-                    <!-- Reused grocery list button from home page -->
-                    <a href="fridge-inventory.html">
-                        <div class="home-button home-button-green">
-                            <h3>Fridge</h3>
-                            <i class="ti ti-chevron-right"></i>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- custom storage areas: -->
+                <!-- Removed the two hardcoded storage areas -->
+                <!-- Since we have a mapping function for custom storage areas and the hardcoded ones have their data stored the same way
+                in script.js, we can simply havae the existing function used to render custom lists render the hardcoded ones too! -->
                 <div id="storage-areas-container" class="home-buttons-container"></div>
 
                 <!-- Feature buttons container -->
@@ -82,6 +63,9 @@
             </div>
         </div>
     </div>
+    <button id="reset-demo-button" type="button">
+        Reset Demo Data
+    </button>
 
     <!-- Link to script outside all divs -->
     <script src="script.js"></script>

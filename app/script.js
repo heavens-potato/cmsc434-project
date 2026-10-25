@@ -523,6 +523,8 @@ if (resetButton) {
   resetButton.addEventListener("click", () => {
     if (confirm("Reset all demo data to its original state?")) {
       localStorage.removeItem("groceryLists");
+      //resets storage areas added too
+      localStorage.removeItem("inventoryLists");
       location.reload();
     }
   });
@@ -738,13 +740,14 @@ if (inventoryContainer) {
 
   if (storageAreaContainer) {
     Object.entries(inventoryLists).forEach(([id, area]) => {
-      if (id.startsWith("storage-")) {
+      // removed the if statement here so all lists get delete button
+      // this is the only change needed because the two existing demo lists already have id's that the function can ingest!
+      // they were just hardcoded as links but this function renders all lists together in a loop so use this to render them instead
         const button = document.createElement("a");
         button.href = `custom-storage-area.html?id=${id}`;
         button.className = "home-button home-button-green";
         button.innerHTML = `<h3>${area.name}</h3><i class="ti ti-chevron-right"></i>`;
         storageAreaContainer.appendChild(button);
-      }
     });
   }
   
@@ -803,7 +806,9 @@ if (inventoryContainer) {
         const storageAreaId = storageParams.get("id");
         const storageArea = inventoryLists[storageAreaId];
 
-        if (!storageAreaId || !storageAreaId.startsWith("storage-") || !storageArea) {
+        // removed the startsWith part (and an extra || !storage area) because
+        // we want all areas to be able to be deleted, and startsWith makes it so that only custom areas can be deleted (since the two demo ones don't start with that)
+        if (!storageArea) {
           return;
         }
 
