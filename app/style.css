@@ -46,6 +46,11 @@ h3 {
   margin: 0;
 }
 
+/* Enforce font sizes for things that don't use h1/h2/h3 */
+button, input, select, textarea, label {
+  font-size: inherit;
+}
+
 /* Tabler icon styling (ti is for tabler icon) */
 .ti {
   font-size: 40px;
@@ -61,6 +66,7 @@ h3 {
   font-family: var(--font-main);
   background-color: var(--color-bg);
   color: var(--color-text);
+  font-size: var(--text-body); 
   display: flex;
   flex-direction: column;
   align-items: center;

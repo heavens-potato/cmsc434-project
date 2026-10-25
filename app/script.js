@@ -17,9 +17,9 @@ const groceryLists = {
   traderJoes: {
     name: "Trader Joe's Run",
     items: [
-      { id: 1, name: "Milk", quantity: 1, unit: "gallon", checked: false },
-      { id: 2, name: "Eggs", quantity: 12, unit: "count", checked: false },
-      { id: 3, name: "Bananas", quantity: 6, unit: "count", checked: false },
+      { id: 1, name: "Milk", quantity: 1, unit: "gal", checked: false },
+      { id: 2, name: "Eggs", quantity: 12, unit: "ct", checked: false },
+      { id: 3, name: "Bananas", quantity: 6, unit: "ct", checked: false },
       { id: 5, name: "Bread", quantity: 1, unit: "loaf", checked: false },
     ],
   },
@@ -29,8 +29,8 @@ const groceryLists = {
     items: [
       { id: 1, name: "Rice", quantity: 5, unit: "lbs", checked: false },
       { id: 2, name: "Chicken", quantity: 4, unit: "lbs", checked: false },
-      { id: 3, name: "Eggs", quantity: 24, unit: "count", checked: false },
-      { id: 4, name: "Water", quantity: 1, unit: "case", checked: false },
+      { id: 3, name: "Eggs", quantity: 24, unit: "ct", checked: false },
+      { id: 4, name: "Water", quantity: 1, unit: "cs", checked: false },
     ],
   },
 };
@@ -41,9 +41,9 @@ const inventoryLists = {
     name: "Fridge",
     // For the expirationDate part the data type will be type="date" but it can be stored as a string since date.value is "YYYY-MM-DD"
     items: [
-      { id: 1, name: "Ground Beef", quantity: 2, unit: "lbs", expirationDate: "2026-10-28"},
-      { id: 2, name: "Eggs", quantity: 16, unit: "count", expirationDate: "2026-11-12"},
-      { id: 3, name: "Milk", quantity: 1, unit: "gallon", expirationDate: "2026-10-29"},
+      { id: 1, name: "Beef", quantity: 2, unit: "lbs", expirationDate: "2026-10-28"},
+      { id: 2, name: "Eggs", quantity: 16, unit: "ct", expirationDate: "2026-11-12"},
+      { id: 3, name: "Milk", quantity: 1, unit: "gal", expirationDate: "2026-10-29"},
     ],
   },
 
@@ -51,8 +51,8 @@ const inventoryLists = {
     name: "Pantry",
     items: [
       { id: 1, name: "Spaghetti", quantity: 5, unit: "lbs", expirationDate: "2027-04-21"},
-      { id: 2, name: "Fruit loops", quantity: 1, unit: "box", expirationDate: "2027-09-30"},
-      { id: 3, name: "Water", quantity: 1, unit: "case", expirationDate: "2028-10-31"},
+      { id: 2, name: "Cereal", quantity: 1, unit: "bx", expirationDate: "2027-09-30"},
+      { id: 3, name: "Water", quantity: 1, unit: "cs", expirationDate: "2028-10-31"},
     ],
   },
 };
@@ -548,6 +548,7 @@ if (inventoryContainer) {
 
       const addButton = document.getElementById("add-item-button");
       const backButton = document.getElementById("back-button");
+      const deleteStorageAreaButton = document.getElementById("delete-storage-area-button");
       const form = document.getElementById("add-item-form");
       const formTitle = document.getElementById("item-form-title");
       const saveButton = document.getElementById("save-item-button");
@@ -587,7 +588,10 @@ if (inventoryContainer) {
           quantity.textContent = item.quantity + " " + item.unit;
 
           const expiration = document.createElement("span");
-          expiration.textContent = item.expirationDate || "";
+          // A little string split here so we only display the M/D (due to large font size)
+          const [y, m, d] = item.expirationDate.split("-");
+          // display only month/date because the font size got too big (but save as full year)
+          expiration.textContent = `${m}/${d}` || "";
 
           // edit button:
           const editButton = document.createElement("button");
@@ -643,6 +647,7 @@ if (inventoryContainer) {
         listItems.hidden = true;
         addButton.hidden = true;
         backButton.hidden = true;
+        deleteStorageAreaButton.hidden = true;
         // we use parentElement here so the "Sort:" words are hidden too!
         sortSelect.parentElement.hidden = true;
         form.hidden = false;
@@ -658,6 +663,7 @@ if (inventoryContainer) {
         listHeader.hidden = true;
         listItems.hidden = true;
         addButton.hidden = true;
+        deleteStorageAreaButton.hidden = true;
         sortSelect.parentElement.hidden = true;
         backButton.hidden = true;
         form.hidden = false;
@@ -708,6 +714,7 @@ if (inventoryContainer) {
       listHeader.hidden = false;
       listItems.hidden = false;
       addButton.hidden = false;
+      deleteStorageAreaButton.hidden = false;
       sortSelect.parentElement.hidden = false;
       backButton.hidden = false;
    
@@ -724,6 +731,7 @@ if (inventoryContainer) {
         listHeader.hidden = false;
         listItems.hidden = false;
         addButton.hidden = false;
+        deleteStorageAreaButton.hidden = false;
         sortSelect.parentElement.hidden = false;
         backButton.hidden = false;
       })

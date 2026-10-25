@@ -270,10 +270,6 @@
   cursor: pointer;
 }
 
-.household-chip .ti {
-  font-size: 32px;
-}
-
 .household-chip.selected {
   font-weight: bold;
 }
@@ -307,10 +303,6 @@
   gap: 8px;
 }
 
-.household-legend .ti {
-  font-size: 32px;
-}
-
 /* Review box on the last step */
 .member-review {
   padding: 10px 16px;
@@ -330,7 +322,6 @@
 .member-review-head .household-avatar {
   width: 56px;
   height: 56px;
-  font-size: 30px;
 }
 
 .member-review-line {
