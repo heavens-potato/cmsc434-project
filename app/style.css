@@ -157,6 +157,7 @@ h3 {
   flex-direction: row;
   justify-content: space-between;
   cursor: pointer;
+  position: relative;
 }
 
 a {
@@ -178,6 +179,14 @@ a {
 
 .home-button-turquoise {
   background-color: var(--color-turquoise);
+}
+
+.home-button-orange {
+  background-color: var(--color-orange);
+}
+
+.delete-storage-area-button {
+  margin-top: 10px;
 }
 
 /* Additional styles here so buttons look consistent across pages and only changes are made where needed */
