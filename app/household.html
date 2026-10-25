@@ -3,22 +3,43 @@
 
 <head>
     <title>My Household</title>
+    <meta charset="utf-8" />
     <!-- Font imports here since Inter is a web font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="household.css" />
     <!-- Tabler icon import -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
 </head>
 
-<!-- body of the household page - contains everyone in the household -->
+<body>
+    <!-- Main app container -->
+    <div class="app-container">
+      <!-- App title -->
+      <h2 class="home-title">Got It?</h2>
+
+      <!-- Home page -->
+      <div class="home-page">
+        <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
+        <div class="nav-bar">
+          <a href="index.html">
+            <i class="ti ti-home"></i>
+          </a>
+          <h1 id="household-title">MY HOUSEHOLD</h1>
+          <a href="account.html">
+            <i class="ti ti-user-circle"></i>
+          </a>
+        </div>
+
+        <!-- body of the household page, contains everyone in the household -->
         <div class="home-body">
           <!-- LIST VIEW: everyone in the household -->
           <div id="household-list-view" class="household-view">
             <h3 class="household-hint">Tap a person to see their diet, storage spot, and sharing rules.</h3>
 
-            <!-- Household members appear here (added by script.js) -->
+            <!-- Household members appear here -->
             <div id="household-container"></div>
 
             <!-- Add member button -->
@@ -33,14 +54,14 @@
             </div>
           </div>
 
-          <!-- Member view - one person's details -->
+          <!-- MEMBER VIEW: one person's details -->
           <div id="member-view" class="household-view household-member" hidden>
 
             <!-- Back button -->
             <div class="home-buttons-container">
               <div class="home-button back-button" id="member-back-to-list" role="button" tabindex="0">
                 <i class="ti ti-chevron-left"></i>
-                <h3>Back</h3>
+                <h3>Back to Household</h3>
               </div>
             </div>
 
@@ -89,7 +110,7 @@
             </form>
           </div>
 
-          <!-- Add member form, 4 steps -->
+          <!-- Add member form, 4 steps-->
           <form id="new-member-form" hidden>
             <div id="member-step-label" class="member-step-label"></div>
 
