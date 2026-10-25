@@ -820,3 +820,567 @@ if (inventoryContainer) {
         }
       });
     }
+
+// HOUSEHOLD PAGE STUFF
+// Options for diet chips. type "allergy" is a safety issue (orange + warning icon), "diet" is a preference (green)
+// "chips" are the little options you see when you open up a member profile btw
+const dietOptions = [
+  { id: "gluten-allergy", label: "Gluten allergy", type: "allergy" },
+  { id: "nut-allergy", label: "Nut allergy", type: "allergy" },
+  { id: "shellfish-allergy", label: "Shellfish allergy", type: "allergy" },
+  { id: "dairy-free", label: "Dairy-free", type: "diet" },
+  { id: "vegetarian", label: "Vegetarian", type: "diet" },
+  { id: "vegan", label: "Vegan", type: "diet" },
+  { id: "halal", label: "Halal", type: "diet" },
+  { id: "kosher", label: "Kosher", type: "diet" },
+];
+
+const storageOptions = ["Shared fridge", "Top shelf", "Mini-fridge", "Pantry", "Freezer"];
+
+const sharingOptions = [
+  { id: "share", label: "Happy to share", icon: "ti-mood-smile" },
+  { id: "ask", label: "Ask me first", icon: "ti-message-question" },
+  { id: "private", label: "Don't use", icon: "ti-lock" },
+];
+
+// Avatar colors (rows are orange, so orange isn't an avatar option)
+const avatarColors = [
+  { id: "turquoise", hex: "#14BDC8", label: "Turquoise" },
+  { id: "yellow", hex: "#FFD60A", label: "Yellow" },
+  { id: "green", hex: "#00BF63", label: "Green" },
+  { id: "white", hex: "#FFFFFF", label: "White" },
+];
+
+const MAX_HOUSEHOLD = 5;
+
+// Dummy household data (from our Phase 1 interviews)
+const householdMembers = {
+  elizabeth: {
+    name: "Elizabeth", isYou: true, color: "turquoise",
+    restrictions: ["vegetarian"],
+    storage: "Shared fridge", sharing: "ask",
+    note: "Text me before using my oat milk.",
+  },
+  talia: {
+    name: "Talia", isYou: false, color: "yellow",
+    restrictions: [],
+    storage: "Mini-fridge", sharing: "share",
+    note: "Happy to share my carrots and blueberries.",
+  },
+  reagan: {
+    name: "Reagan", isYou: false, color: "green",
+    restrictions: ["gluten-allergy", "dairy-free"],
+    storage: "Top shelf", sharing: "private",
+    note: "Celiac - please keep crumbs off my shelf!",
+  },
+};
+
+function getDietOption(id) {
+  return dietOptions.find((option) => option.id === id);
+}
+
+function getAllergensFor(memberId) {
+  const member = householdMembers[memberId];
+  if (!member) return [];
+  return member.restrictions
+    .map(getDietOption)
+    .filter((option) => option && option.type === "allergy")
+    .map((option) => option.label);
+}
+
+function getSharingOption(id) {
+  return sharingOptions.find((option) => option.id === id) || sharingOptions[1];
+}
+
+function getColorHex(colorId) {
+  const color = avatarColors.find((c) => c.id === colorId);
+  return color ? color.hex : avatarColors[0].hex;
+}
+
+// Escape text before putting it into innerHTML
+function escapeText(text) {
+  return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Round avatar with the person's first letter
+function createAvatar(member, extraClass = "") {
+  const avatar = document.createElement("div");
+  avatar.className = `household-avatar ${extraClass}`;
+  avatar.style.backgroundColor = getColorHex(member.color);
+  avatar.textContent = (member.name || "?").charAt(0).toUpperCase();
+  return avatar;
+}
+
+// Short message at the bottom of the screen
+function showHouseholdMessage(message) {
+  const box = document.getElementById("household-message");
+  if (!box) return;
+  box.innerHTML = `<i class="ti ti-circle-check"></i> ${escapeText(message)}`;
+  box.hidden = false;
+  clearTimeout(showHouseholdMessage.timer);
+  showHouseholdMessage.timer = setTimeout(() => {
+    box.hidden = true;
+  }, 2600);
+}
+
+// Diet chips that turn on/off. selectedIds is changed in place.
+function renderDietChips(container, selectedIds) {
+  container.innerHTML = "";
+
+  dietOptions.forEach((option) => {
+    const selected = selectedIds.includes(option.id);
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = `household-chip household-chip-${option.type}${selected ? " selected" : ""}`;
+    chip.setAttribute("aria-pressed", String(selected));
+
+    // check mark when selected so color isn't the only cue
+    const icon = selected ? "ti-check" : option.type === "allergy" ? "ti-alert-triangle" : "ti-leaf";
+    chip.innerHTML = `<i class="ti ${icon}"></i>${escapeText(option.label)}`;
+
+    chip.addEventListener("click", () => {
+      const index = selectedIds.indexOf(option.id);
+      if (index >= 0) selectedIds.splice(index, 1);
+      else selectedIds.push(option.id);
+      renderDietChips(container, selectedIds);
+    });
+
+    container.appendChild(chip);
+  });
+}
+
+const householdPage = document.getElementById("household-list-view");
+
+if (householdPage) {
+  const pageTitle = document.getElementById("household-title");
+  const listView = document.getElementById("household-list-view");
+  const memberView = document.getElementById("member-view");
+  const keyboard = document.getElementById("keyboard-image");
+  const removeConfirm = document.getElementById("remove-confirm");
+
+  // Picture of the on-screen keyboard while typing (not a working keyboard)
+  document.querySelectorAll(".household-text-input").forEach((input) => {
+    input.addEventListener("focus", () => { keyboard.hidden = false; });
+    input.addEventListener("blur", () => { keyboard.hidden = true; });
+  });
+
+  // --- LIST VIEW ---
+  function renderHousehold(highlightId = null) {
+    const container = document.getElementById("household-container");
+    container.innerHTML = "";
+
+    Object.entries(householdMembers).forEach(([memberId, member]) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "home-buttons-container household-row";
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "home-button home-button-orange";
+      if (memberId === highlightId) button.classList.add("household-new");
+
+      const name = document.createElement("h3");
+      name.className = "household-row-name";
+      name.innerHTML = escapeText(member.name) + (member.isYou ? " <span class='household-you'>(you)</span>" : "");
+
+      // warning icon if this person has an allergy
+      const allergyIcon = document.createElement("i");
+      allergyIcon.className = "ti ti-alert-triangle";
+      allergyIcon.setAttribute("aria-label", "Has an allergy");
+      allergyIcon.hidden = getAllergensFor(memberId).length === 0;
+
+      const arrow = document.createElement("i");
+      arrow.className = "ti ti-chevron-right";
+
+      button.appendChild(createAvatar(member));
+      button.appendChild(name);
+      button.appendChild(allergyIcon);
+      button.appendChild(arrow);
+      button.addEventListener("click", () => openMember(memberId));
+
+      wrapper.appendChild(button);
+      container.appendChild(wrapper);
+    });
+
+    // Disable the add button when the house is full
+    const addButton = document.getElementById("new-member-button");
+    const full = Object.keys(householdMembers).length >= MAX_HOUSEHOLD;
+    addButton.disabled = full;
+    addButton.querySelector("h3").textContent = full ? `House full (max ${MAX_HOUSEHOLD})` : "Add Member";
+  }
+
+  function showList(highlightId = null) {
+    memberView.hidden = true;
+    removeConfirm.hidden = true;
+    listView.hidden = false;
+    pageTitle.textContent = "MY HOUSEHOLD";
+    renderHousehold(highlightId);
+  }
+
+  // --- ADD MEMBER FORM ---
+  const newMemberButton = document.getElementById("new-member-button");
+  const newMemberForm = document.getElementById("new-member-form");
+  const nameInput = document.getElementById("member-name");
+  const noteInput = document.getElementById("member-note");
+  const nameError = document.getElementById("member-name-error");
+  const stepLabel = document.getElementById("member-step-label");
+  const stepBackButton = document.getElementById("member-back-button");
+  const nextButton = document.getElementById("member-next-button");
+  const steps = newMemberForm.querySelectorAll(".member-step");
+  const TOTAL_STEPS = steps.length;
+
+  let currentStep = 1;
+  let newMember = null;
+
+  // Open the form and hide the list (same as the grocery list form)
+  function openMemberForm() {
+    newMemberForm.reset();
+
+    // start with the first color nobody is using
+    const usedColors = Object.values(householdMembers).map((m) => m.color);
+    const freeColor = (avatarColors.find((c) => !usedColors.includes(c.id)) || avatarColors[0]).id;
+
+    newMember = {
+      name: "", isYou: false, color: freeColor,
+      restrictions: [], storage: "Shared fridge", sharing: "ask", note: "",
+    };
+
+    nameError.hidden = true;
+    nameInput.classList.remove("invalid");
+
+    listView.hidden = true;
+    newMemberForm.hidden = false;
+    pageTitle.textContent = "ADD MEMBER";
+
+    showStep(1);
+  }
+
+  function closeMemberForm(newId = null) {
+    newMemberForm.reset();
+    newMemberForm.hidden = true;
+    keyboard.hidden = true;
+    showList(newId);
+  }
+
+  function showStep(stepNumber) {
+    currentStep = stepNumber;
+
+    steps.forEach((step) => {
+      step.hidden = Number(step.dataset.step) !== stepNumber;
+    });
+
+    // progress dots + "Step X of Y"
+    let dots = "";
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
+      dots += `<span class="member-dot${i < stepNumber ? " done" : ""}${i === stepNumber ? " active" : ""}"></span>`;
+    }
+    stepLabel.innerHTML = `${dots}<span>Step ${stepNumber} of ${TOTAL_STEPS}</span>`;
+
+    stepBackButton.innerHTML = stepNumber === 1 ? "Cancel" : '<i class="ti ti-arrow-left"></i> Back';
+    nextButton.innerHTML = stepNumber === TOTAL_STEPS
+      ? '<i class="ti ti-user-plus"></i> Add'
+      : 'Next <i class="ti ti-arrow-right"></i>';
+
+    if (stepNumber === 1) renderColorChoices();
+    if (stepNumber === 2) renderDietChips(document.getElementById("member-diet-chips"), newMember.restrictions);
+    if (stepNumber === 3) { renderStorageChoices(); renderSharingChoices(); }
+    if (stepNumber === 4) renderReview();
+
+    keyboard.hidden = true;
+  }
+
+  // Step 1: color circles + preview of the avatar
+  function renderColorChoices() {
+    const container = document.getElementById("member-colors");
+    container.innerHTML = "";
+
+    avatarColors.forEach((color) => {
+      const selected = newMember.color === color.id;
+      const swatch = document.createElement("button");
+      swatch.type = "button";
+      swatch.className = `member-swatch${selected ? " selected" : ""}`;
+      swatch.style.backgroundColor = color.hex;
+      swatch.setAttribute("aria-label", color.label);
+      swatch.setAttribute("aria-pressed", String(selected));
+      swatch.innerHTML = selected ? '<i class="ti ti-check"></i>' : "";
+      swatch.addEventListener("click", () => {
+        newMember.color = color.id;
+        renderColorChoices();
+      });
+      container.appendChild(swatch);
+    });
+
+    container.appendChild(createAvatar({ ...newMember, name: nameInput.value.trim() || "?" }, "member-preview"));
+  }
+
+  nameInput.addEventListener("input", () => {
+    nameError.hidden = true;
+    nameInput.classList.remove("invalid");
+    const preview = document.querySelector(".member-preview");
+    if (preview) preview.textContent = (nameInput.value.trim() || "?").charAt(0).toUpperCase();
+  });
+
+  function checkName() {
+    const name = nameInput.value.trim();
+    let message = "";
+
+    if (!name) {
+      message = "Please enter a name.";
+    } else if (Object.values(householdMembers).some((m) => m.name.toLowerCase() === name.toLowerCase())) {
+      message = `${name} is already in your household.`;
+    }
+
+    if (message) {
+      nameError.innerHTML = `<i class="ti ti-alert-circle"></i> ${escapeText(message)}`;
+      nameError.hidden = false;
+      nameInput.classList.add("invalid");
+      return false;
+    }
+
+    newMember.name = name;
+    return true;
+  }
+
+  // Step 3: where food is kept (pick one)
+  function renderStorageChoices() {
+    const container = document.getElementById("member-storage");
+    container.innerHTML = "";
+
+    storageOptions.forEach((place) => {
+      const selected = newMember.storage === place;
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = `household-chip household-chip-place${selected ? " selected" : ""}`;
+      chip.setAttribute("aria-pressed", String(selected));
+      chip.innerHTML = `<i class="ti ${selected ? "ti-check" : "ti-map-pin"}"></i>${place}`;
+      chip.addEventListener("click", () => {
+        newMember.storage = place;
+        renderStorageChoices();
+      });
+      container.appendChild(chip);
+    });
+  }
+
+  // Step 3: can others use it (pick one)
+  function renderSharingChoices() {
+    const container = document.getElementById("member-sharing");
+    container.innerHTML = "";
+
+    sharingOptions.forEach((option) => {
+      const selected = newMember.sharing === option.id;
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = `household-chip household-chip-place${selected ? " selected" : ""}`;
+      chip.setAttribute("aria-pressed", String(selected));
+      chip.innerHTML = `<i class="ti ${selected ? "ti-check" : option.icon}"></i>${option.label}`;
+      chip.addEventListener("click", () => {
+        newMember.sharing = option.id;
+        renderSharingChoices();
+      });
+      container.appendChild(chip);
+    });
+  }
+
+  // Step 4: summary with pencil buttons to go back and fix a step
+  function renderReview() {
+    const review = document.getElementById("member-review");
+    const diet = newMember.restrictions.map((id) => getDietOption(id).label).join(", ") || "None";
+
+    review.innerHTML = "";
+
+    const head = document.createElement("div");
+    head.className = "member-review-head";
+    head.appendChild(createAvatar(newMember));
+    const name = document.createElement("strong");
+    name.textContent = newMember.name;
+    head.appendChild(name);
+    review.appendChild(head);
+
+    [
+      { text: `Diet: ${diet}`, step: 2, label: "Change diet" },
+      { text: `${newMember.storage} · ${getSharingOption(newMember.sharing).label}`, step: 3, label: "Change storage and sharing" },
+    ].forEach((line) => {
+      const row = document.createElement("div");
+      row.className = "member-review-line";
+      const text = document.createElement("span");
+      text.textContent = line.text;
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "household-small-button";
+      edit.setAttribute("aria-label", line.label);
+      edit.innerHTML = '<i class="ti ti-pencil"></i>';
+      edit.addEventListener("click", () => showStep(line.step));
+      row.appendChild(text);
+      row.appendChild(edit);
+      review.appendChild(row);
+    });
+  }
+
+  newMemberButton.addEventListener("click", openMemberForm);
+
+  stepBackButton.addEventListener("click", () => {
+    if (currentStep === 1) closeMemberForm();
+    else showStep(currentStep - 1);
+  });
+
+  // Next on each step, Add on the last step
+  newMemberForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (currentStep === 1 && !checkName()) return;
+
+    if (currentStep < TOTAL_STEPS) {
+      showStep(currentStep + 1);
+      return;
+    }
+
+    newMember.note = noteInput.value.trim();
+
+    const memberId = `member-${Date.now()}`;
+    householdMembers[memberId] = newMember;
+
+    closeMemberForm(memberId);
+    showHouseholdMessage(`${newMember.name} joined the household`);
+  });
+
+  // --- MEMBER VIEW (one person) ---
+  const details = document.getElementById("member-details");
+  const dietForm = document.getElementById("edit-diet-form");
+  const removeButton = document.getElementById("remove-member-button");
+  const backToList = document.getElementById("member-back-to-list");
+  const MAX_CHIPS = 4; // more than this would push the screen into scrolling
+
+  let openMemberId = null;
+  let editedRestrictions = [];
+
+  function openMember(memberId) {
+    openMemberId = memberId;
+    listView.hidden = true;
+    memberView.hidden = false;
+    dietForm.hidden = true;
+    details.hidden = false;
+    backToList.parentElement.hidden = false;
+    removeConfirm.hidden = true;
+    document.getElementById("household-message").hidden = true;
+    renderMember();
+  }
+
+  function renderMember() {
+    const member = householdMembers[openMemberId];
+    pageTitle.textContent = member.name.toUpperCase();
+
+    const head = document.getElementById("member-head");
+    head.innerHTML = "";
+    head.appendChild(createAvatar(member, "household-avatar-large"));
+    const name = document.createElement("h2");
+    name.innerHTML = escapeText(member.name) + (member.isYou ? " <span class='household-you'>(you)</span>" : "");
+    head.appendChild(name);
+
+    // Diet stuff, allergies first so they're always visible
+    const chips = document.getElementById("member-diet");
+    chips.innerHTML = "";
+
+    const options = member.restrictions
+      .map(getDietOption)
+      .filter(Boolean)
+      .sort((a, b) => (a.type === "allergy" ? 0 : 1) - (b.type === "allergy" ? 0 : 1));
+
+    if (options.length === 0) {
+      chips.innerHTML = '<h3 class="household-none">No restrictions</h3>';
+    }
+
+    const shown = options.length > MAX_CHIPS ? options.slice(0, MAX_CHIPS - 1) : options;
+
+    shown.forEach((option) => {
+      const chip = document.createElement("span");
+      chip.className = `household-chip household-chip-${option.type} selected static`;
+      chip.innerHTML = `<i class="ti ${option.type === "allergy" ? "ti-alert-triangle" : "ti-leaf"}"></i>${escapeText(option.label)}`;
+      chips.appendChild(chip);
+    });
+
+    if (options.length > shown.length) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "household-chip";
+      more.textContent = `+${options.length - shown.length} more`;
+      more.addEventListener("click", openDietForm);
+      chips.appendChild(more);
+    }
+
+    document.getElementById("member-storage-text").textContent = `Food kept in: ${member.storage}`;
+
+    const sharing = getSharingOption(member.sharing);
+    document.getElementById("member-sharing-icon").className = `ti ${sharing.icon}`;
+    document.getElementById("member-sharing-text").textContent = sharing.label;
+
+    const note = document.getElementById("member-note-text");
+    note.innerHTML = member.note
+      ? `<i class="ti ti-note"></i><span>${escapeText(member.note)}</span>`
+      : '<span class="household-none">No note</span>';
+
+    // you can't remove yourself
+    removeButton.hidden = !!member.isYou;
+  }
+
+  // Back to Household (works with tap or Enter key)
+  backToList.addEventListener("click", () => showList());
+  backToList.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      showList();
+    }
+  });
+
+  // Edit dietary restrictions
+  function openDietForm() {
+    const member = householdMembers[openMemberId];
+    editedRestrictions = member.restrictions.slice();
+    document.getElementById("edit-diet-hint").textContent = `Tap to turn on or off for ${member.name}.`;
+    renderDietChips(document.getElementById("edit-diet-chips"), editedRestrictions);
+
+    details.hidden = true;
+    removeConfirm.hidden = true;
+    backToList.parentElement.hidden = true;
+    dietForm.hidden = false;
+    pageTitle.textContent = "EDIT DIET";
+  }
+
+  function closeDietForm() {
+    dietForm.hidden = true;
+    details.hidden = false;
+    backToList.parentElement.hidden = false;
+    renderMember();
+  }
+
+  document.getElementById("edit-diet-button").addEventListener("click", openDietForm);
+  document.getElementById("cancel-edit-diet").addEventListener("click", closeDietForm);
+
+  dietForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const member = householdMembers[openMemberId];
+    member.restrictions = editedRestrictions.slice();
+    closeDietForm();
+    showHouseholdMessage(`Saved ${member.name}'s diet`);
+  });
+
+  // Remove member
+  removeButton.addEventListener("click", () => {
+    const member = householdMembers[openMemberId];
+    document.getElementById("remove-confirm-text").textContent = `Remove ${member.name} from the household?`;
+    document.getElementById("household-message").hidden = true;
+    removeConfirm.hidden = false;
+  });
+
+  document.getElementById("cancel-remove").addEventListener("click", () => {
+    removeConfirm.hidden = true;
+  });
+
+  document.getElementById("confirm-remove").addEventListener("click", () => {
+    const name = householdMembers[openMemberId].name;
+    delete householdMembers[openMemberId];
+    showList();
+    showHouseholdMessage(`${name} was removed`);
+  });
+
+  showList();
+}
+
