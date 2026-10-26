@@ -1108,7 +1108,7 @@ if (householdPage) {
 
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "home-button home-button-orange";
+      button.className = "home-button home-button-purple";
       if (memberId === highlightId) button.classList.add("household-new");
 
       const name = document.createElement("h3");
