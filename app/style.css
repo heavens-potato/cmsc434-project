@@ -347,3 +347,16 @@ a {
 #new-storage-area-form button[type="button"] {
   background: var(--color-orange);
 }
+
+/* Reset button stays outside the phone, copied from household.css */
+#reset-demo-button {
+  display: block;
+  margin: 15px auto;
+  padding: 10px 20px;
+  background: #eee;
+  color: #333;
+  border: 2px solid #333;
+  border-radius: 8px;
+  font: 16px var(--font-main);
+  cursor: pointer;
+}
