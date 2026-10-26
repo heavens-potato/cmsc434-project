@@ -163,7 +163,7 @@ function renderGroceryLists() {
     // Duplicate option
     menu.appendChild(
       createMenuOption("Duplicate List", "ti-copy", () => {
-        duplicateGroceryList(listId);
+        openListForm(listId, true);
       })
     );
 
@@ -209,24 +209,22 @@ function renderGroceryLists() {
 
 
 // Duplicate an existing grocery list
-function duplicateGroceryList(listId) {
+function duplicateGroceryList(listId, newName) {
   const originalList = groceryLists[listId];
 
   if (!originalList) return;
 
-  // Generate a unique ID for the copied list
   const newListId = `list-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
-  // Copy the list and all its items
   groceryLists[newListId] = {
-    name: `${originalList.name} (Copy)`,
-    items: originalList.items.map((item) => ({ ...item })),
+    name: newName || `${originalList.name} (Copy)`,
+    items: originalList.items.map((item) => ({
+      ...item,
+      id: Date.now() + Math.random()
+    }))
   };
 
-  // Save the new list
   saveGroceryLists();
-
-  // Refresh the displayed grocery lists
   renderGroceryLists();
 }
 
@@ -247,6 +245,7 @@ const newListButton = document.getElementById("new-list-button");
 const newListForm = document.getElementById("new-list-form");
 
 let editingListId = null;
+let duplicatingListId = null;
 
 if (newListButton && newListForm) {
   const cancelButton = document.getElementById("cancel-new-list");
@@ -267,17 +266,26 @@ if (newListButton && newListForm) {
   }
 
   // Open form for creating or renaming a list
-  function openListForm(listId = null) {
-    editingListId = listId;
+  function openListForm(listId = null, isDuplicate = false) {
+    editingListId = null;
+    duplicatingListId = null
     newListForm.reset();
 
-    if (listId && groceryLists[listId]) {
+    if (isDuplicate && groceryLists[listId]) {
+      duplicatingListId = listId;
+      formTitle.textContent = "Duplicate Grocery List";
+      saveButton.textContent = "Create Duplicate";
+      listNameInput.placeholder = `${groceryLists[listId].name} (Copy)`;
+    } else if (listId && groceryLists[listId]) {
+      editingListId = listId;
+
       formTitle.textContent = "Edit Grocery List";
       saveButton.textContent = "Save Changes";
       listNameInput.value = groceryLists[listId].name;
     } else {
       formTitle.textContent = "Create Grocery List";
       saveButton.textContent = "Create List";
+      listNameInput.placeholder = "Enter list name";
     }
 
     listsContainer.hidden = true;
@@ -298,6 +306,8 @@ if (newListButton && newListForm) {
     newListForm.reset();
     newListForm.hidden = true;
     editingListId = null;
+    duplicatingListId = null;
+    listNameInput.placeholder = "Enter list name";
 
     listsContainer.hidden = false;
     newListButton.parentElement.hidden = false;
@@ -317,23 +327,30 @@ if (newListButton && newListForm) {
 
     const name = listNameInput.value.trim();
 
-    if (!name) return;
-
-    if (editingListId) {
+    if (duplicatingListId) {
+      // Duplicate using entered name or default name
+      duplicateGroceryList(duplicatingListId, name);
+    } else if (editingListId) {
       // Rename existing list
+      if (!name) return;
+
       groceryLists[editingListId].name = name;
+      saveGroceryLists();
+      renderGroceryLists();
     } else {
       // Create new list
+      if (!name) return;
       const listId = `list-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
       groceryLists[listId] = {
         name: name,
         items: []
       };
+
+      saveGroceryLists();
+      renderGroceryLists();
     }
 
-    saveGroceryLists();
-    renderGroceryLists();
     closeListForm();
   });
 
