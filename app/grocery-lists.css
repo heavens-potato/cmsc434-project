@@ -298,3 +298,52 @@
   font: 16px var(--font-main);
   cursor: pointer;
 }
+
+/* Grocery list popup keyboard */
+.keyboard-image {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 300px;
+    padding: 14px 6px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #D1D3D9;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.keyboard-image[hidden] {
+    display: none;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.keyboard-row span {
+    flex: 0 0 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 0 #8A8D96;
+    font: 30px var(--font-main);
+    color: #222;
+}
+
+.keyboard-row span.wide {
+    flex-basis: 90px;
+    background: #AEB1BA;
+}
+
+.keyboard-row span.space {
+    flex-basis: 310px;
+}

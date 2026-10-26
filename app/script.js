@@ -254,6 +254,17 @@ if (newListButton && newListForm) {
   const formTitle = document.getElementById("list-form-title");
   const saveButton = document.getElementById("save-list-button");
   const listsContainer = document.getElementById("grocery-lists-container");
+  // Popup keyboard for creating and editing grocery lists
+  const listKeyboard = document.getElementById("keyboard-image");
+  if (listKeyboard) {
+    listNameInput.addEventListener("focus", () => {
+      listKeyboard.hidden = false;
+    });
+
+    listNameInput.addEventListener("blur", () => {
+      listKeyboard.hidden = true;
+    });
+  }
 
   // Open form for creating or renaming a list
   function openListForm(listId = null) {
@@ -276,6 +287,14 @@ if (newListButton && newListForm) {
 
   // Close form and return to lists
   function closeListForm() {
+    if (listKeyboard) {
+      listKeyboard.hidden = true;
+    }
+
+    if (document.activeElement === listNameInput) {
+      listNameInput.blur();
+    }
+
     newListForm.reset();
     newListForm.hidden = true;
     editingListId = null;
@@ -360,6 +379,19 @@ if (groceryContainer) {
       renderGroceryList();
     });
 
+    // Show keyboard when grocery item inputs are focused
+    const groceryKeyboard = document.getElementById("keyboard-image");
+    if (groceryKeyboard) {
+      form.querySelectorAll("input").forEach((input) => {
+        input.addEventListener("focus", () => {
+          groceryKeyboard.hidden = false;
+        });
+        input.addEventListener("blur", () => {
+          groceryKeyboard.hidden = true;
+        });
+      });
+    }
+
     // Track which item is being edited
     // null means adding a new item
     let editingItem = null;
@@ -396,6 +428,11 @@ if (groceryContainer) {
 
     // Close the form and return to grocery list
     function closeItemForm() {
+      if (groceryKeyboard) groceryKeyboard.hidden = true;
+
+      if (form.contains(document.activeElement)) {
+          document.activeElement.blur();
+      }
       form.reset();
       form.hidden = true;
       editingItem = null;

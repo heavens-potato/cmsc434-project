@@ -10,7 +10,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="grocery-lists.css">
+    <link rel="stylesheet" href="grocery-lists.css" />
     <!-- Tabler icon import -->
     <link
       rel="stylesheet"
@@ -54,33 +54,48 @@
           </div>
 
           <form id="new-list-form" hidden>
-<h3 id="list-form-title">Create Grocery List</h3>
+            <h3 id="list-form-title">Create Grocery List</h3>
 
-    <label for="new-list-name">List Name</label>
-    <input
-        type="text"
-        id="new-list-name"
-        placeholder="Enter list name"
-        required
-    >
+            <label for="new-list-name">List Name</label>
+            <input
+              type="text"
+              id="new-list-name"
+              placeholder="Enter list name"
+              required
+            />
 
-    <div class="form-buttons">
-        <button type="submit" id="save-list-button">
-            Create List
-        </button>
+            <div class="form-buttons">
+              <button type="submit" id="save-list-button">Create List</button>
 
-        <button type="button" id="cancel-new-list">
-            Cancel
-        </button>
-    </div>
+              <button type="button" id="cancel-new-list">Cancel</button>
+            </div>
           </form>
         </div>
       </div>
-      
+      <!-- Visual mobile keyboard -->
+      <div id="keyboard-image" class="keyboard-image" hidden aria-hidden="true">
+        <div class="keyboard-row">
+          <span>q</span><span>w</span><span>e</span><span>r</span><span>t</span
+          ><span>y</span><span>u</span><span>i</span><span>o</span
+          ><span>p</span>
+        </div>
+        <div class="keyboard-row">
+          <span>a</span><span>s</span><span>d</span><span>f</span><span>g</span
+          ><span>h</span><span>j</span><span>k</span><span>l</span>
+        </div>
+        <div class="keyboard-row">
+          <span class="wide">⇧</span><span>z</span><span>x</span><span>c</span
+          ><span>v</span><span>b</span><span>n</span><span>m</span
+          ><span class="wide">⌫</span>
+        </div>
+        <div class="keyboard-row">
+          <span class="wide">123</span><span class="space">space</span
+          ><span class="wide">return</span>
+        </div>
+      </div>
     </div>
-<!-- Reset demo data -->
+    <!-- Reset demo data -->
     <button id="reset-demo-button" type="button">Reset Demo Data</button>
-    
 
     <!-- Link to script outside all divs -->
     <script src="script.js"></script>
