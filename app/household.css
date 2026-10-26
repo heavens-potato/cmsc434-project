@@ -70,6 +70,7 @@
   animation: household-pop 1.4s ease;
 }
 
+/* ref: https://www.w3schools.com/cssref/atrule_keyframes.php */
 @keyframes household-pop {
   0% { transform: scale(0.9); background-color: var(--color-yellow); }
   60% { transform: scale(1.03); background-color: var(--color-yellow); }
@@ -535,3 +536,5 @@
   text-align: left;
 }
 
+/* w3schools has a master list of CSS properties: https://www.w3schools.com/cssref/index.php */
+/* also watched this youtube vid: https://www.youtube.com/watch?v=oAkPcpzjDBI */
