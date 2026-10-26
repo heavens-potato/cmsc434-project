@@ -607,6 +607,21 @@ if (inventoryContainer) {
       let currentSort = "default";
       const sortSelect = document.getElementById("grocery-sort-select");
 
+      // Popup keyboard for adding/editing inventory items
+      const inventoryKeyboard = document.getElementById("keyboard-image");
+
+      if (inventoryKeyboard) {
+        form.querySelectorAll('input:not([type="date"])').forEach((input) => {
+          input.addEventListener("focus", () => {
+            inventoryKeyboard.hidden = false;
+          });
+
+          input.addEventListener("blur", () => {
+            inventoryKeyboard.hidden = true;
+          });
+        });
+      }
+
       sortSelect.addEventListener("change", () => {
         currentSort = sortSelect.value;
         renderInventoryItems();
@@ -762,6 +777,9 @@ if (inventoryContainer) {
       renderInventoryItems();
 
       form.reset();
+      if (inventoryKeyboard) {
+        inventoryKeyboard.hidden = true;
+      }
       form.hidden = true;
 
       listHeader.hidden = false;
@@ -781,6 +799,9 @@ if (inventoryContainer) {
       cancelButton.addEventListener("click", () => {
         editingInventoryItem = null;
         form.reset();
+        if (inventoryKeyboard) {
+          inventoryKeyboard.hidden = true;
+        }
         form.hidden = true;
 
         listHeader.hidden = false;
@@ -803,6 +824,19 @@ if (inventoryContainer) {
   const storageAreaNameInput = document.getElementById("storage-area-name");
   const storageAreaContainer = document.getElementById("storage-areas-container");
 
+  // Popup keyboard for creating a storage area
+  const storageKeyboard = document.getElementById("keyboard-image");
+
+  if (storageKeyboard && storageAreaNameInput) {
+    storageAreaNameInput.addEventListener("focus", () => {
+      storageKeyboard.hidden = false;
+    });
+
+    storageAreaNameInput.addEventListener("blur", () => {
+      storageKeyboard.hidden = true;
+    });
+  }
+
   if (storageAreaContainer) {
     Object.entries(inventoryLists).forEach(([id, area]) => {
       // removed the if statement here so all lists get delete button
@@ -818,8 +852,9 @@ if (inventoryContainer) {
   
   if (newStorageAreaButton && newStorageAreaForm) {
     newStorageAreaButton.addEventListener("click", () => {
+      storageAreaContainer.hidden = true;
+      newStorageAreaButton.parentElement.hidden = true;
       newStorageAreaForm.hidden = false;
-      newStorageAreaButton.hidden = true;
     });
   }
 
@@ -827,7 +862,13 @@ if (inventoryContainer) {
     cancelStorageAreaButton.addEventListener("click", () => {
       newStorageAreaForm.reset();
       newStorageAreaForm.hidden = true;
-      newStorageAreaButton.hidden = false;
+
+      if (storageKeyboard) {
+        storageKeyboard.hidden = true;
+      }
+
+      storageAreaContainer.hidden = false;
+      newStorageAreaButton.parentElement.hidden = false;
     });
   }
 
@@ -858,7 +899,13 @@ if (inventoryContainer) {
 
       newStorageAreaForm.reset();
       newStorageAreaForm.hidden = true;
-      newStorageAreaButton.hidden = false;
+
+      if (storageKeyboard) {
+        storageKeyboard.hidden = true;
+      }
+
+      storageAreaContainer.hidden = false;
+      newStorageAreaButton.parentElement.hidden = false;
     });
   }
 

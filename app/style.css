@@ -1,17 +1,17 @@
 /* Root styling to add color/font/weight */
 :root {
   /* Color variables */
-  --color-bg: #F2E6D0;
-  --color-text: #000B47;
-  --color-turquoise: #14BDC8;
-  --color-yellow: #FFD60A;
-  --color-green: #00BF63;
-  --color-orange: #FF914D;
-  --color-purple: #CB6CE6;
-  --color-red: #B42318;
+  --color-bg: #f2e6d0;
+  --color-text: #000b47;
+  --color-turquoise: #14bdc8;
+  --color-yellow: #ffd60a;
+  --color-green: #00bf63;
+  --color-orange: #ff914d;
+  --color-purple: #cb6ce6;
+  --color-red: #b42318;
 
   /* Setting font */
-  --font-main: 'Inter';
+  --font-main: "Inter";
 
   /* Setting font sizes */
   --text-title: 50px;
@@ -47,7 +47,11 @@ h3 {
 }
 
 /* Enforce font sizes for things that don't use h1/h2/h3 */
-button, input, select, textarea, label {
+button,
+input,
+select,
+textarea,
+label {
   font-size: inherit;
 }
 
@@ -66,7 +70,7 @@ button, input, select, textarea, label {
   font-family: var(--font-main);
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-size: var(--text-body); 
+  font-size: var(--text-body);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -205,6 +209,55 @@ a {
   box-shadow: None;
 }
 
+.keyboard-image {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 300px;
+  padding: 14px 6px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #d1d3d9;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.keyboard-image[hidden] {
+  display: none !important;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.keyboard-row span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 #8a8d96;
+  font: 30px var(--font-main);
+  color: #222;
+}
+
+.keyboard-row span.wide {
+  flex: 1.5;
+  background: #aeb1ba;
+}
+
+.keyboard-row span.space {
+  flex: 5;
+}
+
 .back-button {
   border: None;
   box-shadow: None;
@@ -289,8 +342,8 @@ a {
 }
 
 #new-storage-area-form button[type="submit"] {
-  background: var(--color-green); 
+  background: var(--color-green);
 }
 #new-storage-area-form button[type="button"] {
-  background: var(--color-orange); 
+  background: var(--color-orange);
 }
