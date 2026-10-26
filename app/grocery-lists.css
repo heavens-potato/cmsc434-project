@@ -217,7 +217,7 @@
 .grocery-list-header,
 .grocery-item {
   display: grid;
-  grid-template-columns: 35% 25% 20% 20%;
+  grid-template-columns: 30% 20% 25% 25%;
   box-sizing: border-box;
   width: 100%;
   padding: 12px 10px;
