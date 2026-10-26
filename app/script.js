@@ -926,6 +926,7 @@ function getColorHex(colorId) {
 }
 
 // Escape text before putting it into innerHTML
+/* ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace, https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML#security_considerations */
 function escapeText(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
@@ -951,7 +952,8 @@ function showHouseholdMessage(message) {
   }, 2600);
 }
 
-// Diet chips that turn on/off. selectedIds is changed in place.
+// Diet chips that turn on/off. selectedIds is changed in place
+/* ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice */
 function renderDietChips(container, selectedIds) {
   container.innerHTML = "";
 
@@ -987,12 +989,14 @@ if (householdPage) {
   const removeConfirm = document.getElementById("remove-confirm");
 
   // Picture of the on-screen keyboard while typing (not a working keyboard)
+  /* ref: https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event, https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event */
   document.querySelectorAll(".household-text-input").forEach((input) => {
     input.addEventListener("focus", () => { keyboard.hidden = false; });
     input.addEventListener("blur", () => { keyboard.hidden = true; });
   });
 
   // --- LIST VIEW ---
+  /* ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries */
   function renderHousehold(highlightId = null) {
     const container = document.getElementById("household-container");
     container.innerHTML = "";
@@ -1044,7 +1048,7 @@ if (householdPage) {
     renderHousehold(highlightId);
   }
 
-  // --- ADD MEMBER FORM ---
+  // --- ADD MEMBER FORM, ref: https://www.w3schools.com/howto/howto_js_form_steps.asp ---
   const newMemberButton = document.getElementById("new-member-button");
   const newMemberForm = document.getElementById("new-member-form");
   const nameInput = document.getElementById("member-name");
@@ -1059,7 +1063,7 @@ if (householdPage) {
   let currentStep = 1;
   let newMember = null;
 
-  // Open the form and hide the list (same as the grocery list form)
+  // Open the form and hide the list
   function openMemberForm() {
     newMemberForm.reset();
 
@@ -1089,6 +1093,7 @@ if (householdPage) {
     showList(newId);
   }
 
+  /* ref: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset */
   function showStep(stepNumber) {
     currentStep = stepNumber;
 
@@ -1251,6 +1256,7 @@ if (householdPage) {
   });
 
   // Next on each step, Add on the last step
+  /* ref: https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault */
   newMemberForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -1292,6 +1298,7 @@ if (householdPage) {
     renderMember();
   }
 
+  /* ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort */
   function renderMember() {
     const member = householdMembers[openMemberId];
     pageTitle.textContent = member.name.toUpperCase();
@@ -1350,6 +1357,7 @@ if (householdPage) {
   }
 
   // Back to Household (works with tap or Enter key)
+  /* ref: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role */
   backToList.addEventListener("click", () => showList());
   backToList.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
