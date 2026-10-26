@@ -64,8 +64,8 @@
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  width: 190px;
-  background: white;
+  width: 290px;
+  background-color: var(--color-bg);
   border: 3px solid var(--color-text);
   border-radius: 12px;
   box-shadow: 8px 4px 0 rgba(0, 0, 0, 0.25);
@@ -80,11 +80,11 @@
   width: 100%;
   padding: 12px;
   border: 0;
-  background: white;
   color: var(--color-text);
-  font: 16px var(--font-main);
+  font: var(--font-main);
   text-align: left;
   cursor: pointer;
+  background-color: var(--color-bg);
 }
 
 .grocery-menu-option:hover {
