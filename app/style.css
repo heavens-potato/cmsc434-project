@@ -121,6 +121,10 @@ button, input, select, textarea, label {
   margin-top: 40px;
 }
 
+.home-body-keyboard-active {
+  margin-top: 0px;
+}
+
 /* Styling for alerts box */
 .alerts {
   width: 100%;

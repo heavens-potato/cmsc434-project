@@ -352,6 +352,8 @@ if (groceryContainer) {
     const saveButton = document.getElementById("save-item-button");
     const listHeader = groceryContainer.querySelector(".grocery-list-header");
     const listItems = groceryContainer.querySelector(".grocery-list-items");
+    const homeBody = document.querySelector(".home-body");
+    const groceryToolbar = document.querySelector(".grocery-toolbar");
 
     sortSelect.addEventListener("change", () => {
       currentSort = sortSelect.value;
@@ -385,6 +387,11 @@ if (groceryContainer) {
       backButton.hidden = true;
       sortSelect.parentElement.hidden = true;
       form.hidden = false;
+      // Shrink the top margin while the keyboard would be open
+      // did this by adding a second CSS class with a small margin and adding it to the homeBody
+      // css when the keyboard is out, doing this to two css classes that result in excess margins
+      homeBody.classList.add("home-body-keyboard-active");
+      groceryToolbar.classList.add("grocery-toolbar-keyboard-active");
     }
 
     // Close the form and return to grocery list
@@ -398,6 +405,8 @@ if (groceryContainer) {
       listItems.hidden = false;
       backButton.hidden = false;
       addButton.hidden = false;
+      homeBody.classList.remove("home-body-keyboard-active");
+      groceryToolbar.classList.remove("grocery-toolbar-keyboard-active");
     }
 
     // Add new item button
@@ -555,6 +564,8 @@ if (inventoryContainer) {
       let editingInventoryItem = null;
       const listHeader = inventoryContainer.querySelector(".grocery-list-header");
       const listItems = inventoryContainer.querySelector(".grocery-list-items");
+      const homeBody = document.querySelector(".home-body");
+      const groceryToolbar = document.querySelector(".grocery-toolbar");
 
       let currentSort = "default";
       const sortSelect = document.getElementById("grocery-sort-select");
@@ -651,6 +662,9 @@ if (inventoryContainer) {
         // we use parentElement here so the "Sort:" words are hidden too!
         sortSelect.parentElement.hidden = true;
         form.hidden = false;
+        // Shrink the top margin while the keyboard would be open, same as for the grocery list!
+        homeBody.classList.add("home-body-keyboard-active");
+        groceryToolbar.classList.add("grocery-toolbar-keyboard-active");
       }
 
       // open the add item form:
@@ -667,6 +681,8 @@ if (inventoryContainer) {
         sortSelect.parentElement.hidden = true;
         backButton.hidden = true;
         form.hidden = false;
+        homeBody.classList.add("home-body-keyboard-active");
+        groceryToolbar.classList.add("grocery-toolbar-keyboard-active");
       })
 
       // save the item to the list:
@@ -717,6 +733,8 @@ if (inventoryContainer) {
       deleteStorageAreaButton.hidden = false;
       sortSelect.parentElement.hidden = false;
       backButton.hidden = false;
+      homeBody.classList.remove("home-body-keyboard-active");
+      groceryToolbar.classList.remove("grocery-toolbar-keyboard-active");
    
       });
 
@@ -734,6 +752,8 @@ if (inventoryContainer) {
         deleteStorageAreaButton.hidden = false;
         sortSelect.parentElement.hidden = false;
         backButton.hidden = false;
+        homeBody.classList.remove("home-body-keyboard-active");
+        groceryToolbar.classList.remove("grocery-toolbar-keyboard-active");
       })
   }
 

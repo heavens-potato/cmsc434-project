@@ -181,6 +181,10 @@
   margin-bottom: 10px;
 }
 
+.grocery-toolbar-keyboard-active {
+  margin-bottom: 0px;
+}
+
 .grocery-toolbar .home-buttons-container {
   width: auto;
   height: auto;
