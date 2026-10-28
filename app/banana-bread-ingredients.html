@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Recipes - Banana Bread</title>
+    <!-- Font imports here since Inter is a web font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="recipe.css" />
+    <!-- Tabler icon import -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
+</head>
+
+<body>
+    <!-- Main app container -->
+    <div class="app-container">
+
+        <!-- App title -->
+        <h2 class="home-title">Got It?</h2>
+
+        <!-- Home page -->
+        <div class="home-page">
+
+
+            <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
+            <div class="nav-bar">
+                <a href="index.html">
+                    <i class="ti ti-home"></i>
+                </a>
+                <h1>BANANA BREAD</h1>
+                <a href="account.html">
+                    <i class="ti ti-user-circle"></i>
+                </a>
+            </div>
+
+            <!-- body of the home page, containing alerts and all the features of the app -->
+            <div class="home-body">
+                <!-- Back button -->
+                <div class="home-buttons-container">
+                    <a href="recipes.html">
+                        <div class="home-button back-button" id="back-button">
+                            <i class="ti ti-chevron-left"></i>
+                            <h3>Back to Recipes</h3>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Feature buttons container -->
+                <div class="home-buttons-container">
+                    <div class="recipe-container">
+                        <h3>Gather Your Ingredients: </h3>
+                            <ul>
+                                <li>
+                                    <h3>Ripe Bananas - 4 ct</h3>
+                                </li>
+                                <li>
+                                    <h3>Melted Salted Butter - 1/3 cup</h3>
+                                </li>
+                                <li>
+                                    <h3>Egg, Beaten - 1 ct</h3>
+                                </li>
+                                <li>
+                                    <h3>Whole Wheat Flour - 1 cup</h3>
+                                </li>
+                                <li>
+                                    <h3>[item] - [quantity unit]</h3>
+                                </li>
+                            </ul>
+                    </div>
+
+                    <a href="banana-bread-steps.html">
+                        <div class=" home-button home-button-turquoise">
+                            <h3>Next to Steps</h3>
+                            <i class="ti ti-chevron-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to script outside all divs -->
+    <script src="script.js"></script>
+</body>
+
+</html>

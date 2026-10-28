@@ -1,0 +1,29 @@
+/* bordered container to hold recipe items such as lists and instructions */
+.recipe-container {
+    border: 3px solid var(--color-text);
+    border-radius: 12px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Styling for containers that hold the actions for recipes, derived from grocery lists */
+/* Row layout without needing the grocery list container id */
+.recipe-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    position: relative;
+}
+
+/* turquoise button instead of the grocery list yellow to match the theme color for recipes */
+.recipe-row .grocery-menu-button {
+    background: var(--color-turquoise);
+}
+
+.recipe-row .grocery-menu-option:hover {
+    background: var(--color-turquoise);
+}
+
+.recipe-row .grocery-menu-button-hidden {
+    display: none;
+}

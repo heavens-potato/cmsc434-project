@@ -90,8 +90,6 @@ function saveGroceryLists() {
 }
 
 // Display all grocery lists on the grocery lists page
-
-
 function renderGroceryLists() {
   const container = document.getElementById("grocery-lists-container");
 
@@ -207,7 +205,6 @@ function renderGroceryLists() {
   });
 }
 
-
 // Duplicate an existing grocery list
 function duplicateGroceryList(listId, newName) {
   const originalList = groceryLists[listId];
@@ -236,7 +233,6 @@ function deleteGroceryList(listId) {
   saveGroceryLists();
   renderGroceryLists();
 }
-
 
 // Display lists when page loads
 renderGroceryLists();
@@ -1520,4 +1516,3 @@ if (householdPage) {
 
   showList();
 }
-
