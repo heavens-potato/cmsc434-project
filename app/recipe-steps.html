@@ -1,77 +1,137 @@
 <!doctype html>
 <html>
-
-<head>
+  <head>
     <title>Recipes - Banana Bread</title>
     <!-- Font imports here since Inter is a web font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="recipe.css" />
     <!-- Tabler icon import -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
-</head>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css"
+    />
+  </head>
 
-<body>
+  <body>
     <!-- Main app container -->
     <div class="app-container">
+      <!-- App title -->
+      <h2 class="home-title">Got It?</h2>
 
-        <!-- App title -->
-        <h2 class="home-title">Got It?</h2>
-
-        <!-- Home page -->
-        <div class="home-page">
-
-
-            <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
-            <div class="nav-bar">
-                <a href="index.html">
-                    <i class="ti ti-home"></i>
-                </a>
-                <h1 id="recipe-title"></h1>
-                <a href="account.html">
-                    <i class="ti ti-user-circle"></i>
-                </a>
-            </div>
-
-            <!-- body of the home page, containing alerts and all the features of the app -->
-            <div class="home-body">
-                <!-- Back button -->
-                <div class="home-buttons-container">
-                    <a id="back-to-ingredients" href="#">
-                        <div class="home-button back-button" id="back-button">
-                            <i class="ti ti-chevron-left"></i>
-                            <h3>Back to Ingredients</h3>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Feature buttons container -->
-                <div class="home-buttons-container">
-                    <div class="recipe-container">
-                        <h3>Recipe Steps: </h3>
-                        <ol id="recipe-instructions"></ol>
-                    </div>
-
-                    <a href="recipes.html">
-                        <div class="home-button home-button-turquoise">
-                            <h3>Back to Recipes</h3>
-                            <i class="ti ti-arrow-back-up"></i>
-                        </div>
-                    </a>
-                </div>
-            </div>
+      <!-- Home page -->
+      <div class="home-page">
+        <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
+        <div class="nav-bar">
+          <a href="index.html">
+            <i class="ti ti-home"></i>
+          </a>
+          <h1 id="recipe-title"></h1>
+          <a href="account.html">
+            <i class="ti ti-user-circle"></i>
+          </a>
         </div>
+
+        <!-- body of the home page, containing alerts and all the features of the app -->
+        <div class="home-body">
+          <!-- Back button -->
+          <div class="home-buttons-container">
+            <a id="back-to-ingredients" href="#">
+              <div class="home-button back-button" id="back-button">
+                <i class="ti ti-chevron-left"></i>
+                <h3>Back to Ingredients</h3>
+              </div>
+            </a>
+          </div>
+
+          <!-- Feature buttons container -->
+          <div class="home-buttons-container">
+            <!-- Recipe steps display -->
+            <div class="recipe-container">
+              <div class="recipe-steps-header">
+                <h3>Recipe Steps:</h3>
+
+                <button
+                  type="button"
+                  id="edit-recipe-steps-button"
+                  class="ingredient-pencil-button"
+                  aria-label="Edit recipe steps"
+                >
+                  <i class="ti ti-pencil"></i>
+                </button>
+              </div>
+
+              <ol id="recipe-instructions"></ol>
+            </div>
+
+            <!-- Popup for editing recipe steps -->
+            <div id="recipe-steps-overlay" hidden>
+              <div class="recipe-steps-popup">
+                <h3>Edit Recipe Steps</h3>
+
+                <label for="step-to-edit">Select Step:</label>
+                <select id="step-to-edit"></select>
+
+                <label for="step-edit-text">Instructions:</label>
+                <textarea
+                  id="step-edit-text"
+                  rows="4"
+                  placeholder="Enter step instructions"
+                ></textarea>
+
+                <button
+                  type="button"
+                  id="save-recipe-step"
+                  class="home-button home-button-turquoise"
+                >
+                  Save Step
+                </button>
+
+                <button
+                  type="button"
+                  id="add-recipe-step"
+                  class="home-button home-button-turquoise"
+                >
+                  + Add Step
+                </button>
+
+                <button
+                  type="button"
+                  id="delete-recipe-step"
+                  class="home-button home-button-orange"
+                >
+                  Delete Step
+                </button>
+
+                <button
+                  type="button"
+                  id="cancel-recipe-step-edit"
+                  class="home-button back-button"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+
+            <a href="recipes.html">
+              <div class="home-button home-button-turquoise">
+                <h3>Back to Recipes</h3>
+                <i class="ti ti-arrow-back-up"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
 
-
-         <button id="reset-demo-button" type="button">
-            Reset Demo Data
-        </button>
+    <button id="reset-demo-button" type="button">Reset Demo Data</button>
 
     <!-- Link to script outside all divs -->
     <script src="script.js"></script>
-</body>
-
+  </body>
 </html>

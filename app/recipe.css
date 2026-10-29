@@ -28,12 +28,112 @@
     display: none;
 }
 
+/* Grocery list popup content */
+.grocery-list-popup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 85%;
+  max-width: 550px;
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--color-bg);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+}
+
+.grocery-list-popup-content h3 {
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.grocery-list-popup-content select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  font-size: 24px;
+}
+
+.grocery-list-popup-content .home-button {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ingredient-pencil-button {
+  background: var(--color-turquoise);
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  color: var(--color-text);
+  font-size: 24px;
+  padding: 5px 9px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+
+
+/* Recipe steps heading and edit button */
+.recipe-steps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.recipe-steps-header h3 {
+  margin: 0;
+}
+
+
+/* Recipe steps popup content */
+.recipe-steps-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 85%;
+  max-width: 550px;
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--color-bg);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+}
+
+.recipe-steps-popup h3 {
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.recipe-steps-popup select,
+.recipe-steps-popup textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  font: 24px var(--font-main);
+}
+
+.recipe-steps-popup textarea {
+  resize: none;
+}
+
+.recipe-steps-popup .home-button {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Reduce spacing around recipe steps */
+.recipe-steps-header {
+  margin-bottom: 0;
+}
 
 /* new forms */
 #new-recipe-form,
 #new-recipe-ingredients-form,
-#new-recipe-steps-form,
-#grocery-list-popup {
+#new-recipe-steps-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -56,7 +156,7 @@
   cursor: pointer;
 }
 
-#grocery-list-popup ye#confirm-add-ingredients {
+#confirm-add-ingredients {
     background-color: var(--color-turquoise);
 }
 
@@ -74,4 +174,135 @@
   border: 2px solid var(--color-text);
   border-radius: 8px;
   font: 28px var(--font-main);
+}
+
+#recipes-container .grocery-list-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+#recipes-container .grocery-menu-button {
+  background: var(--color-turquoise);
+}
+
+
+/* Ingredient rows with edit buttons */
+#recipe-ingredients li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#recipe-ingredients li label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Popup overlay */
+#ingredient-edit-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+#ingredient-edit-overlay[hidden] {
+  display: none;
+}
+
+/* Ingredient editor popup */
+#ingredient-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 85%;
+  max-width: 550px;
+  max-height: 90%;
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--color-bg);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+}
+
+#ingredient-edit-form h3 {
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+#ingredient-edit-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  font: 28px var(--font-main);
+}
+
+#ingredient-edit-form .home-button {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* Grocery list popup overlay */
+#grocery-list-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Hide popup until opened */
+#grocery-list-popup[hidden] {
+  display: none;
+}
+
+/* Move Back to Recipes closer to the navigation bar */
+#back-button {
+  margin-top: -20px;
+  margin-bottom: -10px;
+}
+
+
+/* Recipe steps popup overlay */
+#recipe-steps-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+#recipe-steps-overlay[hidden] {
+  display: none;
+}
+
+/* Reduce space above the first step */
+#recipe-instructions {
+  margin-top: 12px;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Reduce space below the last step */
+#recipe-instructions li:last-child,
+#recipe-instructions li:last-child h3 {
+  margin-bottom: 0;
 }

@@ -1,96 +1,170 @@
 <!doctype html>
 <html>
-
-<head>
-    <title>Got It?  - Recipe Ingredients</title>
+  <head>
+    <title>Got It? - Recipe Ingredients</title>
     <!-- Font imports here since Inter is a web font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="recipe.css" />
     <!-- Tabler icon import -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
-</head>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css"
+    />
+  </head>
 
-<body>
+  <body>
     <!-- Main app container -->
     <div class="app-container">
+      <!-- App title -->
+      <h2 class="home-title">Got It?</h2>
 
-        <!-- App title -->
-        <h2 class="home-title">Got It?</h2>
-
-        <!-- Home page -->
-        <div class="home-page">
-
-
-            <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
-            <div class="nav-bar">
-                <a href="index.html">
-                    <i class="ti ti-home"></i>
-                </a>
-                <h1 id="recipe-title">RECIPE NAME</h1>
-                <a href="account.html">
-                    <i class="ti ti-user-circle"></i>
-                </a>
-            </div>
-
-            <!-- body of the home page, containing alerts and all the features of the app -->
-            <div class="home-body">
-                <!-- Back button -->
-                <div class="home-buttons-container">
-                    <a href="recipes.html">
-                        <div class="home-button back-button" id="back-button">
-                            <i class="ti ti-chevron-left"></i>
-                            <h3>Back to Recipes</h3>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Feature buttons container -->
-                <div class="home-buttons-container">
-                    <div class="recipe-container">
-                        <h3>Gather Your Ingredients: </h3>
-                            <ul id="recipe-ingredients"></ul>
-                            <button id="add-to-grocery-list-button" class="home-button home-button-turquoise">
-                                Add Checked Items to Grocery List
-                            </button>
-                    </div>
-
-                    <div id="grocery-list-popup" hidden>
-                        <h3>Select a Grocery List:</h3>
-                        
-                        <label for="grocery-list-select">Add ingredients to:</label>
-                        <select id="grocery-list-select"></select>
-                        <button type="button" id="confirm-add-ingredients"
-                                class="home-button home-button-turquoise">Add Items</button>
-                        <button type="button" id="cancel-add-ingredients"
-                        class="home-button home-button-orange">Cancel</button>
-                
-                    </div>
-
-                    <p id="grocery-list-message"></p>
-
-                    <p id="added-sucessfully" hidden>Ingredients Added!</p>
-
-                    <a id="recipe-steps-link" href="recipe-steps.html">
-                        <div class=" home-button home-button-turquoise">
-                            <h3>Next to Steps</h3>
-                            <i class="ti ti-chevron-right"></i>
-                        </div>
-                    </a>
-                </div>
-            </div>
+      <!-- Home page -->
+      <div class="home-page">
+        <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
+        <div class="nav-bar">
+          <a href="index.html">
+            <i class="ti ti-home"></i>
+          </a>
+          <h1 id="recipe-title">RECIPE NAME</h1>
+          <a href="account.html">
+            <i class="ti ti-user-circle"></i>
+          </a>
         </div>
+
+        <!-- body of the home page, containing alerts and all the features of the app -->
+        <div class="home-body">
+          <!-- Back button -->
+          <div class="home-buttons-container">
+            <a href="recipes.html">
+              <div class="home-button back-button" id="back-button">
+                <i class="ti ti-chevron-left"></i>
+                <h3>Back to Recipes</h3>
+              </div>
+            </a>
+          </div>
+
+          <!-- Feature buttons container -->
+          <div class="home-buttons-container">
+            <div class="recipe-container">
+              <h3>Gather Your Ingredients:</h3>
+
+              <!-- Display recipe ingredients with checkboxes and edit buttons -->
+              <ul id="recipe-ingredients"></ul>
+
+              <!-- Add a new ingredient to the recipe -->
+              <button
+                type="button"
+                id="add-recipe-ingredient"
+                class="home-button home-button-turquoise"
+              >
+                + Add Ingredient
+              </button>
+
+              <!-- Single ingredient editing popup -->
+              <div id="ingredient-edit-overlay" hidden>
+                <form id="ingredient-edit-form">
+                  <h3 id="ingredient-edit-title">Edit Ingredient</h3>
+
+                  <label for="ingredient-edit-name">Ingredient</label>
+                  <input
+                    type="text"
+                    id="ingredient-edit-name"
+                    placeholder="Ingredient name"
+                    required
+                  />
+
+                  <label for="ingredient-edit-quantity">Quantity</label>
+                  <input
+                    type="text"
+                    id="ingredient-edit-quantity"
+                    placeholder="e.g. 2 cups"
+                    required
+                  />
+
+                  <button
+                    type="submit"
+                    class="home-button home-button-turquoise"
+                  >
+                    Save Ingredient
+                  </button>
+
+                  <button
+                    type="button"
+                    id="delete-recipe-ingredient"
+                    class="home-button home-button-orange"
+                    hidden
+                  >
+                    Delete Ingredient
+                  </button>
+
+                  <button
+                    type="button"
+                    id="cancel-ingredient-edit"
+                    class="home-button back-button"
+                  >
+                    Cancel
+                  </button>
+                </form>
+              </div>
+
+              <button
+                id="add-to-grocery-list-button"
+                class="home-button home-button-turquoise"
+              >
+                Add Items to Grocery List
+              </button>
+            </div>
+
+            <!-- Popup for selecting a grocery list -->
+            <div id="grocery-list-popup" hidden>
+              <div class="grocery-list-popup-content">
+                <h3>Select a Grocery List:</h3>
+
+                <label for="grocery-list-select">Add ingredients to:</label>
+                <select id="grocery-list-select"></select>
+
+                <button
+                  type="button"
+                  id="confirm-add-ingredients"
+                  class="home-button home-button-turquoise"
+                >
+                  Add Items
+                </button>
+
+                <button
+                  type="button"
+                  id="cancel-add-ingredients"
+                  class="home-button home-button-orange"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+
+            <p id="grocery-list-message"></p>
+
+            <p id="added-sucessfully" hidden>Ingredients Added!</p>
+
+            <a id="recipe-steps-link" href="recipe-steps.html">
+              <div class="home-button home-button-turquoise">
+                <h3>Next to Steps</h3>
+                <i class="ti ti-chevron-right"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
 
-
-         <button id="reset-demo-button" type="button">
-            Reset Demo Data
-        </button>
+    <button id="reset-demo-button" type="button">Reset Demo Data</button>
 
     <!-- Link to script outside all divs -->
     <script src="script.js"></script>
-</body>
-
+  </body>
 </html>
