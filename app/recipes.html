@@ -39,21 +39,23 @@
             <!-- body of the home page, containing alerts and all the features of the app -->
             <div class="home-body">
                 <!-- Feature buttons container -->
-                <div class="home-buttons-container">
+                <div class="home-buttons-container" id="recipes-container">
                     <!-- Recipe button + actions -->
-                    <div class="grocery-list-row recipe-row">
-                        <a href="banana-bread-ingredients.html">
+
+                    <!-- COMMENTINT OUT BANANA BREAD HARD CODED INFO :) -->
+                    <!-- <div class="grocery-list-row recipe-row">
+                        <a href="recipe-ingredients.html?id=banana-bread">
                             <div class="home-button home-button-turquoise">
                                 <h3>Banana Bread</h3>
                                 <i class="ti ti-chevron-right"></i>
                             </div>
                         </a>
-
+                    -->
                         <!-- Actions section, taken from the grocery list one but with duplicate removed -->
-                        <div class="grocery-menu-container">
+                        <!-- <div class="grocery-menu-container">
                             <button type="button" class="grocery-menu-button" onclick="">
                                 <i class="ti ti-dots-vertical"></i>
-                            </button>
+                            </button> -->
 
                             <!-- Commented out the edit/delete buttons so they don't permanently show -->
                             <!-- <div class="grocery-options-menu">
@@ -70,8 +72,9 @@
                                     </span>
                                 </button>
                             </div> -->
-                        </div>
-                    </div>
+                        <!-- </div> --> 
+
+
                     <!-- <a href="star-mojito-ingredients.html">
                         <div class=" home-button home-button-turquoise">
                             <h3>Star Mojito</h3>
@@ -83,10 +86,56 @@
                         <h3>New Recipe</h3>
                         <i class="ti ti-plus"></i>
                     </button>
+
                 </div>
+
+                    <!-- new recipe form -->
+                    <form id="new-recipe-form" hidden>
+                        <h3>Create a Recipe</h3>
+                        <label for="recipe-name">Recipe Name</label>
+                        <input id="recipe-name" type="text" placeholder="e.g. Banana Bread" required>
+                        <button type="submit" class="home-button home-button-turquoise">Continue to Ingredients</button>
+                        <button type="button" id="cancel-recipe" class="home-button home-button-orange">Cancel</button>
+                    </form>
+
+                    <!-- new recipe ingredients form -->
+                    <form id="new-recipe-ingredients-form" hidden>
+                        <h3>Add Ingredients</h3>
+
+                        <div id="new-recipe-ingredients">
+
+                            <!-- <label>Ingredient</label> -->
+                            <input type="text" class="ingredient-name" placeholder="Ingredient" required>
+                            <!-- <label>Quantity</label> -->
+                            <input type="text" class="ingredient-quantity" placeholder="Quantity" required>
+                        </div>
+
+                        <button type="button" id="add-ingredient-button" class="home-button home-button-turquoise">Add Another Ingredient</button>
+                        <button type="submit" id="continue-to-steps" class="home-button home-button-turquoise">Continue to Steps</button>
+                           <button type="button" id="back-to-recipe-name" class="home-button home-button-orange">Back</button>
+                    </form>
+
+                    <!-- new recipe instructions form -->
+                    <form id="new-recipe-steps-form" hidden>
+                        <h3>Add Instructions</h3>
+
+                        <div id="new-recipe-instructions">
+                            <label>Step 1:</label>
+                            <textarea class="instruction-text" placeholder="Describe this step" required></textarea>
+                        </div>
+
+                        <button type="button" id="add-instruction-button" class="home-button home-button-turquoise">Add Another Step</button>
+                        <button type="submit" id="create-recipe-button" class="home-button home-button-turquoise">Finish and Create Recipe</button>
+                        <button type="button" id="back-to-ingredients" class="home-button home-button-orange">Back</button>
+                    </form>
+
             </div>
         </div>
     </div>
+
+         <button id="reset-demo-button" type="button">
+            Reset Demo Data
+        </button>
 
     <!-- Link to script outside all divs -->
     <script src="script.js"></script>

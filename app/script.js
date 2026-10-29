@@ -584,6 +584,8 @@ if (resetButton) {
       localStorage.removeItem("groceryLists");
       //resets storage areas added too
       localStorage.removeItem("inventoryLists");
+      //reset added recipes:
+      localStorage.removeItem("recipes");
       location.reload();
     }
   });
@@ -1516,3 +1518,380 @@ if (householdPage) {
 
   showList();
 }
+
+//RECIPES!!
+const recipeContainer = document.getElementById("recipes-container");
+
+//sample recipes!!
+const recipes = {
+  "banana-bread": {
+    name: "Banana Bread",
+    ingredients: [
+      { name: "Ripe Bananas", quantity: "4 ct"},
+      { name: "Melted Salted Butter", quantity: "1/3 cup"},
+      {name: "Egg Beaten", quantity: "1 ct"},
+      {name: "Whole Wheat Flour", quantity: "1 cup"}
+    ],
+    
+    instructions: [
+      "Peel the bananas, drop them into the mixing bowl, and begin smashing.",
+      "While the smashing is going on, completely melt 1/3 cup of salted butter.",
+      "Mix in the melted butter, beaten egg, and whole wheat flour until combined.",
+      "Pour batter into a greased loaf pan, bake at 350°F for 50-60 minutes."
+    ]
+  }
+};
+
+//load saved recipes:
+const savedRecipes = localStorage.getItem("recipes");
+  if (savedRecipes) {
+    Object.assign(recipes, JSON.parse(savedRecipes))
+
+  }
+
+//restore updateed banan bread steps:
+recipes["banana-bread"].instructions = [
+      "Peel the bananas, drop them into the mixing bowl, and begin smashing.",
+      "While the smashing is going on, completely melt 1/3 cup of salted butter.",
+      "Mix in the melted butter, beaten egg, and whole wheat flour until combined.",
+      "Pour batter into a greased loaf pan, bake at 350°F for 50-60 minutes."
+    ];
+
+//get specific recipe vars:
+const recipeTitle = document.getElementById("recipe-title");
+const recipeIngredients = document.getElementById("recipe-ingredients");
+const recipeStepsLink = document.getElementById("recipe-steps-link");
+
+const recipeParams = new URLSearchParams(window.location.search);
+const recipeId = recipeParams.get("id");
+const recipe = recipes[recipeId]
+
+//set title:
+if (recipe && recipeTitle) {
+  recipeTitle.textContent = recipe.name.toUpperCase();
+  document.title = `Got It? - ${recipe.name} Ingredients`;
+}
+
+//display ingredients: (and checkboxes!)
+if (recipe && recipeIngredients) {
+  recipeIngredients.innerHTML = "";
+
+  recipe.ingredients.forEach((ingredient, index) => {
+    const listItem =  document.createElement("li");
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    const ingredientText = document.createElement("span");
+
+    checkbox.type = "checkbox";
+    checkbox.value = index;
+    checkbox.className = "ingredient-checkbox";
+
+    ingredientText.textContent = `${ingredient.name} - ${ingredient.quantity}`;
+
+    label.appendChild(checkbox);
+    label.appendChild(ingredientText);
+    listItem.appendChild(label);
+    recipeIngredients.appendChild(listItem);
+
+  });
+}
+
+// set link to recipe steps:
+if (recipe && recipeStepsLink) {
+  recipeStepsLink.href = `recipe-steps.html?id=${recipeId}`;
+}
+
+
+//display recipe instrucitons:
+const recipeInstructions = document.getElementById("recipe-instructions");
+
+if (recipe && recipeInstructions) {
+   recipeInstructions.innerHTML = "";
+
+    recipe.instructions.forEach((step) => {
+    const listItem = document.createElement("li");
+    const instructionText = document.createElement("h3");
+
+    instructionText.textContent = step;
+    listItem.appendChild(instructionText);
+    recipeInstructions.appendChild(listItem);
+      
+    });
+}
+
+//set link back to ingredients from listed steps:
+const backToIngredientsLink = document.getElementById("back-to-ingredients");
+if (recipe && backToIngredientsLink) {
+  backToIngredientsLink.href = `recipe-ingredients.html?id=${recipeId}`;
+}
+
+    
+
+if (recipeContainer) {
+
+    const newRecipeButton = document.getElementById("new-list-button");
+    const newRecipeForm = document.getElementById("new-recipe-form");
+    const cancelRecipeButton = document.getElementById("cancel-recipe");
+    const recipeNameInput = document.getElementById("recipe-name");
+    const recipeIngredientsForm = document.getElementById("new-recipe-ingredients-form");
+    const recipeStepsForm = document.getElementById("new-recipe-steps-form");
+    const continueToStepsButton = document.getElementById("continue-to-steps");
+    const backToIngredientsButton = document.getElementById("back-to-ingredients");
+    const backToRecipeNameButton = document.getElementById("back-to-recipe-name");
+
+    // display recipe buttons:
+    function displayAllRecipeButtons() {
+      const newRecipeButton = document.getElementById("new-list-button");
+      recipeContainer.innerHTML = "";
+
+      Object.entries(recipes).forEach(([id, recipe]) => {
+          const button = document.createElement("a");
+          button.href = `recipe-ingredients.html?id=${id}`;
+          button.className = "home-button home-button-turquoise recipe-button";
+          button.innerHTML = `<h3>${recipe.name}</h3><i class="ti ti-chevron-right"></i>`;
+          recipeContainer.appendChild(button);
+      });
+
+      recipeContainer.appendChild(newRecipeButton);
+
+    } displayAllRecipeButtons();
+
+    // make new recipe if prompted and save to local storage
+    if (newRecipeButton && newRecipeForm) {
+      newRecipeButton.addEventListener("click", () => {
+        recipeContainer.hidden = true;
+        newRecipeForm.hidden = false;
+      });
+    }
+
+    // cancel new recipe if prompted
+    if (cancelRecipeButton && newRecipeForm) {
+      cancelRecipeButton.addEventListener("click", () => {
+        newRecipeForm.reset();
+        recipeContainer.hidden = false;
+        newRecipeForm.hidden = true;
+      });
+    }
+
+      // move from new reipe form to new ingredients form:
+      if (newRecipeForm && recipeIngredientsForm) {
+        newRecipeForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            recipeIngredientsForm.hidden = false;
+            newRecipeForm.hidden = true;
+
+        });
+      }
+
+      // move from recipeingredients form to recipe instruction form
+      if (recipeIngredientsForm && recipeStepsForm) {
+        recipeIngredientsForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            recipeIngredientsForm.hidden = true;
+            recipeStepsForm.hidden = false;
+
+        });
+      }
+
+      // go back to recipe ingredient form:
+      if (backToIngredientsButton && recipeIngredientsForm && recipeStepsForm) {
+        backToIngredientsButton.addEventListener("click", () => {
+            recipeStepsForm.hidden = true;
+            recipeIngredientsForm.hidden = false;
+
+        });
+      }
+
+      // go back to recipe name form:
+      if (backToRecipeNameButton && recipeIngredientsForm && newRecipeForm) {
+        backToRecipeNameButton.addEventListener("click", () => {
+            recipeIngredientsForm.hidden = true;
+            newRecipeForm.hidden = false;
+
+        });
+      }
+
+      // add another ingredient:
+      const addIngredientButton = document.getElementById("add-ingredient-button");
+      const newRecipeIngredients = document.getElementById("new-recipe-ingredients");
+
+      if (addIngredientButton && newRecipeIngredients) {
+        addIngredientButton.addEventListener("click", () => {
+          const ingredientDiv = document.createElement("div");
+
+          ingredientDiv.innerHTML = `
+                <input type="text" class="ingredient-name" placeholder="Ingredient" required>
+                <input type="text" class="ingredient-quantity" placeholder="Quantity" required>`;
+
+           newRecipeIngredients.appendChild(ingredientDiv);
+
+        });
+      }
+
+
+      // add another instruction step:
+      const addInstructionButton = document.getElementById("add-instruction-button");
+      const newRecipeInstructions = document.getElementById("new-recipe-instructions");
+
+      if (addInstructionButton && newRecipeInstructions) {
+        addInstructionButton.addEventListener("click", () => {
+          const stepNumber = newRecipeInstructions.querySelectorAll(".instruction-text").length + 1;
+
+          const stepDiv = document.createElement("div");
+
+          stepDiv.innerHTML = `
+                <label>Step ${stepNumber}:</label>
+                <textarea class="instruction-text" placeholder="Describe this step" required></textarea>`;
+
+           newRecipeInstructions.appendChild(stepDiv);
+
+        });
+      }
+
+      // finish and create recipe
+      if (recipeStepsForm) {
+        recipeStepsForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          const recipeName = recipeNameInput.value.trim();
+          const recipeId = `recipe-${Date.now()}`;
+
+          //collect ingredients:
+          const ingredientNames = document.querySelectorAll(".ingredient-name");
+          const ingredientQuantities = document.querySelectorAll(".ingredient-quantity");
+          const ingredients = [];
+
+          ingredientNames.forEach((element, index) => {
+            ingredients.push({
+              name: element.value.trim(),
+              quantity: ingredientQuantities[index].value.trim()
+            });
+          });
+
+          //collect instructions:
+          const instructionInputs = document.querySelectorAll(".instruction-text");
+          const instructions = [];
+
+          instructionInputs.forEach((element) => {
+            instructions.push(element.value.trim());
+            });
+
+          //create the recipe, add to local storage:
+          recipes[recipeId] = {
+            name: recipeName,
+            ingredients: ingredients,
+            instructions: instructions
+          }; 
+          localStorage.setItem("recipes", JSON.stringify(recipes));
+
+
+          //show reicpe list again:
+          recipeStepsForm.reset();
+          recipeIngredientsForm.reset();
+          newRecipeForm.reset();
+
+
+          recipeStepsForm.hidden = true;
+          displayAllRecipeButtons();
+          recipeContainer.hidden = false;
+  
+        });
+      }  
+
+      }
+
+      //add groceries from recipes to grocery lists!!
+      const addToGroceryListButton = document.getElementById("add-to-grocery-list-button");
+      const groceryListChooseForm = document.getElementById("grocery-list-popup");
+      const groceryStoreChoice = document.getElementById("grocery-list-select");
+      const confirmAddingButton = document.getElementById("confirm-add-ingredients");
+      const cancelAddingButton = document.getElementById("cancel-add-ingredients");
+      const groceryMessage = document.getElementById("grocery-list-message");
+      const addedSucessfully = document.getElementById("added-sucessfully");
+
+      if (addToGroceryListButton && groceryListChooseForm  && groceryStoreChoice &&
+        confirmAddingButton && cancelAddingButton && groceryMessage) {
+
+          // open if button is clicked open stotre choice form:
+          addToGroceryListButton.addEventListener("click", () => {
+
+            addedSucessfully.hidden = true;
+            
+            const checkedRecipeIngredients = document.querySelectorAll(
+              "#recipe-ingredients .ingredient-checkbox:checked"
+            );
+
+            groceryStoreChoice.innerHTML = "";
+            groceryMessage.textContent = "";
+
+            if (checkedRecipeIngredients.length == 0) {
+              groceryListChooseForm.hidden = true;
+              groceryMessage.textContent = "Please check at least one ingredient."
+              groceryMessage.hidden = false;
+              return;
+            } else {
+              groceryMessage.hidden = true;
+              groceryMessage.textContent = "";
+              groceryStoreChoice.innerHTML = "";
+
+              Object.entries(groceryLists).forEach(([listId, list]) => {
+                const choice = document.createElement("option");
+                choice.value = listId;
+                choice.textContent = list.name;
+                groceryStoreChoice.appendChild(choice);
+              });
+
+              groceryStoreChoice.hidden = false;
+              confirmAddingButton.hidden = false;
+
+            }
+            groceryListChooseForm.hidden = false;
+          });
+
+          //add ingredients to correct grocery list:
+          confirmAddingButton.addEventListener("click", () => {
+            const listId = groceryStoreChoice.value;
+            const itemsChosen = groceryLists[listId];
+
+            if (!itemsChosen) {
+              groceryMessage.textContent = "Please select a Grocery List.";
+              return;
+            }
+
+            const checkedRecipeIngredients = document.querySelectorAll(
+                 "#recipe-ingredients .ingredient-checkbox:checked"
+            );
+
+            checkedRecipeIngredients.forEach((item) => {
+              const ingredient = recipe.ingredients[Number(item.value)]; 
+          
+              if (ingredient) {
+                itemsChosen.items.push({
+                  id: Date.now(),
+                  name: ingredient.name,
+                  quantity: ingredient.quantity,
+                  unit: "",
+                  checked: false
+                });
+              }
+          });
+
+          saveGroceryLists();
+
+          groceryListChooseForm.hidden = true;
+          groceryMessage.textContent = "";
+          addedSucessfully.hidden = false;
+        });
+
+        //cancel and close the pop up if chosen: (reset everything)
+        cancelAddingButton.addEventListener("click", () => {
+          groceryListChooseForm.hidden = true;
+          groceryMessage.textContent = "";
+          groceryStoreChoice.innerHTML = "";
+          groceryStoreChoice.hidden = false;
+          confirmAddingButton.hidden = false;
+
+        });
+      }

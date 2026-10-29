@@ -27,3 +27,51 @@
 .recipe-row .grocery-menu-button-hidden {
     display: none;
 }
+
+
+/* new forms */
+#new-recipe-form,
+#new-recipe-ingredients-form,
+#new-recipe-steps-form,
+#grocery-list-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  margin-top: 15px;
+  background: var(--color-bg);
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+}
+
+/* checkboxes */
+#recipe-ingredients input[type="checkbox"] {
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  justify-self: center;
+  accent-color: var(--color-turquoise);
+  cursor: pointer;
+}
+
+#grocery-list-popup ye#confirm-add-ingredients {
+    background-color: var(--color-turquoise);
+}
+
+/* center text: */
+#added-sucessfully,
+#grocery-list-message {
+    text-align: center;
+}
+
+/* add ingredeits form:*/
+#new-recipe-ingredients-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  font: 28px var(--font-main);
+}
