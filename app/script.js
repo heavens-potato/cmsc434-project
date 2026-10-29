@@ -188,20 +188,20 @@ function renderGroceryLists() {
 
     // Rename option
     menu.appendChild(
-      createMenuOption("Rename List", "ti-pencil", () => {
+      createMenuOption("Rename", "ti-pencil", () => {
         openListForm(listId);
       }),
     );
 
     // Duplicate option
     menu.appendChild(
-      createMenuOption("Duplicate List", "ti-copy", () => {
+      createMenuOption("Duplicate", "ti-copy", () => {
         openListForm(listId, true);
       }),
     );
 
     // Delete option
-    const deleteOption = createMenuOption("Delete List", "ti-trash", () => {
+    const deleteOption = createMenuOption("Delete", "ti-trash", () => {
       deleteGroceryList(listId);
     });
     deleteOption.classList.add("delete-option");
