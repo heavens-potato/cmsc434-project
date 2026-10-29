@@ -157,6 +157,10 @@
     background-color: var(--color-turquoise);
 }
 
+#add-to-grocery-list-button {
+    margin-top: 10px;
+}
+
 /* center text: */
 #added-sucessfully,
 #grocery-list-message {
@@ -202,6 +206,8 @@
   gap: 10px;
   min-width: 0;
 }
+
+
 
 /* Popup overlay */
 #ingredient-edit-overlay {
@@ -275,6 +281,13 @@
   margin-bottom: -10px;
 }
 
+#step-to-edit {
+  font-size: 36px;
+}
+
+#step-edit-text{
+  font-size: 36px;
+}
 
 /* Recipe steps popup overlay */
 #recipe-steps-overlay {
