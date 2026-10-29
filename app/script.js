@@ -2056,13 +2056,13 @@ if (recipeContainer) {
 
       // Edit recipe
       menu.appendChild(
-        createMenuOption("Rename Recipe", "ti-pencil", () => {
+        createMenuOption("Rename", "ti-pencil", () => {
           openRecipeForm(id);
         }),
       );
 
       // Delete recipe
-      const deleteOption = createMenuOption("Delete Recipe", "ti-trash", () => {
+      const deleteOption = createMenuOption("Delete", "ti-trash", () => {
         deleteRecipe(id);
       });
 
