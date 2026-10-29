@@ -1699,12 +1699,37 @@ const ingredientOverlay = document.getElementById("ingredient-edit-overlay");
 const ingredientEditForm = document.getElementById("ingredient-edit-form");
 const ingredientEditTitle = document.getElementById("ingredient-edit-title");
 const ingredientNameInput = document.getElementById("ingredient-edit-name");
-const ingredientQuantityInput = document.getElementById("ingredient-edit-quantity");
-const addRecipeIngredientButton = document.getElementById("add-recipe-ingredient");
-const deleteRecipeIngredientButton = document.getElementById("delete-recipe-ingredient");
-const cancelIngredientEditButton = document.getElementById("cancel-ingredient-edit");
+const ingredientQuantityInput = document.getElementById(
+  "ingredient-edit-quantity",
+);
+const addRecipeIngredientButton = document.getElementById(
+  "add-recipe-ingredient",
+);
+const deleteRecipeIngredientButton = document.getElementById(
+  "delete-recipe-ingredient",
+);
+const cancelIngredientEditButton = document.getElementById(
+  "cancel-ingredient-edit",
+);
 
 let editingIngredientIndex = null;
+
+const recipeIngredientsView = document.getElementById("recipe-ingredients-view");
+const recipeIngredientsBack = document.getElementById("recipe-ingredients-back");
+const ingredientKeyboard = document.getElementById("keyboard-image");
+
+// Show the visual keyboard while editing an ingredient field
+if (ingredientKeyboard && ingredientEditForm) {
+  ingredientEditForm.querySelectorAll("input").forEach((input) => {
+    input.addEventListener("focus", () => {
+      ingredientKeyboard.hidden = false;
+    });
+
+    input.addEventListener("blur", () => {
+      ingredientKeyboard.hidden = true;
+    });
+  });
+}
 
 //display ingredients: (and checkboxes!)
 function displayRecipeIngredients() {
@@ -1722,17 +1747,13 @@ function displayRecipeIngredients() {
     checkbox.className = "ingredient-checkbox";
 
     const ingredientText = document.createElement("span");
-    ingredientText.textContent =
-      `${ingredient.name} - ${ingredient.quantity}`;
+    ingredientText.textContent = `${ingredient.name} - ${ingredient.quantity}`;
 
     const editButton = document.createElement("button");
     editButton.type = "button";
     editButton.className = "ingredient-pencil-button";
     editButton.innerHTML = '<i class="ti ti-pencil"></i>';
-    editButton.setAttribute(
-      "aria-label",
-      `Edit ${ingredient.name}`
-    );
+    editButton.setAttribute("aria-label", `Edit ${ingredient.name}`);
 
     editButton.addEventListener("click", () => {
       openIngredientEditor(index);
@@ -1768,20 +1789,31 @@ function openIngredientEditor(index = null) {
     deleteRecipeIngredientButton.hidden = true;
   }
 
+  recipeIngredientsView.hidden = true;
+  recipeIngredientsBack.hidden = true;
   ingredientOverlay.hidden = false;
   ingredientNameInput.focus();
 }
 
 // Close popup without saving
 function closeIngredientEditor() {
+  ingredientNameInput.blur();
+  ingredientQuantityInput.blur();
+
   ingredientOverlay.hidden = true;
+  recipeIngredientsView.hidden = false;
+  recipeIngredientsBack.hidden = false;
+
+  if (ingredientKeyboard) {
+    ingredientKeyboard.hidden = true;
+  }
+
   ingredientEditForm.reset();
   editingIngredientIndex = null;
 }
 
 // Set up editing actions
 if (recipe && ingredientEditForm) {
-
   // Add new ingredient
   addRecipeIngredientButton.addEventListener("click", () => {
     openIngredientEditor();
@@ -1803,7 +1835,7 @@ if (recipe && ingredientEditForm) {
 
     const updatedIngredient = {
       name: name,
-      quantity: quantity
+      quantity: quantity,
     };
 
     if (editingIngredientIndex === null) {
@@ -1823,9 +1855,7 @@ if (recipe && ingredientEditForm) {
 
     const ingredient = recipe.ingredients[editingIngredientIndex];
 
-    const confirmed = confirm(
-      `Delete "${ingredient.name}" from this recipe?`
-    );
+    const confirmed = confirm(`Delete "${ingredient.name}" from this recipe?`);
 
     if (!confirmed) return;
 
@@ -1834,13 +1864,6 @@ if (recipe && ingredientEditForm) {
     saveRecipes();
     displayRecipeIngredients();
     closeIngredientEditor();
-  });
-
-  // Close popup when clicking outside it
-  ingredientOverlay.addEventListener("click", (event) => {
-    if (event.target === ingredientOverlay) {
-      closeIngredientEditor();
-    }
   });
 }
 
@@ -1874,17 +1897,48 @@ function displayRecipeInstructions() {
 displayRecipeInstructions();
 
 // Edit recipe steps popup
-const editRecipeStepsButton = document.getElementById("edit-recipe-steps-button");
+const editRecipeStepsButton = document.getElementById(
+  "edit-recipe-steps-button",
+);
 const recipeStepsOverlay = document.getElementById("recipe-steps-overlay");
 const stepToEdit = document.getElementById("step-to-edit");
+const stepInsertContainer = document.getElementById("step-insert-container");
+const stepInsertPosition = document.getElementById("step-insert-position");
+const stepToEditLabel = document.querySelector('label[for="step-to-edit"]');
 const stepEditText = document.getElementById("step-edit-text");
 const saveRecipeStepButton = document.getElementById("save-recipe-step");
 const addRecipeStepButton = document.getElementById("add-recipe-step");
 const deleteRecipeStepButton = document.getElementById("delete-recipe-step");
-const cancelRecipeStepEditButton = document.getElementById("cancel-recipe-step-edit");
+const cancelRecipeStepEditButton = document.getElementById(
+  "cancel-recipe-step-edit",
+);
+
+// Visual keyboard for recipe step editing
+const recipeStepKeyboard = document.getElementById("keyboard-image");
+const recipeStepsView = document.getElementById("recipe-steps-view");
+const recipeStepsBody = document.getElementById("recipe-steps-body");
+
+function closeRecipeStepEditor() {
+  recipeStepsOverlay.hidden = true;
+  recipeStepsView.hidden = false;
+  document.getElementById("recipe-steps-back").hidden = false;
+  recipeStepKeyboard.hidden = true;
+  recipeStepsBody.classList.remove("keyboard-open");
+}
+
+if (stepEditText && recipeStepKeyboard) {
+  stepEditText.addEventListener("focus", () => {
+    recipeStepKeyboard.hidden = false;
+    recipeStepsBody.classList.add("keyboard-open");
+  });
+
+  stepEditText.addEventListener("blur", () => {
+    recipeStepKeyboard.hidden = true;
+    recipeStepsBody.classList.remove("keyboard-open");
+  });
+}
 
 if (recipe && editRecipeStepsButton && recipeStepsOverlay) {
-
   // Populate dropdown with existing steps
   function populateStepChoices(selectedIndex = 0) {
     stepToEdit.innerHTML = "";
@@ -1898,7 +1952,7 @@ if (recipe && editRecipeStepsButton && recipeStepsOverlay) {
 
     if (recipe.instructions.length > 0) {
       stepToEdit.value = String(
-        Math.min(selectedIndex, recipe.instructions.length - 1)
+        Math.min(selectedIndex, recipe.instructions.length - 1),
       );
       stepEditText.value = recipe.instructions[Number(stepToEdit.value)];
       deleteRecipeStepButton.hidden = false;
@@ -1911,40 +1965,85 @@ if (recipe && editRecipeStepsButton && recipeStepsOverlay) {
   }
 
   // Open popup
+
+  // Open popup to edit existing steps
   editRecipeStepsButton.addEventListener("click", () => {
     populateStepChoices();
+
+    stepToEdit.hidden = false;
+    stepToEditLabel.hidden = false;
+    stepInsertContainer.hidden = true;
+
+    recipeStepsOverlay.querySelector("h3").textContent = "Edit Recipe Steps";
+    saveRecipeStepButton.textContent = "Save Step";
+    deleteRecipeStepButton.hidden = recipe.instructions.length === 0;
+    saveRecipeStepButton.hidden = recipe.instructions.length === 0;
+
+    recipeStepsView.hidden = true;
+    document.getElementById("recipe-steps-back").hidden = true;
     recipeStepsOverlay.hidden = false;
+  });
+
+  // Save changes to an existing step or insert a new one
+  saveRecipeStepButton.addEventListener("click", () => {
+    const updatedText = stepEditText.value.trim();
+    if (!updatedText) return;
+
+    if (!stepInsertContainer.hidden) {
+      const insertIndex = Number(stepInsertPosition.value);
+      recipe.instructions.splice(insertIndex, 0, updatedText);
+    } else {
+      if (stepToEdit.value === "") return;
+      recipe.instructions[Number(stepToEdit.value)] = updatedText;
+    }
+
+    saveRecipes();
+    displayRecipeInstructions();
+    closeRecipeStepEditor();
+  });
+
+  // Add a new step using the styled popup
+  addRecipeStepButton.addEventListener("click", () => {
+    stepInsertPosition.innerHTML = "";
+
+    // Allow insertion before the first step or after any existing step
+    for (let index = 0; index <= recipe.instructions.length; index++) {
+      const option = document.createElement("option");
+      option.value = index;
+
+      if (index === 0 && recipe.instructions.length > 0) {
+        option.textContent = "Before Step 1";
+      } else if (index === recipe.instructions.length) {
+        option.textContent = "At the End";
+      } else {
+        option.textContent = `After Step ${index}`;
+      }
+
+      stepInsertPosition.appendChild(option);
+    }
+
+    stepInsertPosition.value = String(recipe.instructions.length);
+
+    stepToEdit.hidden = true;
+    stepToEditLabel.hidden = true;
+    stepInsertContainer.hidden = false;
+
+    stepEditText.value = "";
+    deleteRecipeStepButton.hidden = true;
+    saveRecipeStepButton.hidden = false;
+
+    recipeStepsOverlay.querySelector("h3").textContent = "Add Recipe Step";
+    saveRecipeStepButton.textContent = "Add Step";
+    recipeStepsView.hidden = true;
+    document.getElementById("recipe-steps-back").hidden = true;
+    recipeStepsOverlay.hidden = false;
+    stepEditText.focus();
   });
 
   // Change selected step
   stepToEdit.addEventListener("change", () => {
-    stepEditText.value = recipe.instructions[Number(stepToEdit.value)] || "";
-  });
-
-  // Save changes to selected step
-  saveRecipeStepButton.addEventListener("click", () => {
-    const updatedText = stepEditText.value.trim();
-
-    if (!updatedText || stepToEdit.value === "") return;
-
-    recipe.instructions[Number(stepToEdit.value)] = updatedText;
-
-    saveRecipes();
-    displayRecipeInstructions();
-    recipeStepsOverlay.hidden = true;
-  });
-
-  // Add a new step
-  addRecipeStepButton.addEventListener("click", () => {
-    const newStep = prompt("Enter the new recipe step:");
-
-    if (newStep === null || !newStep.trim()) return;
-
-    recipe.instructions.push(newStep.trim());
-
-    saveRecipes();
-    displayRecipeInstructions();
-    populateStepChoices(recipe.instructions.length - 1);
+    const selectedIndex = Number(stepToEdit.value);
+    stepEditText.value = recipe.instructions[selectedIndex] ?? "";
   });
 
   // Delete selected step
@@ -1964,17 +2063,9 @@ if (recipe && editRecipeStepsButton && recipeStepsOverlay) {
 
   // Cancel editing
   cancelRecipeStepEditButton.addEventListener("click", () => {
-    recipeStepsOverlay.hidden = true;
-  });
-
-  // Close popup by clicking the background
-  recipeStepsOverlay.addEventListener("click", (event) => {
-    if (event.target === recipeStepsOverlay) {
-      recipeStepsOverlay.hidden = true;
-    }
+    closeRecipeStepEditor();
   });
 }
-
 
 //set link back to ingredients from listed steps:
 const backToIngredientsLink = document.getElementById("back-to-ingredients");

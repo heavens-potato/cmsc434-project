@@ -38,9 +38,9 @@
         </div>
 
         <!-- body of the home page, containing alerts and all the features of the app -->
-        <div class="home-body">
+        <div class="home-body" id="recipe-ingredients-body">
           <!-- Back button -->
-          <div class="home-buttons-container">
+          <div class="home-buttons-container" id="recipe-ingredients-back">
             <a href="recipes.html">
               <div class="home-button back-button" id="back-button">
                 <i class="ti ti-chevron-left"></i>
@@ -50,7 +50,7 @@
           </div>
 
           <!-- Feature buttons container -->
-          <div class="home-buttons-container">
+          <div class="home-buttons-container" id="recipe-ingredients-view">
             <div class="recipe-container">
               <h3>Gather Your Ingredients:</h3>
 
@@ -66,52 +66,7 @@
                 + Add Ingredient
               </button>
 
-              <!-- Single ingredient editing popup -->
-              <div id="ingredient-edit-overlay" hidden>
-                <form id="ingredient-edit-form">
-                  <h3 id="ingredient-edit-title">Edit Ingredient</h3>
-
-                  <label for="ingredient-edit-name">Ingredient</label>
-                  <input
-                    type="text"
-                    id="ingredient-edit-name"
-                    placeholder="Ingredient name"
-                    required
-                  />
-
-                  <label for="ingredient-edit-quantity">Quantity</label>
-                  <input
-                    type="text"
-                    id="ingredient-edit-quantity"
-                    placeholder="e.g. 2 cups"
-                    required
-                  />
-
-                  <button
-                    type="submit"
-                    class="home-button home-button-turquoise"
-                  >
-                    Save Ingredient
-                  </button>
-
-                  <button
-                    type="button"
-                    id="delete-recipe-ingredient"
-                    class="home-button home-button-orange"
-                    hidden
-                  >
-                    Delete Ingredient
-                  </button>
-
-                  <button
-                    type="button"
-                    id="cancel-ingredient-edit"
-                    class="home-button back-button"
-                  >
-                    Cancel
-                  </button>
-                </form>
-              </div>
+              
 
               <button
                 id="add-to-grocery-list-button"
@@ -159,6 +114,52 @@
             </a>
           </div>
         </div>
+        <!-- Single ingredient editing popup -->
+              <div id="ingredient-edit-overlay" hidden>
+                <form id="ingredient-edit-form">
+                  <h3 id="ingredient-edit-title">Edit Ingredient</h3>
+
+                  <label for="ingredient-edit-name">Ingredient</label>
+                  <input
+                    type="text"
+                    id="ingredient-edit-name"
+                    placeholder="Ingredient name"
+                    required
+                  />
+
+                  <label for="ingredient-edit-quantity">Quantity</label>
+                  <input
+                    type="text"
+                    id="ingredient-edit-quantity"
+                    placeholder="e.g. 2 cups"
+                    required
+                  />
+
+                  <button
+                    type="submit"
+                    class="home-button home-button-turquoise"
+                  >
+                    Save Ingredient
+                  </button>
+
+                  <button
+                    type="button"
+                    id="delete-recipe-ingredient"
+                    class="home-button home-button-orange"
+                    hidden
+                  >
+                    Delete Ingredient
+                  </button>
+
+                  <button
+                    type="button"
+                    id="cancel-ingredient-edit"
+                    class="home-button back-button"
+                  >
+                    Cancel
+                  </button>
+                </form>
+              </div>
       </div>
     </div>
 

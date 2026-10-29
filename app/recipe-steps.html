@@ -34,9 +34,9 @@
       </div>
 
       <!-- body of the home page, containing alerts and all the features of the app -->
-      <div class="home-body">
+      <div class="home-body" id="recipe-steps-body">
         <!-- Back button -->
-        <div class="home-buttons-container">
+        <div class="home-buttons-container" id="recipe-steps-back">
           <a id="back-to-ingredients" href="#">
             <div class="home-button back-button" id="back-button">
               <i class="ti ti-chevron-left"></i>
@@ -46,7 +46,7 @@
         </div>
 
         <!-- Feature buttons container -->
-        <div class="home-buttons-container">
+        <div class="home-buttons-container"id="recipe-steps-view">
           <!-- Recipe steps display -->
           <div class="recipe-container">
             <div class="recipe-steps-header">
@@ -64,33 +64,6 @@
               + Add Step
             </button>
           </div>
-
-          <!-- Popup for editing recipe steps -->
-          <div id="recipe-steps-overlay" hidden>
-            <div class="recipe-steps-popup">
-              <h3>Edit Recipe Steps</h3>
-
-              <label for="step-to-edit">Select Step:</label>
-              <select id="step-to-edit"></select>
-
-              <label for="step-edit-text">Instructions:</label>
-              <textarea id="step-edit-text" rows="4" placeholder="Enter step instructions"></textarea>
-
-              <button type="button" id="save-recipe-step" class="home-button home-button-turquoise">
-                Save Step
-              </button>
-
-              <button type="button" id="delete-recipe-step" class="home-button home-button-orange">
-                Delete Step
-              </button>
-
-              <button type="button" id="cancel-recipe-step-edit" class="home-button back-button">
-                Cancel
-              </button>
-            </div>
-          </div>
-
-
           <a href="recipes.html">
             <div class="home-button home-button-turquoise">
               <h3>Back to Recipes</h3>
@@ -98,9 +71,50 @@
             </div>
           </a>
         </div>
+          <!-- Popup for editing recipe steps -->
+          <div id="recipe-steps-overlay" hidden>
+            <div class="recipe-steps-popup">
+              <h3>Edit Recipe Steps</h3>
+
+              <label for="step-to-edit">Select Step:</label>
+              <select id="step-to-edit"></select>
+              <!-- Position for newly added steps -->
+              <div id="step-insert-container" hidden>
+                <label for="step-insert-position">Insert Step:</label>
+                <select id="step-insert-position"></select>
+              </div>
+
+              <label for="step-edit-text">Instructions:</label>
+              <textarea id="step-edit-text" rows="4" placeholder="Enter step instructions"></textarea>
+
+              <!-- Recipe step action buttons -->
+              <div class="recipe-step-actions">
+                <button type="button" id="save-recipe-step" class="home-button home-button-turquoise">
+                  Save Step
+                </button>
+
+                <button type="button" id="cancel-recipe-step-edit" class="home-button back-button">
+                  Cancel
+                </button>
+              </div>
+
+              <button type="button" id="delete-recipe-step" class="home-button home-button-orange">
+                Delete Step
+              </button>
+            </div>
+          </div>
       </div>
     </div>
+      <!-- Picture of the on-screen keyboard (not a working keyboard), shows the space it would cover -->
+      <!-- ref: https://stackoverflow.com/questions/21909994/css-keyboard-layout -->
+      <div id="keyboard-image" class="keyboard-image" hidden aria-hidden="true">
+        <div class="keyboard-row"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div>
+        <div class="keyboard-row"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div>
+        <div class="keyboard-row"><span class="wide">⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span class="wide">⌫</span></div>
+        <div class="keyboard-row"><span class="wide">123</span><span class="space">space</span><span class="wide">return</span></div>
+      </div>
   </div>
+  
 
   <button id="reset-demo-button" type="button">Reset Demo Data</button>
 
