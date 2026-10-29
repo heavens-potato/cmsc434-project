@@ -1655,10 +1655,10 @@ const recipes = {
     ],
 
     instructions: [
-      "Peel the bananas, drop them into the mixing bowl, and begin smashing.",
-      "While the smashing is going on, completely melt 1/3 cup of salted butter.",
-      "Mix in the melted butter, beaten egg, and whole wheat flour until combined.",
-      "Pour batter into a greased loaf pan, bake at 350°F for 50-60 minutes.",
+      "Peel the bananas and smash them in a mixing bowl.",
+      "While doing so, completely melt 1/3 cup of salted butter.",
+      "Mix the melted butter, beaten egg, and whole wheat flour until combined.",
+      "Pour batter into a greased loaf pan, bake at 350F for 50-60 minutes.",
     ],
   },
 };
