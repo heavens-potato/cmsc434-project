@@ -885,6 +885,12 @@ if (storageKeyboard && storageAreaNameInput) {
   });
 }
 
+// icons for the two hardcoded demo storage areas
+const storageAreaIcons = {
+  fridge: "ti-fridge",
+  pantry: "ti-paper-bag",
+};
+
 if (storageAreaContainer) {
   Object.entries(inventoryLists).forEach(([id, area]) => {
     // removed the if statement here so all lists get delete button
@@ -893,8 +899,10 @@ if (storageAreaContainer) {
     const button = document.createElement("a");
     button.href = `custom-storage-area.html?id=${id}`;
     button.className = "home-button home-button-green";
-    button.innerHTML = `<h3>${area.name}</h3><i class="ti ti-chevron-right"></i>`;
     storageAreaContainer.appendChild(button);
+    // render different icon based on storage area
+    // the little || condition is meant to make a generic box appear for new storage areas
+    button.innerHTML = `<i class="ti ${storageAreaIcons[id] || "ti-box"}"></i><h3>${area.name}</h3>`;
   });
 }
 
@@ -980,7 +988,7 @@ if (deleteStorageAreaButton) {
     if (confirmed) {
       delete inventoryLists[storageAreaId];
       localStorage.setItem("inventoryLists", JSON.stringify(inventoryLists));
-      window.location.href = "inventory.html";
+      window.location.href = "index.html";
     }
   });
 }

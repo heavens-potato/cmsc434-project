@@ -2,9 +2,8 @@
 <html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-
 <head>
-  <title>Home</title>
+  <title>Inventory</title>
     <!-- style + fonts -->
     <link rel="stylesheet" href="style.css" />
     <!-- Tabler icons -->
@@ -24,9 +23,11 @@
       <!-- Nav bar with home and profile icons. Clicking on the home icon will return the user home where they can then navigate to other features -->
       <div class="nav-bar">
         <a href="index.html">
-          <i class="ti ti-home"></i>
+          <i class="ti ti-menu-2"></i>
         </a>
-        <h1>HOME</h1>
+        <div class="title-and-icon">
+          <h1>INVENTORY</h1>
+        </div>
         <a href="account.html">
           <i class="ti ti-user-circle"></i>
         </a>
@@ -35,68 +36,52 @@
       <!-- body of the home page, containing alerts and all the features of the app -->
       <div class="home-body">
 
-        <!-- Date header -->
-        <h2>Friday, October 23</h2>
-
-        <!-- Alerts container -->
-        <div class="alerts">
-
-          <!-- One individual alert -->
-          <div class="home-alert">
-            <!-- One alert contains the laert icon, the alert message, and an x icon to dismiss the alert -->
-            <i class="ti ti-alert-triangle"></i>
-            <h3>Next grocery run in 12 days</h3>
-            <i class="ti ti-x"></i>
-          </div>
-
-          <div class="home-alert">
-            <i class="ti ti-alert-triangle"></i>
-            <h3>5 items expiring soon</h3>
-            <i class="ti ti-x"></i>
-          </div>
-        </div>
+        <!-- Removed the two hardcoded storage areas -->
+        <!-- Since we have a mapping function for custom storage areas and the hardcoded ones have their data stored the same way
+                in script.js, we can simply havae the existing function used to render custom lists render the hardcoded ones too! -->
+        <div id="storage-areas-container" class="home-buttons-container"></div>
 
         <!-- Feature buttons container -->
         <div class="home-buttons-container">
-
-          <!-- One individual button -->
-          <a href="inventory.html">
-            <div class="home-button home-button-green">
-              <!-- One button contains the icon, the title, and a right arrow to indicate it is clickable -->
-              <i class="ti ti-fridge"></i>
-              <h3>Inventory</h3>
-              <i class="ti ti-chevron-right"></i>
-            </div>
-          </a>
-
-          <a href="grocery-lists.html">
-            <div class="home-button home-button-yellow">
-              <i class="ti ti-shopping-cart"></i>
-              <h3>Grocery Lists</h3>
-              <i class="ti ti-chevron-right"></i>
-            </div>
-          </a>
-
-          <a href="recipes.html">
-            <div class="home-button home-button-turquoise">
-              <i class="ti ti-notebook"></i>
-              <h3>Recipes</h3>
-              <i class="ti ti-chevron-right"></i>
-            </div>
-          </a>
-
-          <a href="household.html">
-            <div class="home-button home-button-purple">
-              <i class="ti ti-users"></i>
-              <h3>My Household</h3>
-              <i class="ti ti-chevron-right"></i>
-            </div>
-          </a>
-
+          <button type="button" id="new-storage-area-button"
+            class="home-button home-button-green new-grocery-list-button">
+            <h3>New Storage Area</h3>
+            <i class="ti ti-plus"></i>
+          </button>
         </div>
+
+
+        <form id="new-storage-area-form" hidden>
+          <h3>Create a Storage Area</h3>
+          <label for="storage-area-name">Storage Area Name</label>
+          <input id="storage-area-name" type="text" placeholder="e.g. Freezer or Snack Cabinet" required>
+          <button type="submit">Create</button>
+          <button type="button" id="cancel-storage-area">Cancel</button>
+        </form>
+
+      </div>
+
+      <!-- Picture of the on-screen keyboard (not a working keyboard), shows the space it would cover -->
+      <!-- ref: https://stackoverflow.com/questions/21909994/css-keyboard-layout -->
+      <div id="keyboard-image" class="keyboard-image" hidden aria-hidden="true">
+        <div class="keyboard-row">
+          <span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span>
+        </div>
+        <div class="keyboard-row">
+          <span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span>
+        </div>
+        <div class="keyboard-row"><span
+            class="wide">⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span
+            class="wide">⌫</span></div>
+        <div class="keyboard-row"><span class="wide">123</span><span class="space">space</span><span
+            class="wide">return</span></div>
       </div>
     </div>
   </div>
+  <!-- 
+        <button id="reset-demo-button" type="button">
+            Reset Demo Data
+        </button> -->
 
   <!-- Link to script outside all divs -->
   <script src="script.js"></script>

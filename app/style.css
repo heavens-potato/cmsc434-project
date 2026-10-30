@@ -376,3 +376,23 @@ a {
   font: 16px var(--font-main);
   cursor: pointer;
 }
+
+.title-and-icon {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Selected by id here so we won't need to modify home button CSS class */
+#storage-areas-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+#storage-areas-container .home-button {
+  height: 160px;
+  flex-direction: column;
+  justify-content: center;
+}
