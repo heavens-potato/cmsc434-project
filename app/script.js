@@ -147,7 +147,7 @@ function renderGroceryLists() {
     title.textContent = list.name;
 
     const icon = document.createElement("i");
-    icon.className = "ti ti-chevron-right";
+    icon.className = "ti ti-shopping-cart";
 
     button.appendChild(title);
     button.appendChild(icon);
@@ -2116,7 +2116,7 @@ if (recipeContainer) {
       title.textContent = recipe.name;
 
       const icon = document.createElement("i");
-      icon.className = "ti ti-chevron-right";
+      icon.className = "ti ti-chef-hat";
 
       button.appendChild(title);
       button.appendChild(icon);

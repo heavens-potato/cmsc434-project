@@ -1,7 +1,6 @@
 /* Shared grocery list layout */
 .home-body {
   justify-content: flex-start;
-  gap: 0;
 }
 
 [hidden] {
