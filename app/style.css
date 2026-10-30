@@ -117,10 +117,14 @@ body {
   border-bottom: var(--color-text) 3px solid;
 }
 
-/* Make the clickable icons cursor pointer */
-.ti-home {
+/* Styling for the new hamburger menu icon */
+.menu-button {
+  background-color: transparent;
+  border: none;
   cursor: pointer;
 }
+
+/* Make the clickable icons cursor pointer */
 .ti-user-circle {
   cursor: pointer;
 }
