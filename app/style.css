@@ -61,12 +61,18 @@ label {
   color: var(--color-text);
 }
 
+/* Remove the browser's default margin so the page is exactly the app's size */
+body {
+  margin: 0;
+}
+
 /* Container for the entire app, including both the main area and navbar */
 .app-container {
   width: 640px;
   height: 960px;
   position: relative;
-  margin: 20px auto;
+  margin: 0 auto;
+  overflow: hidden;
   font-family: var(--font-main);
   background-color: var(--color-bg);
   color: var(--color-text);
@@ -79,7 +85,8 @@ label {
 /* Container for the main home page */
 .home-page {
   width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
