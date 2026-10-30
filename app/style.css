@@ -124,6 +124,13 @@ body {
   cursor: pointer;
 }
 
+/* Separate class needed for the close icon or else Js treats it as the same as the open menu icon */
+.close-menu-button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
 /* Make the clickable icons cursor pointer */
 .ti-user-circle {
   cursor: pointer;
@@ -131,6 +138,7 @@ body {
 .ti-x {
   cursor: pointer;
 }
+
 
 .home-body {
   width: 100%;
