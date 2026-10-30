@@ -2509,3 +2509,29 @@ if (
     confirmAddingButton.hidden = false;
   });
 }
+
+//get hamburger menu buttons on each page
+hamButtons = document.querySelectorAll(".menu-button")
+hamButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    // navigate to the menu page whenever the hamburger menu is clicked
+    window.location.href = "menu.html";
+  });
+});
+
+// close button on the menu returns to the previous page, or Inventory if there is none
+const closeMenuButton = document.getElementById("close-menu-button");
+
+if (closeMenuButton) {
+  closeMenuButton.addEventListener("click", () => {
+
+    // check if the tab has history where it went to another page
+    if (history.length > 1) {
+      history.back();
+
+    // if no history, remove!
+    } else {
+      window.location.href = "index.html";
+    }
+  });
+}
