@@ -1038,7 +1038,7 @@ const householdMembers = {
     isYou: true,
     color: "turquoise",
     restrictions: ["vegetarian"],
-    storage: "Shared fridge",
+    storage: ["Shared fridge", "Freezer"],
     sharing: "ask",
     note: "Text me before using my oat milk.",
   },
@@ -1047,7 +1047,7 @@ const householdMembers = {
     isYou: false,
     color: "yellow",
     restrictions: [],
-    storage: "Mini-fridge",
+    storage: ["Mini-fridge"],
     sharing: "share",
     note: "Happy to share my carrots and blueberries.",
   },
@@ -1056,7 +1056,7 @@ const householdMembers = {
     isYou: false,
     color: "green",
     restrictions: ["gluten-allergy", "dairy-free"],
-    storage: "Top shelf",
+    storage: ["Top shelf", "Pantry"],
     sharing: "private",
     note: "Celiac - please keep crumbs off my shelf!",
   },
@@ -1073,6 +1073,10 @@ function getAllergensFor(memberId) {
     .map(getDietOption)
     .filter((option) => option && option.type === "allergy")
     .map((option) => option.label);
+}
+
+function getStorageText(storage) {
+  return storage && storage.length ? storage.join(", ") : "Not set";
 }
 
 function getSharingOption(id) {
@@ -1255,7 +1259,7 @@ if (householdPage) {
       isYou: false,
       color: freeColor,
       restrictions: [],
-      storage: "Shared fridge",
+      storage: ["Shared fridge"],
       sharing: "ask",
       note: "",
     };
@@ -1378,20 +1382,25 @@ if (householdPage) {
     return true;
   }
 
-  // Step 3: where food is kept (pick one)
+  // Step 3: where food is kept (pick as many as needed)
   function renderStorageChoices() {
     const container = document.getElementById("member-storage");
     container.innerHTML = "";
 
     storageOptions.forEach((place) => {
-      const selected = newMember.storage === place;
+      const selected = newMember.storage.includes(place);
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = `household-chip household-chip-place${selected ? " selected" : ""}`;
       chip.setAttribute("aria-pressed", String(selected));
       chip.innerHTML = `<i class="ti ${selected ? "ti-check" : "ti-map-pin"}"></i>${place}`;
       chip.addEventListener("click", () => {
-        newMember.storage = place;
+        const index = newMember.storage.indexOf(place);
+        if (index >= 0) {
+          if (newMember.storage.length > 1) newMember.storage.splice(index, 1);
+        } else {
+          newMember.storage.push(place);
+        }
         renderStorageChoices();
       });
       container.appendChild(chip);
@@ -1558,8 +1567,7 @@ if (householdPage) {
       chips.appendChild(more);
     }
 
-    document.getElementById("member-storage-text").textContent =
-      `Food kept in: ${member.storage}`;
+    document.getElementById("member-storage-text").textContent = `Food kept in: ${getStorageText(member.storage)}`;
 
     const sharing = getSharingOption(member.sharing);
     document.getElementById("member-sharing-icon").className =
