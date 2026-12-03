@@ -79,8 +79,23 @@
                         <h3 id="item-form-title">Add Grocery Item</h3>
 
                         <input id="item-name" placeholder="Item name" required>
-                        <input id="item-quantity" type="number" min="1" placeholder="Quantity" required>
-                        <input id="item-unit" type="text" placeholder="Unit (e.g. lbs, gallons, packs)" required>
+                        <div class="quantity-unit-row">
+                            <input id="item-quantity" type="number" min="1"
+                                placeholder="Quantity" aria-label="Quantity" required>
+                            <select id="item-unit" aria-label="Unit" required>
+                                <option value="" disabled selected>Select Unit</option>
+                                <option value="ct">Count (ct)</option>
+                                <option value="lbs">Pounds (lbs)</option>
+                                <option value="oz">Ounces (oz)</option>
+                                <option value="gal">Gallons (gal)</option>
+                                <option value="pk">Pack (pk)</option>
+                                <option value="bx">Box (bx)</option>
+                                <option value="cs">Case (cs)</option>
+                                <option value="loaf">Loaf</option>
+                                <option value="bag">Bag</option>
+                                <option value="can">Can</option>
+                            </select>
+                        </div>
 
                         <div class="add-item-actions">
                             <button type="submit" id="save-item-button">Save Item</button>

@@ -138,6 +138,17 @@
   font: var(--font-main);
 }
 
+.quantity-unit-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12px;
+}
+
+.quantity-unit-row input,
+.quantity-unit-row select {
+  min-width: 0;
+}
+
 #new-list-form .form-buttons,
 .add-item-actions {
   display: flex;
