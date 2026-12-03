@@ -166,6 +166,10 @@ body {
   align-items: center;
   margin-top: 20px;
   gap: 20px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .home-body-keyboard-active {
