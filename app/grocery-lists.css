@@ -357,3 +357,41 @@
 .keyboard-row span.space {
     flex-basis: 310px;
 }
+
+/* Grocery list inventory transfer */
+.grocery-list-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.55fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.grocery-list-actions .add-item-button,
+#move-to-inventory-button {
+    margin: 0;
+    padding: 14px 8px;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--font-main);
+    font-size: 28px;
+    min-width: 0;
+}
+
+#move-to-inventory-button {
+    background: var(--color-green);
+    color: var(--color-text);
+    border: 3px solid var(--color-text);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#move-to-inventory-button:disabled {
+    background: #dedbd3;
+    cursor: not-allowed;
+}
+
+#transfer-status {
+    margin-top: 10px;
+    font-size: 28px;
+    color: var(--color-text);
+}

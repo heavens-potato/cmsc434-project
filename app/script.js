@@ -405,7 +405,7 @@ if (groceryContainer) {
   const sortSelect = document.getElementById("grocery-sort-select");
   let currentSort = "default";
 
-  if (groceryList) {
+  if (groceryList && document.getElementById("grocery-list-title")) {
     // Set the title for whichever grocery list is opened
     const title = document.getElementById("grocery-list-title");
     if (title) {
@@ -421,6 +421,84 @@ if (groceryContainer) {
     const listItems = groceryContainer.querySelector(".grocery-list-items");
     const homeBody = document.querySelector(".home-body");
     const groceryToolbar = document.querySelector(".grocery-toolbar");
+    const moveButton = document.getElementById("move-to-inventory-button");
+    const listActions = document.getElementById("grocery-list-actions");
+    const transferForm = document.getElementById("transfer-form");
+    const storageSelect = document.getElementById("transfer-storage");
+    const transferStatus = document.getElementById("transfer-status");
+
+    function updateMoveButton() {
+      const count = groceryList.items.filter((item) => item.checked).length;
+      moveButton.textContent = `Move to Inventory (${count})`;
+      moveButton.disabled =
+        count === 0 || Object.keys(inventoryLists).length === 0;
+    }
+    function showTransferForm(show) {
+      transferForm.hidden = !show;
+      listHeader.hidden = show;
+      listItems.hidden = show;
+      listActions.hidden = show;
+      backButton.hidden = show;
+      sortSelect.parentElement.hidden = show;
+    }
+
+    moveButton.onclick = () => {
+      const count = groceryList.items.filter((item) => item.checked).length;
+      document.getElementById("transfer-title").textContent =
+        `Move ${count} ${count === 1 ? "item" : "items"} to Inventory`;
+
+      storageSelect.replaceChildren(
+        new Option("Select storage area", "", true, true),
+      );
+
+      storageSelect.options[0].disabled = true;
+      Object.entries(inventoryLists).forEach(([id, area]) => {
+        storageSelect.add(new Option(area.name, id));
+      });
+
+      transferStatus.hidden = true;
+      showTransferForm(true);
+    };
+
+    document.getElementById("cancel-transfer").onclick = () => {
+      showTransferForm(false);
+    };
+
+    transferForm.onsubmit = (event) => {
+      event.preventDefault();
+
+      const destination = inventoryLists[storageSelect.value];
+      const checkedItems = groceryList.items.filter((item) => item.checked);
+
+      if (!destination || !checkedItems.length) return;
+
+      let nextId = Date.now();
+      const usedIds = new Set(destination.items.map((item) => item.id));
+
+      checkedItems.forEach((item) => {
+        while (usedIds.has(nextId)) nextId++;
+
+        destination.items.push({
+          id: nextId,
+          name: item.name,
+          quantity: item.quantity,
+          unit: item.unit,
+          expirationDate: "",
+        });
+        usedIds.add(nextId++);
+      });
+
+      localStorage.setItem("inventoryLists", JSON.stringify(inventoryLists));
+
+      // Remove transferred items from the grocery list
+      groceryList.items = groceryList.items.filter((item) => !item.checked);
+
+      saveGroceryLists();
+      showTransferForm(false);
+      renderGroceryList();
+      transferStatus.textContent = `Moved ${checkedItems.length} ${checkedItems.length === 1 ? "item" : "items"} to ${destination.name}.`;
+      transferStatus.hidden = false;
+    };
 
     sortSelect.addEventListener("change", () => {
       currentSort = sortSelect.value;
@@ -463,7 +541,8 @@ if (groceryContainer) {
 
       listHeader.hidden = true;
       listItems.hidden = true;
-      addButton.hidden = true;
+      listActions.hidden = true;
+      transferStatus.hidden = true;
       backButton.hidden = true;
       sortSelect.parentElement.hidden = true;
       form.hidden = false;
@@ -489,7 +568,7 @@ if (groceryContainer) {
       sortSelect.parentElement.hidden = false;
       listItems.hidden = false;
       backButton.hidden = false;
-      addButton.hidden = false;
+      listActions.hidden = false;
       homeBody.classList.remove("home-body-keyboard-active");
       groceryToolbar.classList.remove("grocery-toolbar-keyboard-active");
     }
@@ -532,6 +611,7 @@ if (groceryContainer) {
     // Display grocery items
     function renderGroceryList() {
       listItems.innerHTML = "";
+      updateMoveButton();
 
       // Copy items so sorting doesn't change original order
       const sortedItems = [...groceryList.items];
@@ -561,6 +641,9 @@ if (groceryContainer) {
         checkbox.addEventListener("change", () => {
           item.checked = checkbox.checked;
           saveGroceryLists();
+
+          updateMoveButton();
+          transferStatus.hidden = true;
 
           if (currentSort === "unchecked") {
             renderGroceryList();
@@ -634,7 +717,7 @@ if (inventoryContainer) {
   const listId = storageParams.get("id") || inventoryContainer.dataset.list;
   const inventoryList = inventoryLists[listId];
 
-  if (inventoryList) {
+  if (inventoryList && document.getElementById("storage-area-title")) {
     const storageAreaTitle = document.getElementById("storage-area-title");
 
     if (storageAreaTitle) {
@@ -701,10 +784,9 @@ if (inventoryContainer) {
         quantity.textContent = item.quantity + " " + item.unit;
 
         const expiration = document.createElement("span");
-        // A little string split here so we only display the M/D (due to large font size)
-        const [y, m, d] = item.expirationDate.split("-");
-        // display only month/date because the font size got too big (but save as full year)
-        expiration.textContent = `${m}/${d}` || "";
+        // Display month/day if an expiration date exists
+        const [y, m, d] = (item.expirationDate || "").split("-");
+        expiration.textContent = m && d ? `${m}/${d}` : "Not set";
 
         // edit button:
         const editButton = document.createElement("button");
@@ -1567,7 +1649,8 @@ if (householdPage) {
       chips.appendChild(more);
     }
 
-    document.getElementById("member-storage-text").textContent = `Food kept in: ${getStorageText(member.storage)}`;
+    document.getElementById("member-storage-text").textContent =
+      `Food kept in: ${getStorageText(member.storage)}`;
 
     const sharing = getSharingOption(member.sharing);
     document.getElementById("member-sharing-icon").className =
@@ -1730,8 +1813,12 @@ const cancelIngredientEditButton = document.getElementById(
 
 let editingIngredientIndex = null;
 
-const recipeIngredientsView = document.getElementById("recipe-ingredients-view");
-const recipeIngredientsBack = document.getElementById("recipe-ingredients-back");
+const recipeIngredientsView = document.getElementById(
+  "recipe-ingredients-view",
+);
+const recipeIngredientsBack = document.getElementById(
+  "recipe-ingredients-back",
+);
 const ingredientKeyboard = document.getElementById("keyboard-image");
 
 // Show the visual keyboard while editing an ingredient field
@@ -2110,21 +2197,20 @@ if (recipeContainer) {
   // show the keyboard when focusing on any of the recipe forms, hide it when not
   if (recipeKeyboard) {
     //grab the three forms for recipes
-  [newRecipeForm, recipeIngredientsForm, recipeStepsForm].forEach((form) => {
-
-    //we use focusin here because the event has to attach to the form itself, not the input inside it as more inputs show up as the form is being used
-    form.addEventListener("focusin", (event) => {
-      // filter only fori nput and textarea elements when a keyboard is really needed
-      if (event.target.matches("input, textarea")) {
+    [newRecipeForm, recipeIngredientsForm, recipeStepsForm].forEach((form) => {
+      //we use focusin here because the event has to attach to the form itself, not the input inside it as more inputs show up as the form is being used
+      form.addEventListener("focusin", (event) => {
+        // filter only fori nput and textarea elements when a keyboard is really needed
+        if (event.target.matches("input, textarea")) {
           recipeKeyboard.hidden = false;
-      }
-    });
+        }
+      });
 
-    form.addEventListener("focusout", () => {
-      recipeKeyboard.hidden = true;
+      form.addEventListener("focusout", () => {
+        recipeKeyboard.hidden = true;
+      });
     });
-  });
-}
+  }
 
   // display recipe buttons:
 
@@ -2541,7 +2627,7 @@ if (
 }
 
 //get hamburger menu buttons on each page
-hamButtons = document.querySelectorAll(".menu-button")
+hamButtons = document.querySelectorAll(".menu-button");
 hamButtons.forEach((button) => {
   button.addEventListener("click", () => {
     // navigate to the menu page whenever the hamburger menu is clicked
@@ -2554,12 +2640,11 @@ const closeMenuButton = document.getElementById("close-menu-button");
 
 if (closeMenuButton) {
   closeMenuButton.addEventListener("click", () => {
-
     // check if the tab has history where it went to another page
     if (history.length > 1) {
       history.back();
 
-    // if no history, remove!
+      // if no history, remove!
     } else {
       window.location.href = "index.html";
     }

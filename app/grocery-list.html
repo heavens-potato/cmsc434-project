@@ -73,8 +73,26 @@
                     <!-- Grocery items will be inserted here by JavaScript -->
                     <div class="grocery-list-items"></div>
 
-                    <button id="add-item-button" class="add-item-button">+ Add Item</button>
+                    <div id="grocery-list-actions" class="grocery-list-actions">
+                        <button id="add-item-button" class="add-item-button">+ Add Item</button>
+                        <button id="move-to-inventory-button" type="button" disabled>
+                            Move to Inventory (0)
+                        </button>
+                    </div>
 
+                    <div id="transfer-status" role="status" hidden></div>
+
+                    <form id="transfer-form" class="add-item-form" hidden>
+                        <h3 id="transfer-title">Move to Inventory</h3>
+
+                        <label for="transfer-storage">Storage area</label>
+                        <select id="transfer-storage" required></select>
+
+                        <div class="add-item-actions">
+                            <button type="submit">Move Items</button>
+                            <button type="button" id="cancel-transfer">Cancel</button>
+                        </div>
+                    </form>
                     <form id="add-item-form" class="add-item-form" hidden>
                         <h3 id="item-form-title">Add Grocery Item</h3>
 
