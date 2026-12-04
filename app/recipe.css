@@ -338,6 +338,8 @@
   margin-top: 12px;
   margin-bottom: 0;
   padding-bottom: 0;
+  overflow-y: scroll;
+  max-height: 450px;
 }
 
 /* Reduce space below the last step */
