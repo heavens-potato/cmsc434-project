@@ -328,6 +328,11 @@
   display: none;
 }
 
+#new-recipe-instructions {
+  overflow-y: scroll;
+  max-height: 360px;
+}
+
 /* Reduce space above the first step */
 #recipe-instructions {
   margin-top: 12px;

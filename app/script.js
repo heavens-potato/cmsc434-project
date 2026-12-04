@@ -2362,7 +2362,7 @@ if (recipeContainer) {
 
       stepDiv.innerHTML = `
                 <label>Step ${stepNumber}:</label>
-                <textarea class="instruction-text" placeholder="Describe this step" required></textarea>`;
+                <textarea class="instruction-text" placeholder="Describe this step" rows="1" required></textarea>`;
 
       newRecipeInstructions.appendChild(stepDiv);
     });
