@@ -2104,6 +2104,28 @@ if (recipeContainer) {
   );
   const backToRecipeNameButton = document.getElementById("back-to-recipe-name");
 
+  //grab keyboard image for recipe forms
+  const recipeKeyboard = document.getElementById("keyboard-image");
+
+  // show the keyboard when focusing on any of the recipe forms, hide it when not
+  if (recipeKeyboard) {
+    //grab the three forms for recipes
+  [newRecipeForm, recipeIngredientsForm, recipeStepsForm].forEach((form) => {
+
+    //we use focusin here because the event has to attach to the form itself, not the input inside it as more inputs show up as the form is being used
+    form.addEventListener("focusin", (event) => {
+      // filter only fori nput and textarea elements when a keyboard is really needed
+      if (event.target.matches("input, textarea")) {
+          recipeKeyboard.hidden = false;
+      }
+    });
+
+    form.addEventListener("focusout", () => {
+      recipeKeyboard.hidden = true;
+    });
+  });
+}
+
   // display recipe buttons:
 
   function displayAllRecipeButtons() {
