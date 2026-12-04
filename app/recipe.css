@@ -4,6 +4,8 @@
   border-radius: 12px;
   padding: 10px;
   box-sizing: border-box;
+  max-height: 630px;
+  overflow-y: scroll;
 }
 
 /* Styling for containers that hold the actions for recipes, derived from grocery lists */
@@ -175,6 +177,8 @@
   justify-self: center;
   accent-color: var(--color-turquoise);
   cursor: pointer;
+  max-height: 450px;
+  overflow-y: scroll;
 }
 
 #confirm-add-ingredients {
