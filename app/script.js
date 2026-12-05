@@ -1087,6 +1087,8 @@ const dietOptions = [
   { id: "vegan", label: "Vegan", type: "diet" },
   { id: "halal", label: "Halal", type: "diet" },
   { id: "kosher", label: "Kosher", type: "diet" },
+  // added by someone in the household
+  { id: "sesame-allergy", label: "Sesame allergy", type: "allergy", custom: true },
 ];
 
 const storageOptions = [
@@ -1103,7 +1105,7 @@ const sharingOptions = [
   { id: "private", label: "Don't use", icon: "ti-lock" },
 ];
 
-// Avatar colors (rows are orange, so orange isn't an avatar option)
+// avatar colors
 const avatarColors = [
   { id: "turquoise", hex: "#14BDC8", label: "Turquoise" },
   { id: "yellow", hex: "#FFD60A", label: "Yellow" },
@@ -1113,7 +1115,7 @@ const avatarColors = [
 
 const MAX_HOUSEHOLD = 5;
 
-// Dummy household data (from our Phase 1 interviews)
+// Dummy household data (from our Phase 1 interviews, except for Tara)
 const householdMembers = {
   elizabeth: {
     name: "Elizabeth",
@@ -1142,6 +1144,15 @@ const householdMembers = {
     sharing: "private",
     note: "Celiac - please keep crumbs off my shelf!",
   },
+  tara: {
+    name: "Tara",
+    isYou: false,
+    color: "white",
+    restrictions: ["nut-allergy", "sesame-allergy", "shellfish-allergy", "dairy-free", "halal"],
+    storage: ["Shared fridge", "Pantry"],
+    sharing: "ask",
+    note: "EpiPen is in the drawer by the stove.",
+  },
 };
 
 function getDietOption(id) {
@@ -1151,10 +1162,7 @@ function getDietOption(id) {
 function getAllergensFor(memberId) {
   const member = householdMembers[memberId];
   if (!member) return [];
-  return member.restrictions
-    .map(getDietOption)
-    .filter((option) => option && option.type === "allergy")
-    .map((option) => option.label);
+  return member.restrictions.map(getDietOption).filter((option) => option && option.type === "allergy").map((option) => option.label);
 }
 
 function getStorageText(storage) {
@@ -1170,19 +1178,7 @@ function getColorHex(colorId) {
   return color ? color.hex : avatarColors[0].hex;
 }
 
-// Escape text before putting it into innerHTML
-/* ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace, https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML#security_considerations */
-function escapeText(text) {
-  return String(text).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
-}
-
-// Round avatar with the person's first letter
+// avatar with the person's first letter
 function createAvatar(member, extraClass = "") {
   const avatar = document.createElement("div");
   avatar.className = `household-avatar ${extraClass}`;
@@ -1198,12 +1194,10 @@ function showHouseholdMessage(message) {
   box.innerHTML = `<i class="ti ti-circle-check"></i> ${escapeText(message)}`;
   box.hidden = false;
   clearTimeout(showHouseholdMessage.timer);
-  showHouseholdMessage.timer = setTimeout(() => {
-    box.hidden = true;
-  }, 2600);
+  showHouseholdMessage.timer = setTimeout(() => { box.hidden = true; }, 2600);
 }
 
-// Diet chips that turn on/off. selectedIds is changed in place
+// Diet chips that turn on/off
 /* ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice */
 function renderDietChips(container, selectedIds) {
   container.innerHTML = "";
@@ -1212,16 +1206,16 @@ function renderDietChips(container, selectedIds) {
     const selected = selectedIds.includes(option.id);
     const chip = document.createElement("button");
     chip.type = "button";
-    chip.className = `household-chip household-chip-${option.type}${selected ? " selected" : ""}`;
+    chip.className = `household-chip household-chip-${option.type}${option.custom ? " household-chip-custom" : ""}${selected ? " selected" : ""}`;
     chip.setAttribute("aria-pressed", String(selected));
 
-    // check mark when selected so color isn't the only cue
+    // check mark when selected
     const icon = selected
       ? "ti-check"
       : option.type === "allergy"
         ? "ti-alert-triangle"
         : "ti-leaf";
-    chip.innerHTML = `<i class="ti ${icon}"></i>${escapeText(option.label)}`;
+    chip.innerHTML = `<i class="ti ${icon}"></i>${option.label}`;
 
     chip.addEventListener("click", () => {
       const index = selectedIds.indexOf(option.id);
@@ -1242,15 +1236,18 @@ if (householdPage) {
   const memberView = document.getElementById("member-view");
   const keyboard = document.getElementById("keyboard-image");
   const removeConfirm = document.getElementById("remove-confirm");
+  const newMemberForm = document.getElementById("new-member-form");
 
-  // Picture of the on-screen keyboard while typing (not a working keyboard)
+  // Pic of the on-screen keyboard while typing (not a working keyboard)
   /* ref: https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event, https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event */
   document.querySelectorAll(".household-text-input").forEach((input) => {
     input.addEventListener("focus", () => {
       keyboard.hidden = false;
+      newMemberForm.classList.add("form-keyboard-active");
     });
     input.addEventListener("blur", () => {
       keyboard.hidden = true;
+      newMemberForm.classList.remove("form-keyboard-active");
     });
   });
 
@@ -1271,15 +1268,14 @@ if (householdPage) {
 
       const name = document.createElement("h3");
       name.className = "household-row-name";
-      name.innerHTML =
-        escapeText(member.name) +
-        (member.isYou ? " <span class='household-you'>(you)</span>" : "");
+      name.innerHTML = member.name + (member.isYou ? " <span class='household-you'>(you)</span>" : "");
 
-      // warning icon if this person has an allergy
+      // warning icon if this person has an allergy (see key above the list)
+      const allergens = getAllergensFor(memberId);
       const allergyIcon = document.createElement("i");
       allergyIcon.className = "ti ti-alert-triangle";
-      allergyIcon.setAttribute("aria-label", "Has an allergy");
-      allergyIcon.hidden = getAllergensFor(memberId).length === 0;
+      allergyIcon.setAttribute("aria-label", `Allergies: ${allergens.join(", ")}`);
+      allergyIcon.hidden = allergens.length === 0;
 
       const arrow = document.createElement("i");
       arrow.className = "ti ti-chevron-right";
@@ -1298,22 +1294,20 @@ if (householdPage) {
     const addButton = document.getElementById("new-member-button");
     const full = Object.keys(householdMembers).length >= MAX_HOUSEHOLD;
     addButton.disabled = full;
-    addButton.querySelector("h3").textContent = full
-      ? `House full (max ${MAX_HOUSEHOLD})`
-      : "Add Member";
+    addButton.querySelector("h3").textContent = full ? `House full (max ${MAX_HOUSEHOLD})` : "Add Member";
   }
 
   function showList(highlightId = null) {
     memberView.hidden = true;
+    newMemberForm.hidden = true;
     removeConfirm.hidden = true;
     listView.hidden = false;
     pageTitle.textContent = "MY HOUSEHOLD";
     renderHousehold(highlightId);
   }
 
-  // --- ADD MEMBER FORM, ref: https://www.w3schools.com/howto/howto_js_form_steps.asp ---
+  // --- ADD / EDIT MEMBER FORM, ref: https://www.w3schools.com/howto/howto_js_form_steps.asp ---
   const newMemberButton = document.getElementById("new-member-button");
-  const newMemberForm = document.getElementById("new-member-form");
   const nameInput = document.getElementById("member-name");
   const noteInput = document.getElementById("member-note");
   const nameError = document.getElementById("member-name-error");
@@ -1321,20 +1315,29 @@ if (householdPage) {
   const stepBackButton = document.getElementById("member-back-button");
   const nextButton = document.getElementById("member-next-button");
   const steps = newMemberForm.querySelectorAll(".member-step");
-  const TOTAL_STEPS = steps.length;
+  const reviewWrap = document.getElementById("member-review-wrap");
+  const customInput = document.getElementById("custom-allergy-input");
+  const customAddButton = document.getElementById("custom-allergy-add");
+  const customHint = document.getElementById("custom-allergy-hint");
+  const TOTAL_STEPS = 4;
 
   let currentStep = 1;
   let newMember = null;
+  let editingId = null;
 
-  // Open the form and hide the list
+  function hideKeyboard() {
+    keyboard.hidden = true;
+    newMemberForm.classList.remove("form-keyboard-active");
+  }
+
+  // open the form
   function openMemberForm() {
     newMemberForm.reset();
+    editingId = null;
 
     // start with the first color nobody is using
     const usedColors = Object.values(householdMembers).map((m) => m.color);
-    const freeColor = (
-      avatarColors.find((c) => !usedColors.includes(c.id)) || avatarColors[0]
-    ).id;
+    const freeColor = ( avatarColors.find((c) => !usedColors.includes(c.id)) || avatarColors[0] ).id;
 
     newMember = {
       name: "",
@@ -1346,58 +1349,110 @@ if (householdPage) {
       note: "",
     };
 
-    nameError.hidden = true;
-    nameInput.classList.remove("invalid");
-
+    clearNameError();
     listView.hidden = true;
+    memberView.hidden = true;
     newMemberForm.hidden = false;
     pageTitle.textContent = "ADD MEMBER";
 
     showStep(1);
   }
 
+  // open the form for someone who's already in the household
+  function openEditMember(memberId) {
+    const member = householdMembers[memberId];
+    newMemberForm.reset();
+    editingId = memberId;
+
+    // work on a copy so Cancel throws everything away
+    newMember = {
+      ...member,
+      restrictions: member.restrictions.slice(),
+      storage: member.storage.slice(),
+    };
+    nameInput.value = member.name;
+    noteInput.value = member.note;
+
+    clearNameError();
+    memberView.hidden = true;
+    removeConfirm.hidden = true;
+    newMemberForm.hidden = false;
+    pageTitle.textContent = `EDIT ${member.name.toUpperCase()}`;
+
+    showStep("review");
+  }
+
   function closeMemberForm(newId = null) {
     newMemberForm.reset();
     newMemberForm.hidden = true;
-    keyboard.hidden = true;
-    showList(newId);
+    hideKeyboard();
+
+    if (editingId) {
+      const id = editingId;
+      editingId = null;
+      openMember(id);
+    } else {
+      showList(newId);
+    }
+  }
+
+  function clearNameError() {
+    nameError.hidden = true;
+    nameInput.classList.remove("invalid");
   }
 
   /* ref: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset */
-  function showStep(stepNumber) {
-    currentStep = stepNumber;
+  function showStep(step) {
+    currentStep = step;
 
-    steps.forEach((step) => {
-      step.hidden = Number(step.dataset.step) !== stepNumber;
+    steps.forEach((el) => {
+      el.hidden = el.dataset.step !== String(step);
     });
 
-    // progress dots + "Step X of Y"
-    let dots = "";
-    for (let i = 1; i <= TOTAL_STEPS; i++) {
-      dots += `<span class="member-dot${i < stepNumber ? " done" : ""}${i === stepNumber ? " active" : ""}"></span>`;
+    if (editingId) {
+      // no step dots when editing, you only open the part you want to change
+      stepLabel.hidden = true;
+      reviewWrap.hidden = true;
+      if (step === "review") {
+        stepBackButton.innerHTML = "Cancel";
+        nextButton.innerHTML = '<i class="ti ti-check"></i> Save';
+      } else {
+        stepBackButton.innerHTML = '<i class="ti ti-arrow-left"></i> Back';
+        nextButton.innerHTML = '<i class="ti ti-check"></i> Done';
+      }
+    } else {
+      // progress dots + "Step X of Y"
+      stepLabel.hidden = false;
+      reviewWrap.hidden = false;
+      let dots = "";
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        dots += `<span class="member-dot${i < step ? " done" : ""}${i === step ? " active" : ""}"></span>`;
+      }
+      stepLabel.innerHTML = `${dots}<span>Step ${step} of ${TOTAL_STEPS}</span>`;
+
+      stepBackButton.innerHTML =
+        step === 1 ? "Cancel" : '<i class="ti ti-arrow-left"></i> Back';
+      nextButton.innerHTML =
+        step === TOTAL_STEPS ? '<i class="ti ti-user-plus"></i> Add' : 'Next <i class="ti ti-arrow-right"></i>';
     }
-    stepLabel.innerHTML = `${dots}<span>Step ${stepNumber} of ${TOTAL_STEPS}</span>`;
 
-    stepBackButton.innerHTML =
-      stepNumber === 1 ? "Cancel" : '<i class="ti ti-arrow-left"></i> Back';
-    nextButton.innerHTML =
-      stepNumber === TOTAL_STEPS
-        ? '<i class="ti ti-user-plus"></i> Add'
-        : 'Next <i class="ti ti-arrow-right"></i>';
-
-    if (stepNumber === 1) renderColorChoices();
-    if (stepNumber === 2)
+    if (step === 1) renderColorChoices();
+    if (step === 2) {
+      customInput.value = "";
+      customHint.hidden = true;
       renderDietChips(
         document.getElementById("member-diet-chips"),
         newMember.restrictions,
       );
-    if (stepNumber === 3) {
+    }
+    if (step === 3) {
       renderStorageChoices();
       renderSharingChoices();
     }
-    if (stepNumber === 4) renderReview();
+    if (step === 4 && !editingId) renderReview();
+    if (step === "review") renderEditReview();
 
-    keyboard.hidden = true;
+    hideKeyboard();
   }
 
   // Step 1: color circles + preview of the avatar
@@ -1430,8 +1485,7 @@ if (householdPage) {
   }
 
   nameInput.addEventListener("input", () => {
-    nameError.hidden = true;
-    nameInput.classList.remove("invalid");
+    clearNameError();
     const preview = document.querySelector(".member-preview");
     if (preview)
       preview.textContent = (nameInput.value.trim() || "?")
@@ -1446,15 +1500,16 @@ if (householdPage) {
     if (!name) {
       message = "Please enter a name.";
     } else if (
-      Object.values(householdMembers).some(
-        (m) => m.name.toLowerCase() === name.toLowerCase(),
+      Object.entries(householdMembers).some(
+        ([id, m]) =>
+          id !== editingId && m.name.toLowerCase() === name.toLowerCase(),
       )
     ) {
       message = `${name} is already in your household.`;
     }
 
     if (message) {
-      nameError.innerHTML = `<i class="ti ti-alert-circle"></i> ${escapeText(message)}`;
+      nameError.innerHTML = `<i class="ti ti-alert-circle"></i> ${message}`;
       nameError.hidden = false;
       nameInput.classList.add("invalid");
       return false;
@@ -1464,7 +1519,57 @@ if (householdPage) {
     return true;
   }
 
-  // Step 3: where food is kept (pick as many as needed)
+  // Step 2: type an allergy that isn't on the list.
+  // it'll get added to dietOptions so it shows up for everyone in the household from then on
+  function addCustomAllergy() {
+    let text = customInput.value.trim().replace(/\s+/g, " ");
+    if (!text) {
+      customInput.focus();
+      return;
+    }
+
+    // "egg" -> "Egg allergy", "Egg allergy" stays "Egg allergy"
+    text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+    if (!/allergy$/i.test(text)) text += " allergy";
+
+    // already on the list - just turn it on
+    let option = dietOptions.find( (o) => o.label.toLowerCase() === text.toLowerCase(), );
+    let message;
+    if (option) {
+      message = `${option.label} was already on the list, so it's turned on.`;
+    } else {
+      option = {
+        id: `custom-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        label: text,
+        type: "allergy",
+        custom: true,
+      };
+      dietOptions.push(option);
+      message = `${option.label} added for the whole house.`;
+    }
+
+    if (!newMember.restrictions.includes(option.id)) {
+      newMember.restrictions.push(option.id);
+    }
+
+    customInput.value = "";
+    customHint.innerHTML = `<i class="ti ti-circle-check"></i> ${message}`;
+    customHint.hidden = false;
+    customInput.blur();
+    const chipBox = document.getElementById("member-diet-chips");
+    renderDietChips(chipBox, newMember.restrictions);
+    chipBox.scrollTop = chipBox.scrollHeight;
+  }
+
+  customAddButton.addEventListener("click", addCustomAllergy);
+  customInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault(); // don't submit the whole form
+      addCustomAllergy();
+    }
+  });
+
+  // Step 3: where food is kept (pick as many as needed, at least one)
   function renderStorageChoices() {
     const container = document.getElementById("member-storage");
     container.innerHTML = "";
@@ -1479,6 +1584,7 @@ if (householdPage) {
       chip.addEventListener("click", () => {
         const index = newMember.storage.indexOf(place);
         if (index >= 0) {
+          // keep at least one place picked
           if (newMember.storage.length > 1) newMember.storage.splice(index, 1);
         } else {
           newMember.storage.push(place);
@@ -1509,67 +1615,139 @@ if (householdPage) {
     });
   }
 
-  // Step 4: summary with pencil buttons to go back and fix a step
-  function renderReview() {
-    const review = document.getElementById("member-review");
-    const diet =
-      newMember.restrictions.map((id) => getDietOption(id).label).join(", ") ||
-      "None";
+  function dietText(member) {
+    return (
+      member.restrictions
+        .map(getDietOption)
+        .filter(Boolean)
+        .map((o) => o.label)
+        .join(", ") || "None"
+    );
+  }
 
-    review.innerHTML = "";
+  // One line of the review
+  function addReviewLine(container, text, step, label) {
+    const row = document.createElement("div");
+    row.className = "member-review-line";
+    const span = document.createElement("span");
+    span.textContent = text;
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "household-small-button";
+    edit.setAttribute("aria-label", label);
+    edit.innerHTML = '<i class="ti ti-pencil"></i>';
+    edit.addEventListener("click", () => showStep(step));
+    row.appendChild(span);
+    row.appendChild(edit);
+    container.appendChild(row);
+  }
 
+  // Avatar + name at the top of a review
+  function addReviewHead(container, member, pencilStep = null) {
     const head = document.createElement("div");
     head.className = "member-review-head";
-    head.appendChild(createAvatar(newMember));
+    const who = document.createElement("div");
+    who.appendChild(createAvatar(member));
     const name = document.createElement("strong");
-    name.textContent = newMember.name;
-    head.appendChild(name);
-    review.appendChild(head);
-
-    [
-      { text: `Diet: ${diet}`, step: 2, label: "Change diet" },
-      {
-        text: `${newMember.storage} · ${getSharingOption(newMember.sharing).label}`,
-        step: 3,
-        label: "Change storage and sharing",
-      },
-    ].forEach((line) => {
-      const row = document.createElement("div");
-      row.className = "member-review-line";
-      const text = document.createElement("span");
-      text.textContent = line.text;
+    name.textContent = member.name;
+    who.appendChild(name);
+    head.appendChild(who);
+    if (pencilStep) {
       const edit = document.createElement("button");
       edit.type = "button";
       edit.className = "household-small-button";
-      edit.setAttribute("aria-label", line.label);
+      edit.setAttribute("aria-label", "Change name and color");
       edit.innerHTML = '<i class="ti ti-pencil"></i>';
-      edit.addEventListener("click", () => showStep(line.step));
-      row.appendChild(text);
-      row.appendChild(edit);
-      review.appendChild(row);
-    });
+      edit.addEventListener("click", () => showStep(pencilStep));
+      head.appendChild(edit);
+    }
+    container.appendChild(head);
+  }
+
+  // Step 4: summary with pencil buttons to go back and fix a step
+  function renderReview() {
+    const review = document.getElementById("member-review");
+    review.innerHTML = "";
+    addReviewHead(review, newMember);
+    addReviewLine(review, `Diet: ${dietText(newMember)}`, 2, "Change diet");
+    addReviewLine(
+      review,
+      `${getStorageText(newMember.storage)} · ${getSharingOption(newMember.sharing).label}`,
+      3,
+      "Change storage and sharing",
+    );
+  }
+
+  // Edit review
+  function renderEditReview() {
+    const review = document.getElementById("member-edit-review");
+    review.innerHTML = "";
+    addReviewHead(review, newMember, 1);
+    addReviewLine(review, `Diet: ${dietText(newMember)}`, 2, "Change diet and allergies");
+    addReviewLine(
+      review,
+      `Kept in: ${getStorageText(newMember.storage)}`,
+      3,
+      "Change storage",
+    );
+    addReviewLine(
+      review,
+      `Sharing: ${getSharingOption(newMember.sharing).label}`,
+      3,
+      "Change sharing",
+    );
+    addReviewLine(
+      review,
+      `Note: ${newMember.note || "None"}`,
+      4,
+      "Change note",
+    );
   }
 
   newMemberButton.addEventListener("click", openMemberForm);
 
   stepBackButton.addEventListener("click", () => {
+    if (editingId) {
+      // Cancel throws away changes, Back returns to the card
+      if (currentStep === "review") closeMemberForm();
+      else {
+        // put the inputs back the way they were on the card
+        nameInput.value = newMember.name;
+        noteInput.value = newMember.note;
+        clearNameError();
+        showStep("review");
+      }
+      return;
+    }
     if (currentStep === 1) closeMemberForm();
     else showStep(currentStep - 1);
   });
 
-  // Next on each step, Add on the last step
+  // Next -> Done -> Add -> Save
   /* ref: https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault */
   newMemberForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
     if (currentStep === 1 && !checkName()) return;
+    if (currentStep === 4) newMember.note = noteInput.value.trim();
+
+    if (editingId) {
+      if (currentStep !== "review") {
+        pageTitle.textContent = `EDIT ${newMember.name.toUpperCase()}`;
+        showStep("review");
+        return;
+      }
+      householdMembers[editingId] = newMember;
+      const name = newMember.name;
+      closeMemberForm();
+      showHouseholdMessage(`Saved ${name}'s profile`);
+      return;
+    }
 
     if (currentStep < TOTAL_STEPS) {
       showStep(currentStep + 1);
       return;
     }
-
-    newMember.note = noteInput.value.trim();
 
     const memberId = `member-${Date.now()}`;
     householdMembers[memberId] = newMember;
@@ -1579,22 +1757,16 @@ if (householdPage) {
   });
 
   // --- MEMBER VIEW (one person) ---
-  const details = document.getElementById("member-details");
-  const dietForm = document.getElementById("edit-diet-form");
   const removeButton = document.getElementById("remove-member-button");
   const backToList = document.getElementById("member-back-to-list");
-  const MAX_CHIPS = 4; // more than this would push the screen into scrolling
 
   let openMemberId = null;
-  let editedRestrictions = [];
 
   function openMember(memberId) {
     openMemberId = memberId;
     listView.hidden = true;
+    newMemberForm.hidden = true;
     memberView.hidden = false;
-    dietForm.hidden = true;
-    details.hidden = false;
-    backToList.parentElement.hidden = false;
     removeConfirm.hidden = true;
     document.getElementById("household-message").hidden = true;
     renderMember();
@@ -1609,12 +1781,10 @@ if (householdPage) {
     head.innerHTML = "";
     head.appendChild(createAvatar(member, "household-avatar-large"));
     const name = document.createElement("h2");
-    name.innerHTML =
-      escapeText(member.name) +
-      (member.isYou ? " <span class='household-you'>(you)</span>" : "");
+    name.innerHTML = member.name + (member.isYou ? " <span class='household-you'>(you)</span>" : "");
     head.appendChild(name);
 
-    // Diet stuff, allergies first so they're always visible
+    // Diet stuff, allergies first. show every chip
     const chips = document.getElementById("member-diet");
     chips.innerHTML = "";
 
@@ -1622,45 +1792,29 @@ if (householdPage) {
       .map(getDietOption)
       .filter(Boolean)
       .sort(
-        (a, b) =>
-          (a.type === "allergy" ? 0 : 1) - (b.type === "allergy" ? 0 : 1),
+        (a, b) => (a.type === "allergy" ? 0 : 1) - (b.type === "allergy" ? 0 : 1),
       );
 
     if (options.length === 0) {
       chips.innerHTML = '<h3 class="household-none">No restrictions</h3>';
     }
 
-    const shown =
-      options.length > MAX_CHIPS ? options.slice(0, MAX_CHIPS - 1) : options;
-
-    shown.forEach((option) => {
+    options.forEach((option) => {
       const chip = document.createElement("span");
-      chip.className = `household-chip household-chip-${option.type} selected static`;
-      chip.innerHTML = `<i class="ti ${option.type === "allergy" ? "ti-alert-triangle" : "ti-leaf"}"></i>${escapeText(option.label)}`;
+      chip.className = `household-chip household-chip-${option.type}${option.custom ? " household-chip-custom" : ""} selected static`;
+      chip.innerHTML = `<i class="ti ${option.type === "allergy" ? "ti-alert-triangle" : "ti-leaf"}"></i>${option.label}`;
       chips.appendChild(chip);
     });
-
-    if (options.length > shown.length) {
-      const more = document.createElement("button");
-      more.type = "button";
-      more.className = "household-chip";
-      more.textContent = `+${options.length - shown.length} more`;
-      more.addEventListener("click", openDietForm);
-      chips.appendChild(more);
-    }
 
     document.getElementById("member-storage-text").textContent =
       `Food kept in: ${getStorageText(member.storage)}`;
 
     const sharing = getSharingOption(member.sharing);
-    document.getElementById("member-sharing-icon").className =
-      `ti ${sharing.icon}`;
+    document.getElementById("member-sharing-icon").className = `ti ${sharing.icon}`;
     document.getElementById("member-sharing-text").textContent = sharing.label;
 
     const note = document.getElementById("member-note-text");
-    note.innerHTML = member.note
-      ? `<i class="ti ti-note"></i><span>${escapeText(member.note)}</span>`
-      : '<span class="household-none">No note</span>';
+    note.innerHTML = member.note ? `<i class="ti ti-note"></i><span>${member.note}</span>` : '<span class="household-none">No note</span>';
 
     // you can't remove yourself
     removeButton.hidden = !!member.isYou;
@@ -1676,51 +1830,15 @@ if (householdPage) {
     }
   });
 
-  // Edit dietary restrictions
-  function openDietForm() {
-    const member = householdMembers[openMemberId];
-    editedRestrictions = member.restrictions.slice();
-    document.getElementById("edit-diet-hint").textContent =
-      `Tap to turn on or off for ${member.name}.`;
-    renderDietChips(
-      document.getElementById("edit-diet-chips"),
-      editedRestrictions,
-    );
-
-    details.hidden = true;
-    removeConfirm.hidden = true;
-    backToList.parentElement.hidden = true;
-    dietForm.hidden = false;
-    pageTitle.textContent = "EDIT DIET";
-  }
-
-  function closeDietForm() {
-    dietForm.hidden = true;
-    details.hidden = false;
-    backToList.parentElement.hidden = false;
-    renderMember();
-  }
-
+  // Edit opens the whole profile
   document
-    .getElementById("edit-diet-button")
-    .addEventListener("click", openDietForm);
-  document
-    .getElementById("cancel-edit-diet")
-    .addEventListener("click", closeDietForm);
-
-  dietForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const member = householdMembers[openMemberId];
-    member.restrictions = editedRestrictions.slice();
-    closeDietForm();
-    showHouseholdMessage(`Saved ${member.name}'s diet`);
-  });
+    .getElementById("edit-member-button")
+    .addEventListener("click", () => openEditMember(openMemberId));
 
   // Remove member
   removeButton.addEventListener("click", () => {
     const member = householdMembers[openMemberId];
-    document.getElementById("remove-confirm-text").textContent =
-      `Remove ${member.name} from the household?`;
+    document.getElementById("remove-confirm-text").textContent = `Remove ${member.name} from the household?`;
     document.getElementById("household-message").hidden = true;
     removeConfirm.hidden = false;
   });
