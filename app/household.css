@@ -354,7 +354,7 @@
 }
 
 .household-edit-button {
-  background: var(--color-turquoise);
+  background: var(--color-purple);
 }
 
 /* Member page */
@@ -414,7 +414,7 @@
   line-height: 1.25;
 }
 
-/* Remove confirmation, fixed at the bottom of the phone */
+/* remove confirmation */
 .remove-confirm {
   position: absolute;
   left: 20px;
@@ -507,7 +507,7 @@
   flex-basis: 310px;
 }
 
-/* Reset button stays outside the phone */
+/* reset button stays outside the phone */
 #reset-demo-button {
   display: block;
   margin: 15px auto;
@@ -537,3 +537,135 @@
 
 /* w3schools has a master list of CSS properties: https://www.w3schools.com/cssref/index.php */
 /* also watched this youtube vid: https://www.youtube.com/watch?v=oAkPcpzjDBI */
+
+
+/* PHASE 4 EDITS */
+
+/* Key under the hint - explains the warning icon on the rows */
+.household-key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+/* Edit + trash sit together next to the name */
+.member-head-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* shrink chips */
+.household-chip-row-compact {
+  gap: 8px;
+}
+
+.household-chip-row-compact .household-chip {
+  min-height: 52px;
+  padding: 2px 12px;
+  gap: 6px;
+  border-width: 2px;
+}
+
+.household-chip-row-compact .household-chip .ti {
+  font-size: 30px;
+}
+
+.household-chip-row-compact .household-chip.static {
+  min-height: 48px;
+}
+
+/* only make chip box scroll not the whole page */
+#member-diet {
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+/* type-your-own allergy row */
+.custom-allergy-row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+#new-member-form .custom-allergy-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.custom-allergy-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.member-review-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* fix rendering issue with keyboard */
+#new-member-form.form-keyboard-active {
+  padding-top: 10px;
+  gap: 8px;
+}
+
+/* keep buttons pinned at the bottom */
+.home-body {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 20px;
+}
+
+#new-member-form {
+  min-height: 0;
+  max-height: 100%;
+}
+
+#new-member-form .member-step:not([hidden]) {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#member-diet-chips,
+#member-edit-review {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Edit review card: name + color line folded into the header to save space */
+.member-review-head {
+  justify-content: space-between;
+}
+
+.member-review-head > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#member-edit-review .member-review-line {
+  padding: 4px 0;
+}
+
+#member-edit-review .household-small-button,
+#member-review .household-small-button {
+  min-height: 52px;
+}
+
+/* Full house (5 people) - fix spacing issue */
+#household-container .household-row {
+  margin-bottom: 10px;
+}
+
+#household-list-view .household-hint {
+  margin-bottom: 8px;
+}
+
+.household-key {
+  margin-bottom: 12px;
+}
