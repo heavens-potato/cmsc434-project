@@ -4,8 +4,6 @@
   border-radius: 12px;
   padding: 10px;
   box-sizing: border-box;
-  max-height: 630px;
-  overflow-y: scroll;
 }
 
 /* Styling for containers that hold the actions for recipes, derived from grocery lists */
@@ -177,8 +175,12 @@
   justify-self: center;
   accent-color: var(--color-turquoise);
   cursor: pointer;
+}
+
+/* Only the ingredient list scrolls, so the buttons below it stay visible */
+#recipe-ingredients {
   max-height: 450px;
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 
 #confirm-add-ingredients {
@@ -342,8 +344,8 @@
   margin-top: 12px;
   margin-bottom: 0;
   padding-bottom: 0;
-  overflow-y: scroll;
-  max-height: 450px;
+  overflow-y: auto;
+  max-height: 300px;
 }
 
 /* Reduce space below the last step */
