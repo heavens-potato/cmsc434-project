@@ -657,15 +657,23 @@
   min-height: 52px;
 }
 
-/* Full house (5 people) - fix spacing issue */
-#household-container .household-row {
-  margin-bottom: 10px;
+/* make member list scroll so if there's more than 5 people in the household */
+#household-list-view:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
-#household-list-view .household-hint {
-  margin-bottom: 8px;
+#household-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 8px;
+  padding-bottom: 4px;
+  box-sizing: border-box;
 }
 
-.household-key {
-  margin-bottom: 12px;
+#household-list-view > .home-buttons-container {
+  margin-top: 10px;
 }
