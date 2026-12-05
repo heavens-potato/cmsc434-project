@@ -1113,8 +1113,6 @@ const avatarColors = [
   { id: "white", hex: "#FFFFFF", label: "White" },
 ];
 
-const MAX_HOUSEHOLD = 5;
-
 // Dummy household data (from our Phase 1 interviews, except for Tara)
 const householdMembers = {
   elizabeth: {
@@ -1289,12 +1287,6 @@ if (householdPage) {
       wrapper.appendChild(button);
       container.appendChild(wrapper);
     });
-
-    // Disable the add button when the house is full
-    const addButton = document.getElementById("new-member-button");
-    const full = Object.keys(householdMembers).length >= MAX_HOUSEHOLD;
-    addButton.disabled = full;
-    addButton.querySelector("h3").textContent = full ? `House full (max ${MAX_HOUSEHOLD})` : "Add Member";
   }
 
   function showList(highlightId = null) {
