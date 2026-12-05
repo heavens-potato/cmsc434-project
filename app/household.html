@@ -35,7 +35,13 @@
         <div class="home-body">
           <!-- LIST VIEW: everyone in the household -->
           <div id="household-list-view" class="household-view">
-            <h3 class="household-hint">Tap a person to see their diet, storage spot, and sharing rules.</h3>
+            <h3 class="household-hint">Tap a person to see their diet, storage spots, and sharing rules.</h3>
+
+            <!-- Key so the warning icon on a row isn't a mystery -->
+            <div class="household-key">
+              <i class="ti ti-alert-triangle household-key-icon"></i>
+              <h3>= has a food allergy</h3>
+            </div>
 
             <!-- Household members appear here -->
             <div id="household-container"></div>
@@ -65,21 +71,24 @@
 
             <!-- Person's details -->
             <div id="member-details">
-              <!-- avatar, name and remove button -->
+              <!-- avatar, name, edit, and remove buttons -->
               <div class="member-head-row">
                 <div id="member-head" class="member-head"></div>
-                <button type="button" id="remove-member-button" class="household-small-button" aria-label="Remove from household">
-                  <i class="ti ti-trash"></i>
-                </button>
+                <div class="member-head-buttons">
+                  <button type="button" id="edit-member-button" class="household-small-button household-edit-button">
+                    <i class="ti ti-pencil"></i> Edit
+                  </button>
+                  <button type="button" id="remove-member-button" class="household-small-button" aria-label="Remove from household">
+                    <i class="ti ti-trash"></i>
+                  </button>
+                </div>
               </div>
 
               <div class="member-section-row">
                 <h2>Diet &amp; allergies</h2>
-                <button type="button" id="edit-diet-button" class="household-small-button household-edit-button">
-                  <i class="ti ti-pencil"></i> Edit
-                </button>
               </div>
-              <div id="member-diet" class="household-chip-row"></div>
+              <!-- show every chip -->
+              <div id="member-diet" class="household-chip-row household-chip-row-compact"></div>
 
               <div class="member-info-line">
                 <i class="ti ti-fridge"></i>
@@ -92,20 +101,6 @@
               <h3 id="member-note-text" class="member-note"></h3>
             </div>
 
-            <!-- Edit dietary restrictions form -->
-            <form id="edit-diet-form" class="add-item-form" hidden>
-              <h3 id="edit-diet-hint"></h3>
-              <div class="household-legend">
-                <span><i class="ti ti-alert-triangle"></i> Allergy</span>
-                <span><i class="ti ti-leaf"></i> Diet</span>
-              </div>
-              <div id="edit-diet-chips" class="household-chip-row"></div>
-
-              <div class="add-item-actions">
-                <button type="submit" id="save-diet-button"><i class="ti ti-check"></i> Save</button>
-                <button type="button" id="cancel-edit-diet">Cancel</button>
-              </div>
-            </form>
           </div>
 
           <!-- Add member form, 4 steps-->
@@ -137,15 +132,33 @@
                 <span><i class="ti ti-leaf"></i> Diet</span>
                 <span class="household-none">(optional)</span>
               </div>
-              <div id="member-diet-chips" class="household-chip-row"></div>
+
+              <!-- Type an allergy that isn't listed - it'll be added to the list for the whole household -->
+              <div class="custom-allergy-row">
+                <input
+                  type="text"
+                  id="custom-allergy-input"
+                  class="household-text-input"
+                  maxlength="16"
+                  autocomplete="off"
+                  placeholder="Other allergy"
+                  aria-label="Other allergy"
+                />
+                <button type="button" id="custom-allergy-add" class="household-small-button household-edit-button">
+                  <i class="ti ti-plus"></i> Add
+                </button>
+              </div>
+              <h3 id="custom-allergy-hint" class="custom-allergy-hint" hidden></h3>
+
+              <div id="member-diet-chips" class="household-chip-row household-chip-row-compact"></div>
             </div>
 
             <!-- Step 3: where food is kept and sharing -->
             <div class="member-step" data-step="3" hidden>
-              <label>Where is their food kept? <span class="household-optional">(select all that apply)</span></label>
-              <div id="member-storage" class="household-chip-row"></div>
+              <label>Where is their food kept? <span class="household-optional">(pick all)</span></label>
+              <div id="member-storage" class="household-chip-row household-chip-row-compact"></div>
               <label>Can others use it?</label>
-              <div id="member-sharing" class="household-chip-row"></div>
+              <div id="member-sharing" class="household-chip-row household-chip-row-compact"></div>
             </div>
 
             <!-- Step 4: note and review -->
@@ -158,8 +171,16 @@
                 rows="2"
                 placeholder="e.g. Ask before using my eggs"
               ></textarea>
-              <label>Review</label>
-              <div id="member-review" class="member-review"></div>
+              <div id="member-review-wrap" class="member-review-wrap">
+                <label>Review</label>
+                <div id="member-review" class="member-review"></div>
+              </div>
+            </div>
+
+            <!-- Edit review: the whole profile on one card, each part has its own pencil -->
+            <div class="member-step" data-step="review" hidden>
+              <h3 class="household-hint">Tap a pencil to change that part.</h3>
+              <div id="member-edit-review" class="member-review"></div>
             </div>
 
             <div class="form-buttons">
