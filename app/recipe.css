@@ -407,6 +407,7 @@
 
 /* phase 4 edits for save ingredient and cancel buttons: */
 #ingredient-edit-form .form-buttons,
+#recipe-steps-overlay .form-buttons,
 .add-item-actions {
   display: flex;
   gap: 16px;
@@ -414,6 +415,7 @@
 }
 
 #ingredient-edit-form .form-buttons button,
+#recipe-steps-overlay .form-buttons button,
 .add-item-actions button {
   flex: 1;
   min-width: 0;
@@ -431,11 +433,14 @@
 }
 
 #ingredient-edit-form .form-buttons button[type="submit"],
+#recipe-steps-overlay .form-buttons button[type="submit"],
+#recipe-steps-overlay #save-recipe-step,
 .add-item-actions button[type="submit"] {
   background: var(--color-green);
 }
 
 #ingredient-edit-form .form-buttons button[type="button"],
+#recipe-steps-overlay .form-buttons button[type="button"],
 .add-item-actions button[type="button"] {
   background: var(--color-orange);
 }
