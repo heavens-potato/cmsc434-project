@@ -104,17 +104,24 @@
           <label for="ingredient-edit-quantity">Quantity</label>
           <input type="text" id="ingredient-edit-quantity" placeholder="e.g. 2 cups" required />
 
-          <button type="submit" class="home-button home-button-turquoise">
-            Save Ingredient
-          </button>
+          <div class="form-buttons">
+               <button type="button" id="cancel-ingredient-edit">
+                  Cancel
+                </button>
+
+                <button type="submit">
+                  <i class="ti ti-check"></i>
+                  Save Ingredient
+                </button>
+
+            </div>
+         
 
           <button type="button" id="delete-recipe-ingredient" class="home-button home-button-orange" hidden>
             Delete Ingredient
           </button>
 
-          <button type="button" id="cancel-ingredient-edit" class="home-button back-button">
-            Cancel
-          </button>
+       
         </form>
       </div>
       </div>

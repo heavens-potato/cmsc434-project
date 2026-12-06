@@ -404,3 +404,38 @@
 #recipe-steps-overlay textarea {
   height: 110px;
 }
+
+/* phase 4 edits for save ingredient and cancel buttons: */
+#ingredient-edit-form .form-buttons,
+.add-item-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+#ingredient-edit-form .form-buttons button,
+.add-item-actions button {
+  flex: 1;
+  min-width: 0;
+  min-height: 76px;
+  padding: 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  color: var(--color-text);
+  font: bold 24px var(--font-main);
+  cursor: pointer;
+}
+
+#ingredient-edit-form .form-buttons button[type="submit"],
+.add-item-actions button[type="submit"] {
+  background: var(--color-green);
+}
+
+#ingredient-edit-form .form-buttons button[type="button"],
+.add-item-actions button[type="button"] {
+  background: var(--color-orange);
+}
