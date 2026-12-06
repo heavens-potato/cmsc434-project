@@ -428,3 +428,11 @@ a {
   flex-direction: column;
   justify-content: center;
 }
+
+/* phase 4 inventory edits: */
+#add-item-form label[for="item-expiration"] {
+  font-size: 30px;
+  margin-bottom: -8px;
+  margin-top: 20px;
+}
+
