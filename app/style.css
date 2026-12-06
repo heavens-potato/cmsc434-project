@@ -247,9 +247,9 @@ a {
   background-color: var(--color-orange);
 }
 
-.delete-storage-area-button {
+/* .delete-storage-area-button {
   margin-top: 10px;
-}
+} */
 
 /* Additional styles here so buttons look consistent across pages and only changes are made where needed */
 .new-grocery-list-button {
@@ -436,3 +436,19 @@ a {
   margin-top: 20px;
 }
 
+#custom-storage-inventory .grocery-item {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  margin-top: 4px;
+}
+
+#custom-storage-inventory .add-item-button {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  margin-top: 8px;
+}
+
+.home-body:has(#custom-storage-inventory) .delete-storage-area-button {
+  margin-top: auto;
+  margin-bottom: 8px;
+}
