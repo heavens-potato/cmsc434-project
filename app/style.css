@@ -452,3 +452,7 @@ a {
   margin-top: auto;
   margin-bottom: 8px;
 }
+
+#custom-storage-inventory #item-unit:invalid {
+  color: #999;
+}

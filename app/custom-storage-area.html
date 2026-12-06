@@ -80,7 +80,20 @@
 
                         <input id="item-name" placeholder="Item name" required>
                         <input id="item-quantity" type="number" min="1" placeholder="Quantity" required>
-                        <input id="item-unit" type="text" placeholder="Unit (e.g. lbs, gallons, packs)" required>
+                        <select id="item-unit" required>
+                                <option value="" disabled selected>Unit</option>
+                                <option value="ct">Count (ct)</option>
+                                <option value="lbs">Pounds (lbs)</option>
+                                <option value="oz">Ounces (oz)</option>
+                                <option value="gal">Gallons (gal)</option>
+                                <option value="pk">Pack (pk)</option>
+                                <option value="bx">Box (bx)</option>
+                                <option value="cs">Case (cs)</option>
+                                <option value="loaf">Loaf</option>
+                                <option value="bag">Bag</option>
+                                <option value="can">Can</option>
+                            </select>
+
                         <label for="item-expiration">Expiration Date:</label>
                             <input id="item-expiration" type="date" required>
                         
