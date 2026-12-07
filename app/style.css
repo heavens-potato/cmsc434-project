@@ -456,3 +456,46 @@ a {
 #custom-storage-inventory #item-unit:invalid {
   color: #999;
 }
+
+/* phase4 storage area updates: */
+#storage-areas-container .home-button {
+  height: 230px;
+  padding: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+#storage-areas-container .home-button h3 {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 32px;
+  background-color: var(--color-green);
+}
+
+#storage-areas-container .storage-area-preview {
+  width: 100%;
+  flex: 1;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 30px;
+  background-color: #eee;
+}
+
+#storage-areas-container .storage-area-preview p {
+  margin: 0;
+}
+
+/* area title with their icons: */
+#storage-areas-container .storage-area-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+#storage-areas-container .storage-area-title h3 {
+  margin: 0;
+}

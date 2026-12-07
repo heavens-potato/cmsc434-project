@@ -709,6 +709,7 @@ if (resetButton) {
   });
 }
 
+//INVENTORY
 // add items to inventory:
 const inventoryContainer = document.querySelector(".grocery-list");
 
@@ -973,6 +974,53 @@ const storageAreaIcons = {
   pantry: "ti-paper-bag",
 };
 
+    //adding phase4 inventory edits! (displaying preview item list on main screen)
+    //making it a func so ic an call it again later and not duplicate code lol"
+    function displayStorageAreaButtons(button, area, id) {
+
+      //get title and cerate item preview:
+      const areaTitle = document.createElement("h3");
+      areaTitle.textContent = area.name;
+      const preview = document.createElement("div");
+      preview.className = "storage-area-preview"
+
+      //show the first 10 items, get num of rest:
+      const previewItems = area.items.slice(0, 10);
+      const itemNames = previewItems.map((item) => item.name);
+
+      const remainingItems = area.items.length - 10;
+
+      const itemText = document.createElement("p");
+
+      if (area.items.length == 0) {
+        itemText.textContent = "Currently empty";
+      } else {
+        itemText.textContent = itemNames.join(" · ");
+      }
+
+      //show num left if there are any
+      if (remainingItems > 0) {
+        itemText.textContent += ` + ${remainingItems} more`;
+      }
+
+      preview.appendChild(itemText)
+
+      // title and icon in line together:
+      const storageHeader = document.createElement("div");
+      storageHeader.className = "storage-area-title";
+
+      const areaIcon = document.createElement("i");
+      // render different icon based on storage area
+      // the little || condition is meant to make a generic box appear for new storage areas
+      areaIcon.className = `ti ${storageAreaIcons[id] || "ti-box"}`;
+
+      storageHeader.appendChild(areaIcon);
+      storageHeader.appendChild(areaTitle);
+      button.appendChild(storageHeader);
+      button.appendChild(preview);
+  }
+
+
 if (storageAreaContainer) {
   Object.entries(inventoryLists).forEach(([id, area]) => {
     // removed the if statement here so all lists get delete button
@@ -982,9 +1030,10 @@ if (storageAreaContainer) {
     button.href = `custom-storage-area.html?id=${id}`;
     button.className = "home-button home-button-green";
     storageAreaContainer.appendChild(button);
-    // render different icon based on storage area
-    // the little || condition is meant to make a generic box appear for new storage areas
-    button.innerHTML = `<i class="ti ${storageAreaIcons[id] || "ti-box"}"></i><h3>${area.name}</h3>`;
+    displayStorageAreaButtons(button, area, id);
+
+
+   
   });
 }
 
@@ -1032,7 +1081,7 @@ if (newStorageAreaForm && storageAreaNameInput) {
     const storageAreaButton = document.createElement("a");
     storageAreaButton.href = `custom-storage-area.html?id=${storageAreaId}`;
     storageAreaButton.className = "home-button home-button-green";
-    storageAreaButton.innerHTML = `<h3>${name}</h3><i class="ti ti-chevron-right"></i>`;
+    displayStorageAreaButtons(storageAreaButton, inventoryLists[storageAreaId], storageAreaId);
     storageAreaContainer.appendChild(storageAreaButton);
 
     newStorageAreaForm.reset();
