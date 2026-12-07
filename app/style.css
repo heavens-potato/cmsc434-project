@@ -500,3 +500,44 @@ a {
 #storage-areas-container .storage-area-title h3 {
   margin: 0;
 }
+
+/* PHASE 4 expiration status badges */
+#custom-storage-inventory .inventory-expiration {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+#custom-storage-inventory .expiration-badge {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 20px;
+  padding: 3px 6px;
+  white-space: nowrap;
+  border-radius: 6px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  padding-left: 14px;
+
+}
+
+#custom-storage-inventory .expired .expiration-badge,
+#custom-storage-inventory .expired .expiration-badge i {
+  background: #de2020;
+  color: #dfd4d4;
+}
+
+#custom-storage-inventory .expiring-soon .expiration-badge,
+#custom-storage-inventory .expiring-soon .expiration-badge i {
+  background: #e2ab4c;
+  color: #000000;
+}
+
+#custom-storage-inventory .no-expiration-warning {
+  font-size: 34px;
+}

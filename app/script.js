@@ -785,9 +785,71 @@ if (inventoryContainer) {
         quantity.textContent = item.quantity + " " + item.unit;
 
         const expiration = document.createElement("span");
-        // Display month/day if an expiration date exists
+
+        // PHASE 4 epxiration date invenotry edits:
+        expiration.className = "inventory-expiration";
+
         const [y, m, d] = (item.expirationDate || "").split("-");
-        expiration.textContent = m && d ? `${m}/${d}` : "Not set";
+        const expirationText = m && d ? `${m}/${d}` : "Not set";
+
+
+        if (item.expirationDate) {
+
+          //get today and expir date:
+          const today = new Date();
+          const todayDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+          const itemDate = Date.UTC(Number(y), Number(m) - 1, Number(d));
+          
+          //calc:
+          const daysTillExpir = Math.round((itemDate - todayDate) / (1000 * 60 * 60 * 24));
+
+          //warning:
+
+          let status = "";
+
+          if (daysTillExpir < 0 ) {
+            status = "Expired";
+            expiration.classList.add("expired");
+
+          } else if (daysTillExpir === 0 ) {
+            status = "Today";
+            expiration.classList.add("expiring-soon");
+          } else if (daysTillExpir === 1 ) {
+            status = "Tomorrow";
+            expiration.classList.add("expiring-soon");
+          } else if (daysTillExpir <= 3 ) {
+            status = `${daysTillExpir} days`;
+            expiration.classList.add("expiring-soon");
+          } 
+
+          if (status) {
+            const expBadge = document.createElement("span");
+            expBadge.className = "expiration-badge";
+
+            //icon:
+            const expirIcon = document.createElement("i");
+            if (daysTillExpir < 0) {
+              expirIcon.className = "ti ti-alert-circle";
+            } else {
+              expirIcon.className = "ti ti-alert-triangle";
+            }
+
+            expBadge.appendChild(expirIcon);
+            expBadge.append(" " + status);
+            expiration.appendChild(expBadge);
+
+          } else {
+            expiration.classList.add("no-expiration-warning");
+            
+            expiration.textContent = expirationText;
+          }
+
+        } else {
+          expiration.textContent = "Not set";
+        }
+
+       
+        
 
         // edit button:
         const editButton = document.createElement("button");
