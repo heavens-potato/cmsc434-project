@@ -484,3 +484,14 @@
 #ingredient-edit-form .add-item-actions button  {
   font: bold 26px var(--font-main)
 }
+
+.quantity-unit-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12px;
+}
+
+.quantity-unit-row input,
+.quantity-unit-row select {
+  min-width: 0;
+}
