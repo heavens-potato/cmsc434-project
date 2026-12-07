@@ -1047,10 +1047,10 @@ const storageAreaIcons = {
       preview.className = "storage-area-preview"
 
       //show the first 10 items, get num of rest:
-      const previewItems = area.items.slice(0, 10);
+      const previewItems = area.items.slice(0, 7);
       const itemNames = previewItems.map((item) => item.name);
 
-      const remainingItems = area.items.length - 10;
+      const remainingItems = area.items.length - 7;
 
       const itemText = document.createElement("p");
 
@@ -1067,6 +1067,55 @@ const storageAreaIcons = {
 
       preview.appendChild(itemText)
 
+      //display if items are expired:
+      const expiredItems = area.items.filter((item) => {
+        if (!item.expirationDate) return false;
+
+          const today = new Date();
+          const [y, m, d] = (item.expirationDate || "").split("-");
+          const todayDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+          const itemDate = Date.UTC(Number(y), Number(m) - 1, Number(d));
+          
+          //calc:
+          const daysTillExpir = Math.round((itemDate - todayDate) / (1000 * 60 * 60 * 24));
+
+          return daysTillExpir < 0;
+      });
+
+      const expiringSoonList = area.items.filter((item) => {
+             if (!item.expirationDate) return false;
+
+
+          const today = new Date();
+          const [y, m, d] = (item.expirationDate || "").split("-");
+          const todayDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+          const itemDate = Date.UTC(Number(y), Number(m) - 1, Number(d));
+          
+          //calc:
+          const daysTillExpir = Math.round((itemDate - todayDate) / (1000 * 60 * 60 * 24));
+
+          return daysTillExpir >= 0 && daysTillExpir <= 3;
+
+      });
+
+      //preview expiring items:
+      const expirWarnings = document.createElement("p");
+      expirWarnings.className = "storage-expiration-warnings";
+
+      if (expiredItems.length > 0) {
+        expirWarnings.textContent += `${expiredItems.length} expired`;
+      }
+
+      if (expiringSoonList.length > 0) {
+        if (expirWarnings.textContent !== "") {
+          expirWarnings.textContent += " · ";
+        }
+
+        expirWarnings.textContent += `${expiringSoonList.length} expiring soon`;
+      }
+
+     
+
       // title and icon in line together:
       const storageHeader = document.createElement("div");
       storageHeader.className = "storage-area-title";
@@ -1080,6 +1129,11 @@ const storageAreaIcons = {
       storageHeader.appendChild(areaTitle);
       button.appendChild(storageHeader);
       button.appendChild(preview);
+
+      //show expir warnigns if necessary:
+       if (expirWarnings.textContent !== "") {
+        button.appendChild(expirWarnings);
+      }
   }
 
 

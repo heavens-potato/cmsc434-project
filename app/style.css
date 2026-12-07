@@ -460,7 +460,7 @@ a {
 
 /* phase4 storage area updates: */
 #storage-areas-container .home-button {
-  height: 230px;
+  height: 260px;
   padding: 0;
   flex-direction: column;
   justify-content: flex-start;
@@ -482,6 +482,7 @@ a {
   padding: 10px;
   font-size: 30px;
   background-color: #eee;
+  overflow: hidden;
 }
 
 #storage-areas-container .storage-area-preview p {
@@ -540,4 +541,17 @@ a {
 
 #custom-storage-inventory .no-expiration-warning {
   font-size: 34px;
+}
+
+#storage-areas-container .storage-expiration-warnings {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  margin: 0;
+  margin-top: auto;
+  font-size: 21px;
+  text-align: center;
+  background-color: #eee;
+  flex-shrink: 0;
+  color: #b42318;
 }
