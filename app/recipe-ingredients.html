@@ -95,14 +95,13 @@
         </div>
         <!-- Single ingredient editing popup -->
       <div id="ingredient-edit-overlay" hidden>
-        <form id="ingredient-edit-form">
+        <form id="ingredient-edit-form" class="add-item-form">
           <h3 id="ingredient-edit-title">Edit Ingredient</h3>
 
-          <label for="ingredient-edit-name">Ingredient</label>
-          <input type="text" id="ingredient-edit-name" placeholder="Ingredient name" required />
+          <input type="text" id="ingredient-edit-name" placeholder="Ingredient name" aria-label="Ingredient name" required />
 
           <!-- changed ="ingredient-edit-quantity" to item-quantity -->
-          <label for="item-quantity">Quantity</label>
+          <div class="quantity-unit-row">
           <input id="item-quantity" type="number" min="0" placeholder="Quantity" required>
                         <select id="item-unit" required>
                                 <option value="" disabled selected>Unit</option>
@@ -117,8 +116,9 @@
                                 <option value="bag">Bag</option>
                                 <option value="can">Can</option>
                           </select>
+                          </div>
 
-          <div class="form-buttons">
+          <div class="add-item-actions">
                 <button type="submit">
                   Save Ingredient
                 </button>
