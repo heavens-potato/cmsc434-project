@@ -101,8 +101,22 @@
           <label for="ingredient-edit-name">Ingredient</label>
           <input type="text" id="ingredient-edit-name" placeholder="Ingredient name" required />
 
-          <label for="ingredient-edit-quantity">Quantity</label>
-          <input type="text" id="ingredient-edit-quantity" placeholder="e.g. 2 cups" required />
+          <!-- changed ="ingredient-edit-quantity" to item-quantity -->
+          <label for="item-quantity">Quantity</label>
+          <input id="item-quantity" type="number" min="0" placeholder="Quantity" required>
+                        <select id="item-unit" required>
+                                <option value="" disabled selected>Unit</option>
+                                <option value="ct">Count (ct)</option>
+                                <option value="lbs">Pounds (lbs)</option>
+                                <option value="oz">Ounces (oz)</option>
+                                <option value="gal">Gallons (gal)</option>
+                                <option value="pk">Pack (pk)</option>
+                                <option value="bx">Box (bx)</option>
+                                <option value="cs">Case (cs)</option>
+                                <option value="loaf">Loaf</option>
+                                <option value="bag">Bag</option>
+                                <option value="can">Can</option>
+                          </select>
 
           <div class="form-buttons">
                 <button type="submit">

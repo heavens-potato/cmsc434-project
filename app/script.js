@@ -1906,10 +1906,10 @@ const recipes = {
   "banana-bread": {
     name: "Banana Bread",
     ingredients: [
-      { name: "Ripe Bananas", quantity: "4 ct" },
-      { name: "Melted Salted Butter", quantity: "1/3 cup" },
-      { name: "Egg Beaten", quantity: "1 ct" },
-      { name: "Whole Wheat Flour", quantity: "1 cup" },
+      { name: "Ripe Bananas", quantity: 4, unit: "ct" },
+      { name: "Melted Salted Butter", quantity: "1/3", unit: "cup"},
+      { name: "Egg Beaten", quantity: 1, unit: "ct"},
+      { name: "Whole Wheat Flour", quantity: 1, unit: "cup" },
     ],
 
     instructions: [
@@ -1957,9 +1957,8 @@ const ingredientOverlay = document.getElementById("ingredient-edit-overlay");
 const ingredientEditForm = document.getElementById("ingredient-edit-form");
 const ingredientEditTitle = document.getElementById("ingredient-edit-title");
 const ingredientNameInput = document.getElementById("ingredient-edit-name");
-const ingredientQuantityInput = document.getElementById(
-  "ingredient-edit-quantity",
-);
+const ingredientQuantityInput = document.getElementById("item-quantity");
+const ingredientUnitInput = document.getElementById("item-unit");
 const addRecipeIngredientButton = document.getElementById(
   "add-recipe-ingredient",
 );
@@ -2009,7 +2008,7 @@ function displayRecipeIngredients() {
     checkbox.className = "ingredient-checkbox";
 
     const ingredientText = document.createElement("span");
-    ingredientText.textContent = `${ingredient.name} - ${ingredient.quantity}`;
+    ingredientText.textContent = `${ingredient.name} - ${ingredient.quantity} ${ingredient.unit}`;
 
     const editButton = document.createElement("button");
     editButton.type = "button";
@@ -2044,6 +2043,7 @@ function openIngredientEditor(index = null) {
     ingredientEditTitle.textContent = "Edit Ingredient";
     ingredientNameInput.value = ingredient.name;
     ingredientQuantityInput.value = ingredient.quantity;
+    ingredientUnitInput.value = ingredient.unit
 
     deleteRecipeIngredientButton.hidden = false;
   } else {
@@ -2092,12 +2092,14 @@ if (recipe && ingredientEditForm) {
 
     const name = ingredientNameInput.value.trim();
     const quantity = ingredientQuantityInput.value.trim();
+    const unit = ingredientUnitInput.value;
 
-    if (!name || !quantity) return;
+    if (!name || !quantity || !unit) return;
 
     const updatedIngredient = {
       name: name,
       quantity: quantity,
+      unit: unit,
     };
 
     if (editingIngredientIndex === null) {
@@ -2762,7 +2764,7 @@ if (
           id: Date.now(),
           name: ingredient.name,
           quantity: ingredient.quantity,
-          unit: "",
+          unit: ingredient.unit,
           checked: false,
         });
       }

@@ -453,7 +453,8 @@ a {
   margin-bottom: 8px;
 }
 
-#custom-storage-inventory #item-unit:invalid {
+#custom-storage-inventory #item-unit:invalid,
+#ingredient-edit-form #item-unit:invalid {
   color: #999;
 }
 
