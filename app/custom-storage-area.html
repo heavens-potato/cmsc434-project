@@ -73,8 +73,17 @@
                     <!-- Inventory items will be inserted here by JavaScript -->
                     <div class="grocery-list-items"></div>
 
-                    <button id="add-item-button" class="add-item-button add-item-button-green">+ Add Item</button>
+                    <!-- <phase 4 edits: mkaing the add item and dekete buttons the same line:-->
+                    <div class="grocery-list-actions storage-area-actions">
+                        <button id="add-item-button" class="add-item-button add-item-button-green">+ Add Item</button>
 
+                        <!-- delete this custom storage area -->
+                        <div id="delete-storage-area-button" class="home-button home-button-orange delete-storage-area-button">
+                            <h3>Delete this area</h3>
+                            <i class="ti ti-trash"></i>
+                        </div>
+
+                    </div>
                     <form id="add-item-form" class="add-item-form" hidden>
                         <h3 id="item-form-title">Add Inventory Item</h3>
 
@@ -105,11 +114,7 @@
                     </form>
                 </div>
 
-                    <!-- delete this custom storage area -->
-                    <div id="delete-storage-area-button" class="home-button home-button-orange delete-storage-area-button">
-                        <h3>Delete this storage area</h3>
-                        <i class="ti ti-trash"></i>
-                    </div>
+              
             </div>
          </div>
                <!-- Picture of the on-screen keyboard (not a working keyboard), shows the space it would cover -->

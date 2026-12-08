@@ -395,3 +395,31 @@
     font-size: 28px;
     color: var(--color-text);
 }
+
+/* pahse 4 inventory button edits: */
+#custom-storage-inventory .storage-area-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 19px;
+}
+
+#custom-storage-inventory .storage-area-actions .add-item-button,
+#custom-storage-inventory .storage-area-actions .delete-storage-area-button {
+  height: 75px;
+  margin: 0;
+  align-self: stretch;
+}
+
+#custom-storage-inventory .storage-area-actions .delete-storage-area-button h3 {
+  font-size: 30px;
+  text-align: center;
+  padding-left: 32px;
+  padding-top: 6px;
+}
+
+#custom-storage-inventory .delete-storage-area-button .ti-trash {
+  margin-right: 22px;
+  padding-top: 2px;
+}
