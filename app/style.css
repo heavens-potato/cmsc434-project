@@ -555,3 +555,24 @@ a {
   flex-shrink: 0;
   color: #b42318;
 }
+
+/* phase 4 new storage area form: */
+#new-storage-area-form label {
+  font-size: 30px;
+}
+
+#new-storage-area-form h3 {
+  font-size: 32px;
+}
+
+#new-storage-area-form h3 {
+  font-size: 32px;
+}
+
+#new-storage-area-form input {
+font: var(--font-main);
+}
+
+#new-storage-area-form input::placeholder {
+font-size: 30px;
+}

@@ -6,6 +6,7 @@
   <title>Inventory</title>
   <!-- style + fonts -->
   <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="grocery-lists.css" />
   <!-- Tabler icons -->
   <link rel="stylesheet" href="icons/tabler-icons.min.css">
 </head>
@@ -49,12 +50,15 @@
         </div>
 
 
-        <form id="new-storage-area-form" hidden>
+        <form id="new-storage-area-form" class="add-item-form" hidden>
           <h3>Create a Storage Area</h3>
           <label for="storage-area-name">Storage Area Name</label>
           <input id="storage-area-name" type="text" placeholder="e.g. Freezer or Snack Cabinet" required>
-          <button type="submit">Create</button>
-          <button type="button" id="cancel-storage-area">Cancel</button>
+
+          <div class="add-item-actions">
+            <button type="submit">Create</button>
+            <button type="button" id="cancel-storage-area">Cancel</button>
+          </div>
         </form>
 
       </div>
